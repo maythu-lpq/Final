@@ -1566,3 +1566,17 @@ body.side-menu-open .side-menu-backdrop { opacity: 1; pointer-events: auto; }
 .side-group li a.active small { color: rgba(255, 255, 255, 0.8); }
 @media (max-width: 560px) { .menu-word { display: none; } .has-side-menu .brand .brand-badge { display: none; } }
 @media print { .menu-btn, .side-menu-wrap { display: none; } }
+
+/* ==========================================================================
+   2D zigzag animated mechanisms (assets/mech2d.js)
+   ========================================================================== */
+.mech2d { margin-top: 0.75rem; }
+.m2d-stage { position: relative; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 0.4rem 0.4rem 2rem; }
+.m2d-stage svg { display: block; }
+.m2d-lbl { paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
+.m2d-key { position: absolute; left: 12px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.74rem; color: var(--text-muted); }
+.m2d-key span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.m2d-key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.m2d-key .k-src { background: #FDE047; box-shadow: 0 0 6px #FDE047; }
+.m2d-key .k-tgt { border: 2px dashed #DC2626; }
+.m2d-key .k-arr { width: 18px; height: 0; border-top: 2.5px solid #DC2626; border-radius: 0; }

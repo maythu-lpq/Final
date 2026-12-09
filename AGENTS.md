@@ -17,7 +17,9 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
 - `pages/`: Contains individual HTML learning pages for each mechanism (`pages/sn1.html`, `pages/sn2.html`, `pages/e1.html`, `pages/e2.html`, plus one page per Chapter 8 wiki note with the same file name).
 - `slides/`: Contains teaching slide materials (`slides/outline.md`, `slides/content.json`, `slides/index.html`).
 - `logs/`: Contains execution and run logs (`logs/slides-run-log.md`).
-- `assets/mol3d.js` + `assets/mol3d-data.js`: 3D animated ball-and-stick models (keyframes + moving electron pairs) shown on the Chapter 8 pages.
+- `assets/mol3d.js` + `assets/mol3d-data.js`: 3D animated ball-and-stick models (keyframes + moving electron pairs) on every mechanism page.
+- `assets/mech2d.js` + `assets/mech2d-data.js`: 2D zigzag (bond-line) animated mechanisms on every mechanism page — the electron source
+  glows yellow, the attacked atom gets a red ring, curved arrows draw one by one, then bonds break/form. Every new mechanism page needs a scene.
 - `tools/llm-proxy-worker.js`: optional server proxy for the AI Tutor (keeps the API key off the site).
 
 ## 3. LLM Wiki & Q&A Rules
