@@ -1462,10 +1462,25 @@ footer a:hover {
 #tw-badge.tw-spin { background: conic-gradient(#FDE047 0 30%, #F59E0B 30% 100%); animation: twSpin 1s linear infinite; }
 @keyframes twSpin { to { transform: rotate(360deg); } }
 body.tw-open #tw-fab { display: none; }
-#tw-panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 1002; width: min(440px, 100vw); display: flex; flex-direction: column;
-  background: var(--surface); border-left: 1px solid var(--border); box-shadow: -12px 0 32px rgba(15, 23, 42, 0.18); }
+/* floating chat window (default), like a Messenger chat */
+#tw-panel { position: fixed; right: 18px; bottom: 0; z-index: 1002; width: min(400px, calc(100vw - 24px)); height: min(620px, calc(100vh - 70px));
+  display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-bottom: none;
+  border-radius: 14px 14px 0 0; box-shadow: 0 -4px 32px rgba(15, 23, 42, 0.22); overflow: hidden; transition: height 0.18s ease; }
 #tw-panel[hidden] { display: none; }
-@media (min-width: 1100px) { body.tw-open { padding-right: 440px; } }
+/* minimized: only the title bar stays at the bottom of the screen */
+#tw-panel.tw-min { height: auto; width: min(300px, calc(100vw - 24px)); }
+#tw-panel.tw-min > :not(.tw-head) { display: none !important; }
+#tw-panel.tw-min .tw-head { cursor: pointer; border-bottom: none; }
+#tw-panel.tw-min #tw-gear, #tw-panel.tw-min #tw-clear, #tw-panel.tw-min #tw-dock { display: none; }
+#tw-panel.tw-busy.tw-min .tw-head { background: #FEF9C3; }
+#tw-panel.tw-unread.tw-min .tw-head { background: #DCFCE7; }
+#tw-panel.tw-unread #tw-status { color: #15803D; font-weight: 700; }
+/* docked to the side, full height */
+#tw-panel.tw-side { top: 0; right: 0; bottom: 0; height: auto; width: min(440px, 100vw); border-radius: 0; border: none; border-left: 1px solid var(--border);
+  box-shadow: -12px 0 32px rgba(15, 23, 42, 0.18); }
+@media (min-width: 1100px) { body.tw-docked { padding-right: 440px; } }
+.tw-title { cursor: pointer; }
+@media (max-width: 640px) { #tw-panel:not(.tw-min) { right: 0; width: 100vw; height: calc(100vh - 40px); } }
 .tw-head { display: flex; align-items: center; gap: 0.25rem; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border); background: var(--surface-alt); }
 .tw-title { display: flex; flex-direction: column; margin-right: auto; line-height: 1.2; }
 .tw-title strong { color: var(--primary); }

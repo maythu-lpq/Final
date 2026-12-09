@@ -184,13 +184,13 @@
   async function ask(text, img) {
     const s = settings();
     if (!proxyUrl() && !s.key) {
-      open(true); toggleSettings(true);
+      setView('open'); toggleSettings(true);
       flash('Add your API key first (saved only in this browser).');
       return;
     }
     const id = 'q' + Date.now();
     const msg = { type: 'ask', id, text, thumb: img ? img.thumb : null, image: img ? { mimeType: img.mimeType, data: img.data } : null, settings: s, proxyUrl: proxyUrl() };
-    open(true);
+    if (!isOpen()) setView('open', true);
     state.messages.push({ id, role: 'user', text, thumb: msg.thumb }, { id: id + '-a', role: 'bot', status: 'pending', startedAt: Date.now() });
     render();
     if (sw) { sw.postMessage(msg); return; }          // the worker saves the same messages and answers in the background
@@ -210,9 +210,11 @@
       <button type="button" id="tw-fab" aria-label="Open AI Tutor"><span class="tw-fab-icon">🧑‍🏫</span><span class="tw-fab-text">AI Tutor</span><i id="tw-badge" hidden></i></button>
       <aside id="tw-panel" aria-label="AI Tutor" hidden>
         <header class="tw-head">
-          <div class="tw-title"><strong>🧑‍🏫 AI Tutor</strong><span class="tw-sub">keeps working while you browse</span></div>
+          <div class="tw-title" id="tw-title" title="Show / hide"><strong>🧑‍🏫 AI Tutor</strong><span class="tw-sub" id="tw-status">keeps working while you browse</span></div>
           <button type="button" id="tw-gear" title="Settings">⚙️</button>
           <button type="button" id="tw-clear" title="Clear conversation">🗑</button>
+          <button type="button" id="tw-dock" title="Dock to the side / float">⇔</button>
+          <button type="button" id="tw-min" title="Minimize (like a Messenger chat)">—</button>
           <button type="button" id="tw-close" title="Close">✕</button>
         </header>
         <div id="tw-settings" class="tw-settings" hidden>
@@ -241,8 +243,15 @@
       $('#tw-msg').textContent = '✓ Saved'; setTimeout(() => toggleSettings(false), 600);
     };
     $('#tw-forget').onclick = () => { $('#tw-key').value = ''; const c = settings(); c.key = ''; saveSettings(c); $('#tw-msg').textContent = 'Key removed'; };
-    $('#tw-fab').onclick = () => open(!isOpen());
-    $('#tw-close').onclick = () => open(false);
+    $('#tw-fab').onclick = () => setView('open');
+    $('#tw-close').onclick = () => setView('closed');
+    $('#tw-min').onclick = e => { e.stopPropagation(); setView(view() === 'min' ? 'open' : 'min'); };
+    $('#tw-title').onclick = () => setView(view() === 'min' ? 'open' : 'min');
+    $('#tw-dock').onclick = () => {
+      const docked = view() !== 'side';
+      localStorage.setItem('tutor_docked', docked ? '1' : '0');
+      sessionStorage.setItem(VIEW, docked ? 'side' : 'open'); setView(docked ? 'side' : 'open', true);
+    };
     $('#tw-gear').onclick = () => toggleSettings();
     $('#tw-clear').onclick = () => {
       if (state.messages.some(m => m.status === 'pending')) { flash('Please wait until the current answer arrives.'); return; }
@@ -264,15 +273,27 @@
       const btn = e.target.closest('.tut-replay'); if (!btn) return;
       btn.previousElementSibling.querySelectorAll('.tut-arrow').forEach(p => { p.style.animation = 'none'; void p.getBBox(); p.style.animation = ''; });
     });
-    if (sessionStorage.getItem('tutor_open') === '1') open(true, true);
+    setView(view(), true);
   }
-  const isOpen = () => !$('#tw-panel').hidden;
-  function open(v, quiet) {
-    $('#tw-panel').hidden = !v; document.body.classList.toggle('tw-open', v);
-    sessionStorage.setItem('tutor_open', v ? '1' : '0');
-    if (v) { markSeen(state.messages.filter(m => m.status === 'done' || m.status === 'error').map(m => m.id)); if (!quiet) $('#tw-input').focus(); scrollEnd(); }
+  // views: 'closed' (button only) · 'open' (floating chat window) · 'min' (title bar only, like Messenger) · 'side' (docked panel)
+  const VIEW = 'tutor_view';
+  const view = () => sessionStorage.getItem(VIEW) || 'closed';
+  const isOpen = () => view() === 'open' || view() === 'side';
+  function setView(v, quiet) {
+    if (v === 'open' && localStorage.getItem('tutor_docked') === '1') v = 'side';
+    sessionStorage.setItem(VIEW, v);
+    const panel = $('#tw-panel');
+    panel.hidden = v === 'closed';
+    panel.classList.toggle('tw-min', v === 'min');
+    panel.classList.toggle('tw-side', v === 'side');
+    document.body.classList.toggle('tw-open', v !== 'closed');
+    document.body.classList.toggle('tw-docked', v === 'side');
+    $('#tw-min').textContent = v === 'min' ? '▢' : '—';
+    $('#tw-min').title = v === 'min' ? 'Restore' : 'Minimize (like a Messenger chat)';
+    if (isOpen()) { markSeen(state.messages.filter(m => m.status === 'done' || m.status === 'error').map(m => m.id)); if (!quiet) $('#tw-input').focus(); scrollEnd(); }
     badge();
   }
+  const open = (v, quiet) => setView(v ? (view() === 'side' ? 'side' : 'open') : 'closed', quiet);
   const toggleSettings = v => { const el = $('#tw-settings'); el.hidden = v === undefined ? !el.hidden : !v; };
   const scrollEnd = () => { const m = $('#tw-msgs'); m.scrollTop = m.scrollHeight; };
   function flash(t) { const m = $('#tw-msgs'); const d = document.createElement('div'); d.className = 'tw-flash'; d.textContent = t; m.appendChild(d); scrollEnd(); setTimeout(() => d.remove(), 6000); }
@@ -283,6 +304,9 @@
     const unread = !isOpen() && state.messages.some(m => (m.status === 'done' || m.status === 'error') && !seen().has(m.id));
     b.hidden = !pending && !unread; b.className = pending ? 'tw-spin' : 'tw-new';
     $('#tw-fab').title = pending ? 'AI Tutor is thinking…' : unread ? 'New answer from the AI Tutor' : 'Open AI Tutor';
+    const st = $('#tw-status'), p = $('#tw-panel');
+    p.classList.toggle('tw-busy', pending); p.classList.toggle('tw-unread', unread);
+    st.textContent = pending ? 'Thinking…' : unread ? '● New answer — click to open' : 'keeps working while you browse';
   }
 
   function render() {
@@ -301,7 +325,11 @@
     if (isOpen()) markSeen(state.messages.filter(m => m.status === 'done' || m.status === 'error').map(m => m.id));
     badge(); scrollEnd();
     clearInterval(timer);
-    const tick = () => document.querySelectorAll('#tw-msgs b[data-start]').forEach(b => { b.textContent = Math.round((Date.now() - +b.dataset.start) / 1000) + 's'; });
+    const tick = () => {
+      document.querySelectorAll('#tw-msgs b[data-start]').forEach(b => { b.textContent = Math.round((Date.now() - +b.dataset.start) / 1000) + 's'; });
+      const p = state.messages.find(m => m.status === 'pending');
+      if (p) $('#tw-status').textContent = `Thinking… ${Math.round((Date.now() - p.startedAt) / 1000)}s`;
+    };
     if (state.messages.some(m => m.status === 'pending')) { tick(); timer = setInterval(tick, 1000); }
   }
 
