@@ -13,6 +13,9 @@ const CHAT_CONFIG = {
   // Mode A: Local client-side wiki chunk retriever (default)
   mode: "A",
   
-  // Mode B: Optional proxy URL (NO API keys here; keep empty for Mode A)
+  // Mode B (AI Tutor for photo questions, assets/tutor.js):
+  // Optional proxy URL that holds the API key on a server (e.g. tools/llm-proxy-worker.js on Cloudflare).
+  // Leave empty to let each student paste their own key in "AI Tutor settings" (saved only in their browser).
+  // NO API keys here.
   proxyUrl: ""
 };

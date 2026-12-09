@@ -71,58 +71,47 @@ async function loadWikiKnowledgeBase() {
 }
 
 /**
- * 2. Split markdown by '## ' headings into distinct topical chunks
+ * 2. Split markdown into small passages:
+ *    '## Section' blocks, and inside them each '### Sub-section' is its own passage.
+ *    Small passages let the bot answer only the part that was asked.
  */
 function parseMarkdownChunks(fileName, text) {
   const chunks = [];
   const mechId = fileName.replace('.md', '').toLowerCase();
   const pageUrl = mechId === 'index' ? '../index.html' : `${mechId}.html`;
+  const title = ((text.match(/^#\s+(.+)$/m) || [])[1] || mechId).trim();
 
-  // Split by ## headings
-  const sections = text.split(/\n(?=##\s+)/);
-
-  for (const section of sections) {
-    const trimmed = section.trim();
-    if (!trimmed) continue;
-
-    let heading = 'General Overview';
-    let body = trimmed;
-
-    if (trimmed.startsWith('## ')) {
-      const firstLineEnd = trimmed.indexOf('\n');
-      if (firstLineEnd !== -1) {
-        heading = trimmed.substring(3, firstLineEnd).trim();
-        body = trimmed.substring(firstLineEnd).trim();
-      } else {
-        heading = trimmed.substring(3).trim();
-        body = '';
-      }
-    } else if (trimmed.startsWith('# ')) {
-      const firstLineEnd = trimmed.indexOf('\n');
-      if (firstLineEnd !== -1) {
-        heading = trimmed.substring(2, firstLineEnd).trim();
-        body = trimmed.substring(firstLineEnd).trim();
-      }
-    }
-
-    if (!body && !heading) continue;
-
-    // Tokenize text for ranking
-    const combinedText = `${heading} ${body}`.toLowerCase();
-    const tokens = tokenize(combinedText);
-
+  const push = (heading, sub, body, level) => {
+    body = (body || '').trim();
+    if (!body) return;
+    const head = sub ? `${heading} › ${sub}` : heading;
+    const combinedText = `${title} ${head} ${body}`.toLowerCase();
     chunks.push({
-      fileName: fileName,
-      sourceDisplay: `wiki/${fileName}`,
-      heading: heading,
-      mechId: mechId,
-      pageUrl: pageUrl,
-      rawContent: body,
-      tokens: tokens,
-      text: combinedText
+      fileName, sourceDisplay: `wiki/${fileName}`, heading: head, section: heading, sub: sub || '',
+      title, mechId, pageUrl, rawContent: body, level,
+      tokens: tokenize(combinedText), headTokens: tokenize(`${sub || heading}`), text: combinedText
     });
-  }
+  };
 
+  text.split(/\n(?=##\s+)/).forEach(section => {
+    const trimmed = section.trim();
+    if (!trimmed.startsWith('## ')) return;          // skip the file title / source banner
+    const nl = trimmed.indexOf('\n');
+    const heading = (nl === -1 ? trimmed.substring(3) : trimmed.substring(3, nl)).trim();
+    const body = nl === -1 ? '' : trimmed.substring(nl + 1);
+    const parts = body.split(/\n(?=###\s+)/);
+    if (parts.length === 1) { push(heading, '', body, 2); return; }
+    parts.forEach(part => {
+      const t = part.trim();
+      if (t.startsWith('### ')) {
+        const n2 = t.indexOf('\n');
+        const sub = (n2 === -1 ? t.substring(4) : t.substring(4, n2)).trim();
+        push(heading, sub, n2 === -1 ? '' : t.substring(n2 + 1), 3);
+      } else {
+        push(heading, '', t, 2);                       // intro text before the first ###
+      }
+    });
+  });
   return chunks;
 }
 
@@ -151,72 +140,98 @@ function tokenize(text) {
   
   const tokens = [];
   for (const w of words) {
-    const clean = w.replace(/^[-_]+|[-_]+$/g, '');
+    const clean = w.replace(/^[-_–—]+|[-_–—]+$/g, '');
     if (clean.length >= 2 && !STOPWORDS.has(clean)) {
       tokens.push(clean);
+      // also index the parts of hyphenated words (Simmons–Smith, hydroboration–oxidation)
+      if (/[-–—\/]/.test(clean)) clean.split(/[-–—\/]+/).forEach(part => { if (part.length >= 2 && !STOPWORDS.has(part)) tokens.push(part); });
     }
   }
   return tokens;
 }
 
 /**
- * 4. Keyword Ranking Engine (Mode A)
+ * 4. Keyword Ranking Engine (Mode A) — topic-focused
+ *    "Topic words" are the query words left after removing question words
+ *    (explain, what, how, mechanism ...). A passage whose own heading names the
+ *    topic wins strongly, so "explain hydroboration" returns only the
+ *    hydroboration sub-section instead of every section of the wiki.
  */
-function rankChunks(query) {
-  const queryTokens = tokenize(query);
-  if (queryTokens.length === 0) return [];
+const GENERIC = new Set(['explain', 'explanation', 'describe', 'tell', 'show', 'give', 'please', 'mechanism',
+  'mechanisms', 'reaction', 'reactions', 'work', 'works', 'happen', 'happens', 'mean', 'means', 'meaning',
+  'define', 'definition', 'example', 'examples', 'step', 'steps', 'detail', 'details', 'briefly', 'simple',
+  'simply', 'want', 'know', 'learn', 'understand', 'question', 'help', 'need', 'use', 'used', 'get', 'only',
+  'ok', 'okay', 'thanks', 'thank', 'like']);
+const ALIASES = { 'markovnikov': ['markovnikov'], 'bromination': ['halogen', 'bromonium', 'br₂'],
+  'hydrogenation': ['hydrogenation'], 'ozonolysis': ['ozonolysis', 'ozone', 'ozonide'],
+  'epoxide': ['epoxid'], 'epoxidation': ['epoxid'], 'diol': ['dihydroxylation', 'diol'], 'glycol': ['dihydroxylation', 'diol'],
+  'metathesis': ['metathesis'], 'simmons': ['carbene', 'simmons'], 'bromonium': ['bromonium', 'halogen'], 'halonium': ['halonium', 'halogen'], 'mercurinium': ['mercurinium', 'oxymercuration'], 'polymer': ['polymer'], 'carbene': ['carbene', 'simmons'], 'cyclopropane': ['carbene', 'simmons', 'cyclopropan'] };
 
+function topicWords(query) {
+  const words = tokenize(query).filter(w => !GENERIC.has(w));
+  const out = new Set();
+  words.forEach(w => { out.add(w); (ALIASES[w] || []).forEach(a => out.add(a)); });
+  return [...out];
+}
+const hit = (tokens, w) => tokens.some(t => t === w || t.startsWith(w) || (w.length > 4 && w.startsWith(t) && t.length > 4));
+
+let IDF = null;
+function idf(w) {
+  if (!IDF) IDF = {};
+  if (IDF[w] === undefined) {
+    const df = wikiChunks.filter(c => c.tokens.some(t => t === w || t.startsWith(w))).length;
+    IDF[w] = Math.log((wikiChunks.length + 1) / (df + 1)) + 0.2;   // rare words count more
+  }
+  return IDF[w];
+}
+
+function rankChunks(query) {
+  const topics = topicWords(query);
+  if (topics.length === 0) return [];
   const qLower = query.toLowerCase();
-  
-  // Detect targeted mechanism mentions in query
-  const mentionsSn1 = /\bsn1\b|\bs_n1\b|\bunimolecular substitution\b/i.test(qLower);
-  const mentionsSn2 = /\bsn2\b|\bs_n2\b|\bbimolecular substitution\b/i.test(qLower);
-  const mentionsE1  = /\be1\b|\bunimolecular elimination\b/i.test(qLower);
-  const mentionsE2  = /\be2\b|\bbimolecular elimination\b/i.test(qLower);
+  const mechs = { sn1: /\bs_?n1\b/i, sn2: /\bs_?n2\b/i, e1: /\be1\b/i, e2: /\be2\b/i };
 
   const scored = [];
-
   for (const chunk of wikiChunks) {
     let score = 0;
-    const headingLower = chunk.heading.toLowerCase();
-
-    // Mechanism matching boost
-    if (mentionsSn1 && chunk.mechId === 'sn1') score += 15;
-    if (mentionsSn2 && chunk.mechId === 'sn2') score += 15;
-    if (mentionsE1  && chunk.mechId === 'e1')  score += 15;
-    if (mentionsE2  && chunk.mechId === 'e2')  score += 15;
-
-    // Direct phrase matching
-    if (qLower.length > 5 && chunk.text.includes(qLower)) {
-      score += 25;
+    Object.entries(mechs).forEach(([id, re]) => { if (re.test(qLower) && chunk.mechId === id) score += 12; });
+    for (const w of topics) {
+      const wt = idf(w);
+      if (hit(chunk.headTokens, w)) score += (chunk.level === 3 ? 12 : 8) * wt;  // topic named in the passage heading
+      if (hit(tokenize(chunk.title), w)) score += 2 * wt;                       // topic named in the file title
+      let count = 0; chunk.tokens.forEach(t => { if (t === w || t.startsWith(w)) count++; });
+      if (count) score += (1 + Math.log(count)) * 1.2 * wt;
     }
-
-    // Token frequency & heading weighting
-    for (const token of queryTokens) {
-      if (headingLower.includes(token)) {
-        score += 8;
-      }
-      
-      let count = 0;
-      for (const t of chunk.tokens) {
-        if (t === token || t.startsWith(token) || token.startsWith(t)) {
-          count++;
-        }
-      }
-      if (count > 0) {
-        // Log-damped term frequency
-        score += (1 + Math.log(count)) * 2;
-      }
-    }
-
-    if (score > 0) {
-      scored.push({ chunk, score });
-    }
+    if (qLower.length > 5 && chunk.text.includes(qLower)) score += 20;
+    // phrase bonus: two topic words side by side (e.g. "bromonium ion")
+    const tw = tokenize(query).filter(w => !GENERIC.has(w));
+    for (let i = 0; i + 1 < tw.length; i++) if (chunk.text.includes(`${tw[i]} ${tw[i + 1]}`)) score += 8 * idf(tw[i]);
+    // coverage: passages missing the rare topic words are pushed down
+    const tot = topics.reduce((a, w) => a + idf(w), 0);
+    const cov = topics.reduce((a, w) => a + (hit(chunk.tokens, w) ? idf(w) : 0), 0) / (tot || 1);
+    score *= cov * cov;
+    if (chunk.mechId === 'index') score *= 0.5;                               // prefer the detailed notes
+    if (score > 0) scored.push({ chunk, score });
   }
-
-  // Sort descending by relevance score
   scored.sort((a, b) => b.score - a.score);
   return scored;
+}
+
+/** Keep only the lines of a passage that talk about the topic (tables keep their header row). */
+function focusLines(md, topics) {
+  const lines = md.split('\n');
+  const keep = [];
+  let header = null;
+  lines.forEach((ln, i) => {
+    const low = ln.toLowerCase();
+    if (/^\|/.test(ln) && lines[i + 1] && /^\|\s*-/.test(lines[i + 1])) { header = ln; return; }
+    if (/^\|\s*-/.test(ln)) return;
+    if (topics.some(w => low.includes(w))) {
+      if (/^\|/.test(ln) && header) { if (!keep.includes(header)) keep.push(header, header.replace(/[^|]+/g, '---')); }
+      keep.push(ln);
+    }
+  });
+  return keep.join('\n');
 }
 
 /**
@@ -314,7 +329,8 @@ async function answerQuestion(query) {
       // Suggest fallback file based on query context
       const qLower = trimmed.toLowerCase();
       let suggestedFile = 'index.md';
-      if (qLower.includes('sn1')) suggestedFile = 'sn1.md';
+      if (/alkene|addition|markovnikov|hydrat|borat|ozon|epox|polymer|metathesis|halohydrin/.test(qLower)) suggestedFile = 'electrophilic-addition.md';
+      else if (qLower.includes('sn1')) suggestedFile = 'sn1.md';
       else if (qLower.includes('sn2')) suggestedFile = 'sn2.md';
       else if (qLower.includes('e1')) suggestedFile = 'e1.md';
       else if (qLower.includes('e2')) suggestedFile = 'e2.md';
@@ -324,40 +340,66 @@ async function answerQuestion(query) {
       return;
     }
 
-    // Pick top 1 to 3 chunks whose score is at least 40% of the top score
-    const topScore = topResult.score;
-    const selected = scoredResults
-      .filter(item => item.score >= topScore * 0.45)
-      .slice(0, 3);
+    const topics = topicWords(trimmed);
+    const isCompare = /\b(vs\.?|versus|compare|comparison|difference|differ)\b/i.test(trimmed);
+    let selected = [topResult];
+    const coreHits = ['sn1', 'sn2', 'e1', 'e2'].filter(id => new RegExp(`\\b${id.replace('n', '_?n')}\\b`, 'i').test(trimmed));
+    if (coreHits.length >= 2 && (isCompare || /decide|choose|which/i.test(trimmed))) {
+      const want = /decide|choose|which/i.test(trimmed) ? 'Decision Guide' : 'Comparison Table';
+      const tbl = wikiChunks.find(c => c.mechId === 'index' && c.section === want);
+      if (tbl) selected = [{ chunk: tbl, score: 99, cols: coreHits }];
+    } else if (isCompare) {
+      const second = scoredResults.find(it => it.chunk.fileName !== topResult.chunk.fileName && it.score >= topResult.score * 0.5);
+      if (second) selected.push(second);
+    }
 
-    // Format compound response with citations
     let botHtml = '';
     const citations = [];
-
     selected.forEach((item, index) => {
       const chunk = item.chunk;
+      // A whole '## Section' that mixes many reactions is trimmed to the lines about the topic
+      let body = chunk.rawContent;
+      if (item.cols) {
+        // comparison table: keep only the columns of the mechanisms that were asked about
+        body = body.split('\n').map(ln => {
+          if (!/^\|/.test(ln)) return ln;
+          const cells = ln.split('|').slice(1, -1);
+          const head = chunk.rawContent.split('\n').find(l => /^\|/.test(l)).split('|').slice(1, -1).map(c => c.toLowerCase().replace(/\*/g, '').trim());
+          return '|' + cells.filter((c, j) => j === 0 || item.cols.includes(head[j])).join('|') + '|';
+        }).join('\n');
+      } else if (chunk.level === 2 && topics.some(w => !hit(chunk.headTokens, w))) {
+        // keep only the lines about the topic words that the heading itself does not cover
+        const rest = topics.filter(w => !hit(chunk.headTokens, w));
+        const f = focusLines(body, rest);
+        if (f.trim()) body = f;
+      }
       const citationText = `Source: ${chunk.sourceDisplay} › ${chunk.heading}`;
-      citations.push({
-        text: citationText,
-        url: chunk.pageUrl
-      });
-
+      citations.push({ text: citationText, url: chunk.pageUrl });
       botHtml += `
         <div class="chat-chunk-result" ${index > 0 ? 'style="margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--border);"' : ''}>
           <div class="chat-chunk-header" style="font-size: 0.95rem; font-weight: 700; color: var(--primary); margin-bottom: 0.4rem;">
-            📌 ${chunk.heading} <span style="font-size: 0.75rem; font-weight: 400; color: var(--text-subtle);">(${chunk.sourceDisplay})</span>
+            📌 ${chunk.sub || chunk.section} <span style="font-size: 0.75rem; font-weight: 400; color: var(--text-subtle);">(${chunk.sourceDisplay})</span>
           </div>
-          <div class="chat-chunk-body">
-            ${markdownToHtml(chunk.rawContent)}
-          </div>
+          <div class="chat-chunk-body">${markdownToHtml(body)}</div>
           <div class="chat-citation-bar" style="margin-top: 0.6rem; font-size: 0.8rem;">
-            <a href="${chunk.pageUrl}" class="source-tag" target="_self">
-              📖 ${citationText} &rarr;
-            </a>
+            <a href="${chunk.pageUrl}" class="source-tag" target="_self">📖 ${citationText} &rarr;</a>
           </div>
-        </div>
-      `;
+        </div>`;
     });
+
+    // Other places in the wiki that mention the same topic: folded away, short lines only
+    const usedIds = new Set(selected.map(it => it.chunk));
+    const extras = [];
+    scoredResults.slice(0, 12).forEach(({ chunk }) => {
+      if (usedIds.has(chunk) || extras.length >= 3 || chunk.mechId === 'index') return;
+      const f = focusLines(chunk.rawContent, topics).split('\n').filter(l => l.trim() && !/^\|/.test(l))[0];
+      if (f && f.length < 400) extras.push({ chunk, line: f });
+    });
+    if (extras.length) {
+      botHtml += `<details class="chat-more"><summary>More about this in the wiki (${extras.length})</summary>
+        ${extras.map(e => `<div class="chat-more-item">${markdownToHtml(e.line)}<a href="${e.chunk.pageUrl}" class="source-tag">📖 ${e.chunk.sourceDisplay} › ${e.chunk.heading}</a></div>`).join('')}
+      </details>`;
+    }
 
     appendBotResponse(botHtml, citations);
   }, 350);

@@ -57,7 +57,8 @@
       <button class="chat-pill" onclick="askSuggested('Why does SN1 cause racemization?')">🔄 Why does SN1 cause racemization?</button>
       <button class="chat-pill" onclick="askSuggested('What is the stereochemical requirement for E2 elimination?')">📐 Stereochemical requirement for E2?</button>
       <button class="chat-pill" onclick="askSuggested('How does temperature affect E1 versus SN1?')">🌡️ How does temperature affect E1 vs SN1?</button>
-      <button class="chat-pill" onclick="askSuggested('Which solvents favor SN2 and why?')">🧪 Solvents favoring SN2?</button>
+      <button class="chat-pill" onclick="askSuggested('Explain hydroboration')">🅱️ Explain hydroboration</button>
+      <button class="chat-pill" onclick="askSuggested('What is a bromonium ion?')">🟤 What is a bromonium ion?</button>
       <button class="chat-pill" onclick="askSuggested('What is Zaitsev\'s rule versus Hofmann orientation?')">🌿 Zaitsev vs. Hofmann orientation?</button>
     </div>
 
@@ -81,27 +82,58 @@
           </p>
           <p style="margin-bottom: 0.5rem;">
             I retrieve and answer questions strictly grounded in the textbook notes stored in your 
-            <code>wiki/</code> knowledge base (covering <strong>S<sub>N</sub>1, S<sub>N</sub>2, E1, and E2</strong>).
+            <code>wiki/</code> knowledge base (covering <strong>S<sub>N</sub>1, S<sub>N</sub>2, E1, E2</strong> and the <strong>reactions of alkenes</strong>).
           </p>
           <p style="margin-bottom: 0;">
-            Type a question below or click one of the suggested prompts above!
+            Type a question below or click a suggested prompt. Stuck on a textbook problem? Tap <strong>📷</strong> to send a photo — the AI Tutor explains it step by step with electron-flow arrows.
           </p>
         </div>
       </div>
 
+      <!-- Photo preview (Mode B) -->
+      <div id="tutor-preview" class="tutor-preview" hidden></div>
+
       <!-- Input Form -->
       <form id="chat-form" class="chat-input-bar">
+        <label class="tutor-attach" title="Attach a photo of a textbook problem">
+          📷<input type="file" id="tutor-file" accept="image/*" hidden>
+        </label>
         <input 
           type="text" 
           id="chat-input" 
           class="chat-input" 
-          placeholder="Ask a question (e.g. 'Explain Walden inversion in SN2' or 'Why are polar aprotic solvents best?')..." 
+          placeholder="Ask a question (e.g. 'Explain hydroboration') or attach / paste a photo of a problem..." 
           autocomplete="off"
-          required
         >
         <button type="submit" class="chat-send-btn">Ask</button>
       </form>
+      <div class="tutor-toggle-row">
+        <label><input type="checkbox" id="tutor-toggle"> Ask the <strong>AI Tutor</strong> (step-by-step teacher answer with electron-flow diagrams). A photo always goes to the AI Tutor.</label>
+      </div>
     </div>
+
+    <!-- AI Tutor settings (Mode B) -->
+    <details class="card tutor-settings" id="tutor-settings">
+      <summary>⚙️ AI Tutor settings (for photo questions)</summary>
+      <p class="tutor-note">The AI Tutor reads your photo with a vision AI model and teaches it step by step, using your <code>wiki/</code> as its main source.
+      Your API key is saved <strong>only in this browser</strong> (localStorage) and sent only to the provider you choose — it is never stored in the GitHub repo.</p>
+      <p class="tutor-note" id="tutor-proxy-note" hidden>✅ A proxy URL is set in <code>assets/config.js</code>, so no key is needed here.</p>
+      <div class="tutor-grid">
+        <label>Provider
+          <select id="tutor-provider"><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option></select>
+        </label>
+        <label>Model
+          <input id="tutor-model" type="text" spellcheck="false">
+        </label>
+        <label>API key
+          <input id="tutor-key" type="password" autocomplete="off" spellcheck="false" placeholder="paste your own key">
+        </label>
+        <label>Explanation language
+          <select id="tutor-lang"><option>English</option><option value="Traditional Chinese (繁體中文)">繁體中文</option><option value="Burmese (မြန်မာ)">မြန်မာ</option></select>
+        </label>
+      </div>
+      <div class="tutor-actions"><button type="button" id="tutor-save" class="chat-send-btn">Save</button><button type="button" id="tutor-clear" class="tutor-btn-ghost">Remove key</button><span id="tutor-saved"></span></div>
+    </details>
 
     <!-- Explanatory Card -->
     <section class="card">
@@ -117,6 +149,18 @@
           <h4 style="color: var(--primary); margin-bottom: 0.4rem;">Source Citations</h4>
           <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">
             Every response is paired with a direct citation link (e.g. <code>Source: wiki/sn2.md › Stereochemistry</code>) linking straight to the corresponding interactive mechanism page.
+          </p>
+        </div>
+        <div style="background: var(--surface-alt); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
+          <h4 style="color: var(--primary); margin-bottom: 0.4rem;">Focused Answers</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">
+            Notes are split into small passages (every <code>###</code> sub-section). The bot shows only the passage about the topic you asked; other mentions are folded under "More about this in the wiki".
+          </p>
+        </div>
+        <div style="background: var(--surface-alt); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
+          <h4 style="color: var(--primary); margin-bottom: 0.4rem;">Mode B: Photo AI Tutor</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">
+            A photo of a problem is sent with the wiki to a vision model. The answer comes back as steps, each with an electron-flow diagram drawn by <code>assets/tutor.js</code>, plus wiki citations.
           </p>
         </div>
         <div style="background: var(--surface-alt); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
@@ -150,6 +194,7 @@
   <script src="../assets/config.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/chat.js"></script>
+  <script src="../assets/tutor.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();

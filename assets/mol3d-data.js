@@ -1,0 +1,156 @@
+/**
+ * mol3d-data.js — keyframe scenes for the 3D animated models (Chapter 8).
+ * Coordinates are approximate (Å-like units), z = up. Grounded in the
+ * mechanisms described in wiki/*.md (Wade Ch 8). Illustrative, not computed geometries.
+ *
+ * Frame fields:
+ *   atoms  {id:[x,y,z]}            absolute positions
+ *   subs   {id:[parent,dx,dy,dz]}  positions relative to a parent atom
+ *   bonds  [[a,b,order,'partial']]
+ *   arrows [[fromAtomOrBond 'A-B', toAtom]]  electron pair moves during the next transition
+ *   labels {id:'+'|'−'|'δ+'}       hide [ids]       caption (HTML)
+ */
+(function () {
+  const H = (c, side) => [c, side * 0.55, 0.93, 0];          // helpers for planar sp2 H's
+  const Hn = (c, side) => [c, side * 0.55, -0.93, 0];
+  const down = (c, side, z = -0.35) => ({ a: [c, side * 0.5, 0.9, z], b: [c, side * 0.5, -0.9, z] });
+
+  // ---------- propene skeleton (shared) ----------
+  const propEl = { C1: 'C', C2: 'C', C3: 'C', H1a: 'H', H1b: 'H', H2: 'H', H3a: 'H', H3b: 'H', H3c: 'H' };
+  const methylSubs = { H3a: ['C3', 0.95, 0.3, 0], H3b: ['C3', -0.4, 0.62, 0.85], H3c: ['C3', -0.4, 0.62, -0.85] };
+  const propSp2 = { H1a: H('C1', -1), H1b: Hn('C1', -1), H2: ['C2', 0.55, -0.93, 0], ...methylSubs };
+  const propBonds = (cc) => [['C1', 'C2', cc], ['C2', 'C3'], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2'], ['C3', 'H3a'], ['C3', 'H3b'], ['C3', 'H3c']];
+
+  window.MOL3D_SCENES = {
+
+    /* 1. HBr + propene (Markovnikov) */
+    'electrophilic-addition': {
+      title: 'HBr adds to propene', size: 8,
+      el: { ...propEl, Hx: 'H', Br: 'Br' },
+      legend: [['C', 'carbon'], ['H', 'hydrogen'], ['Br', 'bromine']],
+      frames: [
+        { caption: 'Propene + H–Br. The C=C π electrons (above and below the flat alkene) attack H; the H–Br bond electrons leave with Br.',
+          atoms: { C1: [-0.67, 0, 0], C2: [0.67, 0, 0], C3: [1.45, 1.25, 0], Hx: [-0.67, 0, 2.3], Br: [-0.67, 0, 3.75] },
+          subs: propSp2, bonds: [...propBonds(2), ['Hx', 'Br']],
+          arrows: [['C1-C2', 'Hx'], ['Hx-Br', 'Br']] },
+        { caption: 'H bonds to the CH<sub>2</sub> end. The <b>+</b> charge sits on the middle carbon: a <b>2° carbocation</b> (flat, sp<sup>2</sup>) — more stable than 1°. Br<sup>−</sup> is now free.',
+          atoms: { Hx: [-0.95, 0, 1.03], Br: [0.85, -0.3, 3.1] },
+          subs: { H1a: ['C1', -0.5, 0.9, -0.35], H1b: ['C1', -0.5, -0.9, -0.35] },
+          bonds: [...propBonds(1), ['C1', 'Hx']], labels: { C2: '+', Br: '−' },
+          arrows: [['Br', 'C2']] },
+        { caption: 'Br<sup>−</sup> bonds to the carbocation → <b>2-bromopropane</b>. Markovnikov: H went to the carbon with more H atoms; Br to the more substituted carbon.',
+          atoms: { Br: [0.95, -0.1, 1.92], C3: [1.4, 1.15, -0.45] },
+          subs: { H2: ['C2', 0.5, -0.85, -0.4], ...methylSubs },
+          bonds: [...propBonds(1), ['C1', 'Hx'], ['C2', 'Br']] }
+      ]
+    },
+
+    /* 2. Hydroboration–oxidation (syn, anti-Markovnikov) */
+    'syn-addition': {
+      title: 'Hydroboration–oxidation of propene', size: 8.5,
+      el: { ...propEl, B: 'B', Ht: 'H', Hb1: 'H', Hb2: 'H', O: 'O', Ho: 'H' },
+      legend: [['C', 'carbon'], ['H', 'hydrogen'], ['B', 'boron'], ['O', 'oxygen']],
+      frames: [
+        { caption: 'BH<sub>3</sub> has only 6 electrons on B (empty p orbital), so it is an electrophile. It approaches the C=C with B over the less hindered CH<sub>2</sub> end.',
+          atoms: { C1: [-0.67, 0, 0], C2: [0.67, 0, 0], C3: [1.45, 1.25, 0], B: [-0.67, 0, 2.5], Ht: [0.55, 0, 2.5], O: [-0.67, 0, 2.5], Ho: [-0.67, 0, 2.5] },
+          subs: { ...propSp2, Hb1: ['B', -0.6, 0.95, 0.15], Hb2: ['B', -0.6, -0.95, 0.15] },
+          bonds: [...propBonds(2), ['B', 'Ht'], ['B', 'Hb1'], ['B', 'Hb2']], hide: ['O', 'Ho'],
+          arrows: [['C1-C2', 'B'], ['B-Ht', 'C2']] },
+        { caption: '<b>Four-centered transition state</b>: C–B and C–H bonds form while B–H breaks — all on the <b>same face</b>, in one step. δ+ builds on the more substituted carbon.',
+          atoms: { B: [-0.67, 0, 1.75], Ht: [0.67, 0, 1.55] },
+          bonds: [...propBonds(1), ['C1', 'B', 1, 'partial'], ['C2', 'Ht', 1, 'partial'], ['B', 'Ht', 1, 'partial'], ['B', 'Hb1'], ['B', 'Hb2']],
+          subs: { Hb1: ['B', -0.6, 0.95, 0.15], Hb2: ['B', -0.6, -0.95, 0.15] },
+          labels: { C2: 'δ+' }, hide: ['O', 'Ho'] },
+        { caption: 'Alkylborane: H and B added <b>syn</b> (same face). B is on C1, the less substituted carbon.',
+          atoms: { B: [-0.95, 0, 1.5], Ht: [0.9, 0, 1.05], C3: [1.4, 1.15, -0.45], O: [-0.95, 0, 1.5], Ho: [-0.95, 0, 1.5] },
+          subs: { H1a: ['C1', -0.5, 0.9, -0.35], H1b: ['C1', -0.5, -0.9, -0.35], H2: ['C2', 0.5, -0.85, -0.4], ...methylSubs, Hb1: ['B', -0.5, 0.95, 0.4], Hb2: ['B', -0.5, -0.95, 0.4] },
+          bonds: [...propBonds(1), ['C1', 'B'], ['C2', 'Ht'], ['B', 'Hb1'], ['B', 'Hb2']], hide: ['O', 'Ho'] },
+        { caption: 'H<sub>2</sub>O<sub>2</sub> / <sup>−</sup>OH replaces B with OH (retention) → <b>propan-1-ol</b>: anti-Markovnikov, syn addition of H and OH, no rearrangement.',
+          atoms: { O: [-0.95, 0, 1.42], Ho: [-1.85, 0, 1.75], B: [-2.6, 0, 3.4] },
+          subs: { Hb1: ['B', -0.5, 0.95, 0.4], Hb2: ['B', -0.5, -0.95, 0.4] },
+          bonds: [...propBonds(1), ['C1', 'O'], ['O', 'Ho'], ['C2', 'Ht']], hide: ['B', 'Hb1', 'Hb2'] }
+      ]
+    },
+
+    /* 3. Br2 + ethene via bromonium ion (anti) */
+    'anti-addition': {
+      title: 'Bromine adds to ethene', size: 8.5, dy: 0.2,
+      el: { C1: 'C', C2: 'C', H1a: 'H', H1b: 'H', H2a: 'H', H2b: 'H', Br1: 'Br', Br2: 'Br' },
+      legend: [['C', 'carbon'], ['H', 'hydrogen'], ['Br', 'bromine']],
+      frames: [
+        { caption: 'Ethene + Br<sub>2</sub>. The π electrons attack the nearer Br; the Br–Br bond electrons move to the far Br.',
+          atoms: { C1: [-0.67, 0, 0], C2: [0.67, 0, 0], Br1: [0, 0, 2.2], Br2: [0, 0, 4.5] },
+          subs: { H1a: H('C1', -1), H1b: Hn('C1', -1), H2a: H('C2', 1), H2b: Hn('C2', 1) },
+          bonds: [['C1', 'C2', 2], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b'], ['Br1', 'Br2']],
+          arrows: [['C1-C2', 'Br1'], ['Br1-Br2', 'Br2']] },
+        { caption: '<b>Bromonium ion</b>: a 3-membered ring with Br<sup>+</sup> blocking the TOP face. The Br<sup>−</sup> ion is released to the side.',
+          atoms: { Br1: [0, 0, 1.85], Br2: [2.9, 0, 1.4] },
+          subs: { H1a: ['C1', -0.5, 0.9, -0.25], H1b: ['C1', -0.5, -0.9, -0.25], H2a: ['C2', 0.5, 0.9, -0.25], H2b: ['C2', 0.5, -0.9, -0.25] },
+          bonds: [['C1', 'C2'], ['C1', 'Br1'], ['C2', 'Br1'], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b']],
+          labels: { Br1: '+', Br2: '−' } },
+        { caption: 'The top is blocked, so Br<sup>−</sup> must come from the <b>BOTTOM</b> face — a back-side attack, like S<sub>N</sub>2.',
+          atoms: { Br2: [1.3, 0, -2.9] },
+          bonds: [['C1', 'C2'], ['C1', 'Br1'], ['C2', 'Br1'], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b']],
+          labels: { Br1: '+', Br2: '−' }, arrows: [['Br2', 'C2'], ['C2-Br1', 'Br1']] },
+        { caption: 'The ring opens → 1,2-dibromoethane with the two Br atoms on <b>opposite faces</b>: <b>anti addition</b> (on a ring this gives the <i>trans</i> product).',
+          atoms: { Br1: [-0.95, 0, 1.85], Br2: [0.95, 0, -1.85] },
+          subs: { H1a: ['C1', -0.5, 0.9, -0.45], H1b: ['C1', -0.5, -0.9, -0.45], H2a: ['C2', 0.5, 0.9, 0.45], H2b: ['C2', 0.5, -0.9, 0.45] },
+          bonds: [['C1', 'C2'], ['C1', 'Br1'], ['C2', 'Br2'], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b']] }
+      ]
+    },
+
+    /* 4. Ozonolysis of ethene */
+    'oxidative-cleavage': {
+      title: 'Ozonolysis of ethene', size: 9.5,
+      el: { C1: 'C', C2: 'C', H1a: 'H', H1b: 'H', H2a: 'H', H2b: 'H', Oa: 'O', Ob: 'O', Oc: 'O', S: 'S' },
+      legend: [['C', 'carbon'], ['H', 'hydrogen'], ['O', 'oxygen'], ['S', 'S of (CH₃)₂S']],
+      frames: [
+        { caption: 'Ethene + ozone (O<sub>3</sub>). Ozone is high in energy; it adds across the whole C=C in one step (run cold, −78 °C).',
+          atoms: { C1: [-0.67, 0, 0], C2: [0.67, 0, 0], Oa: [-0.65, 0, 2.3], Ob: [0, 0, 2.8], Oc: [0.65, 0, 2.3], S: [0, 0, 4.6] },
+          subs: { H1a: H('C1', -1), H1b: Hn('C1', -1), H2a: H('C2', 1), H2b: Hn('C2', 1) },
+          bonds: [['C1', 'C2', 2], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b'], ['Oa', 'Ob', 2], ['Ob', 'Oc']],
+          labels: { Ob: '+', Oc: '−' }, hide: ['S'],
+          arrows: [['C1-C2', 'Oa'], ['Oc', 'C2']] },
+        { caption: '<b>Molozonide</b> (primary ozonide): a 5-membered ring with two weak O–O bonds. It is very unstable and rearranges at once.',
+          atoms: { Oa: [-0.75, 0, 1.45], Ob: [0, 0, 1.95], Oc: [0.75, 0, 1.45] },
+          subs: { H1a: ['C1', -0.5, 0.9, -0.35], H1b: ['C1', -0.5, -0.9, -0.35], H2a: ['C2', 0.5, 0.9, -0.35], H2b: ['C2', 0.5, -0.9, -0.35] },
+          bonds: [['C1', 'C2'], ['C1', 'Oa'], ['Oa', 'Ob'], ['Ob', 'Oc'], ['Oc', 'C2'], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b']],
+          hide: ['S'] },
+        { caption: '<b>Ozonide</b>: the C–C bond is now broken. The two carbons are joined only through oxygen atoms.',
+          atoms: { C1: [-1.14, 0, 0.23], C2: [1.14, 0, 0.23], Oa: [-0.71, 0, 1.57], Ob: [0.71, 0, 1.57], Oc: [0, 0, -0.6] },
+          subs: { H1a: ['C1', -0.5, 0.85, -0.3], H1b: ['C1', -0.5, -0.85, -0.3], H2a: ['C2', 0.5, 0.85, -0.3], H2b: ['C2', 0.5, -0.85, -0.3] },
+          bonds: [['C1', 'Oa'], ['Oa', 'Ob'], ['Ob', 'C2'], ['C2', 'Oc'], ['Oc', 'C1'], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b']],
+          hide: ['S'], arrows: [['S', 'Ob']] },
+        { caption: '(CH<sub>3</sub>)<sub>2</sub>S takes one O (→ DMSO) and the ozonide splits into two C=O molecules: 2 × formaldehyde (H<sub>2</sub>C=O). With KMnO<sub>4</sub> they would be oxidized further.',
+          atoms: { C1: [-2.2, 0, 0.2], Oa: [-3.4, 0, 0.2], C2: [2.2, 0, 0.2], Oc: [3.4, 0, 0.2], Ob: [0, 0, 2.5], S: [0, 0, 3.9] },
+          subs: { H1a: ['C1', 0.55, 0.93, 0], H1b: ['C1', 0.55, -0.93, 0], H2a: ['C2', -0.55, 0.93, 0], H2b: ['C2', -0.55, -0.93, 0] },
+          bonds: [['C1', 'Oa', 2], ['C2', 'Oc', 2], ['S', 'Ob', 2], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b']] }
+      ]
+    },
+
+    /* 5. Olefin metathesis */
+    'polymerization-metathesis': {
+      title: 'Olefin metathesis', size: 9.5,
+      el: { M: 'M', Ca: 'C', Ha: 'H', R: 'R', C1: 'C', C2: 'C', H1a: 'H', H1b: 'H', H2a: 'H', H2b: 'H' },
+      tags: { M: '[M]', R: 'R' },
+      legend: [['M', 'metal (Ru / Mo)'], ['C', 'carbon'], ['H', 'hydrogen'], ['R', 'R group']],
+      frames: [
+        { caption: 'A metal alkylidene <b>[M]=CHR</b> (Grubbs or Schrock catalyst) meets ethylene (CH<sub>2</sub>=CH<sub>2</sub>).',
+          atoms: { M: [-0.9, 0, 1.7], Ca: [0.9, 0, 1.7], C1: [-0.67, 0, -1.1], C2: [0.67, 0, -1.1] },
+          subs: { Ha: ['Ca', 0.55, 0.93, 0], R: ['Ca', 0.75, -1.2, 0], H1a: H('C1', -1), H1b: Hn('C1', -1), H2a: H('C2', 1), H2b: Hn('C2', 1) },
+          bonds: [['M', 'Ca', 2], ['Ca', 'Ha'], ['Ca', 'R'], ['C1', 'C2', 2], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b']],
+          arrows: [['C1-C2', 'M'], ['M-Ca', 'Ca']] },
+        { caption: 'The two double bonds join into a 4-membered <b>metallacyclobutane</b> ring (M and three carbons).',
+          atoms: { M: [-0.95, 0, 0.8], Ca: [0.75, 0, 0.75], C1: [-0.75, 0, -0.75], C2: [0.75, 0, -0.75] },
+          subs: { Ha: ['Ca', 0.45, 0.85, 0.4], R: ['Ca', 0.6, -1.1, 0.45], H1a: ['C1', -0.4, 0.9, -0.45], H1b: ['C1', -0.4, -0.9, -0.45], H2a: ['C2', 0.4, 0.9, -0.45], H2b: ['C2', 0.4, -0.9, -0.45] },
+          bonds: [['M', 'Ca'], ['M', 'C1'], ['Ca', 'C2'], ['C1', 'C2'], ['Ca', 'Ha'], ['Ca', 'R'], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b']],
+          arrows: [['M-Ca', 'M'], ['C1-C2', 'C2']] },
+        { caption: 'The ring breaks <b>the other way</b>: new <b>[M]=CH<sub>2</sub></b> and new alkene <b>CH<sub>2</sub>=CHR</b>. The alkylidene groups have swapped partners.',
+          atoms: { M: [-2.3, 0, 0.85], C1: [-2.3, 0, -0.55], Ca: [2.0, 0, 0.85], C2: [2.0, 0, -0.5] },
+          subs: { H1a: ['C1', 0, 0.93, -0.55], H1b: ['C1', 0, -0.93, -0.55], H2a: ['C2', 0, 0.93, -0.55], H2b: ['C2', 0, -0.93, -0.55], Ha: ['Ca', 0, 0.93, 0.55], R: ['Ca', 0, -1.15, 0.65] },
+          bonds: [['M', 'C1', 2], ['Ca', 'C2', 2], ['Ca', 'Ha'], ['Ca', 'R'], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b']] }
+      ]
+    }
+  };
+  void down;
+})();

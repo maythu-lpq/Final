@@ -17,6 +17,8 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
 - `pages/`: Contains individual HTML learning pages for each mechanism (`pages/sn1.html`, `pages/sn2.html`, `pages/e1.html`, `pages/e2.html`, plus one page per Chapter 8 wiki note with the same file name).
 - `slides/`: Contains teaching slide materials (`slides/outline.md`, `slides/content.json`, `slides/index.html`).
 - `logs/`: Contains execution and run logs (`logs/slides-run-log.md`).
+- `assets/mol3d.js` + `assets/mol3d-data.js`: 3D animated ball-and-stick models (keyframes + moving electron pairs) shown on the Chapter 8 pages.
+- `tools/llm-proxy-worker.js`: optional server proxy for the AI Tutor (keeps the API key off the site).
 
 ## 3. LLM Wiki & Q&A Rules
 1. **Multimodal Extraction**: When reading PDFs in `raw/`, analyze both text and visual elements (reaction steps, curved arrow electron flow, stereochemistry wedge/dash configurations, and energy diagrams).
@@ -59,6 +61,11 @@ Whenever new textbook chapters or reaction mechanisms (e.g., Addition Reactions)
 - Chatbot page: `pages/chat.html`, using `assets/chat.js`.
 - Mode A (default): Load all `wiki/*.md` files via fetch, split by `##` headings into chunks, rank chunks by keyword match with the user's question, and display the best 1-3 chunks as the answer.
 - Every answer must cite its source file (e.g. "Source: wiki/sn2.md › Stereochemistry"). Link the citation to the matching `pages/*.html`.
+- Answer ONLY what was asked: chunks are `##` sections split further into `###` sub-sections; show the single best passage
+  (two for a comparison), trim mixed sections to the lines about the topic, and fold other mentions under "More about this in the wiki".
+- Mode B (AI Tutor, `assets/tutor.js`): a photo (or the "Ask the AI Tutor" box) sends the question + all `wiki/*.md` to a vision model.
+  The reply is JSON (problem, steps with electron-flow diagrams, answer, tip, wiki citations, notInWiki) rendered as a teacher-style answer.
+  Keys: proxy URL in `assets/config.js`, or the student's own key saved only in their browser (localStorage). Never in the repo.
 - If no chunk matches, reply: "This is not in the wiki yet. Suggested: add it to wiki/<file>.md."
 - NEVER put API keys in any file in this repo. If an LLM backend is added later, call it only through a proxy URL stored in `assets/config.js`.
 - Keep the chatbot working when a new mechanism is added: it must auto-read all files listed in `wiki/index.md`.
