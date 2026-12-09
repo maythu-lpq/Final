@@ -1523,3 +1523,46 @@ body.tw-open #tw-fab { display: none; }
 #tw-panel .tut-step-text, #tw-panel .tut-diagram { margin-left: 0; }
 @media (max-width: 640px) { #tw-fab .tw-fab-text { display: none; } #tw-fab { padding: 0.7rem; } }
 @media print { #tutor-widget { display: none; } }
+
+/* ==========================================================================
+   Side menu (assets/nav.js): one ☰ Menu button instead of the long tab row
+   ========================================================================== */
+.has-side-menu .nav-links { display: none; }
+.has-side-menu .nav-container { flex-wrap: nowrap; justify-content: flex-start; }
+.has-side-menu .nav-right { margin-left: auto; }
+.menu-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; font-size: 0.9rem; flex: none; }
+.menu-btn:hover { border-color: var(--primary); color: var(--primary); }
+.menu-bars { display: inline-flex; flex-direction: column; gap: 3px; }
+.menu-bars i { display: block; width: 16px; height: 2px; border-radius: 2px; background: currentColor; }
+.side-menu-backdrop { position: fixed; inset: 0; z-index: 1100; background: rgba(15, 23, 42, 0.35); opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+.side-menu { position: fixed; top: 0; left: 0; bottom: 0; z-index: 1101; width: min(320px, 86vw); overflow-y: auto;
+  background: var(--surface); border-right: 1px solid var(--border); box-shadow: 12px 0 32px rgba(15, 23, 42, 0.18);
+  transform: translateX(-105%); transition: transform 0.22s ease; padding-bottom: 1.5rem; }
+body.side-menu-open .side-menu { transform: none; }
+body.side-menu-open .side-menu-backdrop { opacity: 1; pointer-events: auto; }
+.side-menu-head { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.1rem; border-bottom: 1px solid var(--border); color: var(--primary); }
+.side-menu-close { border: none; background: none; font-size: 1.1rem; cursor: pointer; color: var(--text-muted); padding: 0.2rem 0.4rem; border-radius: 6px; }
+.side-menu-close:hover { background: var(--surface-alt); }
+.side-home { display: block; margin: 0.75rem 0.75rem 0.25rem; padding: 0.6rem 0.75rem; border-radius: 10px; text-decoration: none; font-weight: 700; color: var(--text); }
+.side-home:hover, .side-home.active { background: var(--surface-alt); color: var(--primary); }
+.side-group { margin: 0.25rem 0.75rem; }
+.side-group-btn { width: 100%; display: flex; align-items: center; gap: 0.65rem; padding: 0.6rem 0.75rem; border: none; border-radius: 10px;
+  background: none; cursor: pointer; text-align: left; font: inherit; color: var(--text); }
+.side-group-btn:hover { background: var(--surface-alt); }
+.side-group-icon { font-size: 1.15rem; flex: none; }
+.side-group-text { display: flex; flex-direction: column; line-height: 1.25; }
+.side-group-text b { font-size: 0.93rem; }
+.side-group-text small { font-size: 0.74rem; color: var(--text-muted); }
+.side-chev { margin-left: auto; font-size: 1.2rem; color: var(--text-muted); transition: transform 0.2s ease; }
+.side-group.open .side-chev { transform: rotate(90deg); }
+.side-group ul { list-style: none; margin: 0.15rem 0 0.4rem 1.55rem; padding: 0 0 0 0.6rem; border-left: 2px solid var(--border); display: none; }
+.side-group.open ul { display: block; }
+.side-group li a { display: flex; flex-direction: column; padding: 0.45rem 0.7rem; border-radius: 8px; text-decoration: none; color: var(--text); line-height: 1.3; }
+.side-group li a span { font-weight: 600; font-size: 0.9rem; }
+.side-group li a small { font-size: 0.72rem; color: var(--text-muted); }
+.side-group li a:hover { background: var(--surface-alt); color: var(--primary); }
+.side-group li a.active { background: var(--primary); color: #FFFFFF; }
+.side-group li a.active small { color: rgba(255, 255, 255, 0.8); }
+@media (max-width: 560px) { .menu-word { display: none; } .has-side-menu .brand .brand-badge { display: none; } }
+@media print { .menu-btn, .side-menu-wrap { display: none; } }

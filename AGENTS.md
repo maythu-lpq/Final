@@ -37,6 +37,8 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
    - Use proper HTML `<sub>` and `<sup>` tags for chemical formulas and charges.
    - Every mechanism page (`pages/*.html`) must include clean **Inline SVG** diagrams illustrating the reaction mechanism (with curved arrows) and a reaction coordinate energy diagram (labeling Transition States and Intermediates).
 3. **Consistent Navigation**: Every page in `pages/*.html` must feature a top navigation bar linking back to `../index.html` and switching between all mechanisms.
+   `assets/nav.js` turns that bar into one ☰ Menu button with a side menu grouped by topic (Substitution & Elimination,
+   Reactions of Alkenes, Study Tools); a group opens on click. Add every new page to the GROUPS list in `assets/nav.js`.
 
 ## 5. Workflow for Adding New Content
 Whenever new textbook chapters or reaction mechanisms (e.g., Addition Reactions) are added to `raw/`, the AI must automatically execute:
