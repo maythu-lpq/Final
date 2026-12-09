@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syn Addition — Hydroboration, Hydrogenation, Carbenes, Syn Dihydroxylation</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="brand">
+        <span>⚗️ O-Chem Mechanism Hub</span>
+        <span class="brand-badge">Syn</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="sn1.html">S<sub>N</sub>1</a></li>
+          <li><a href="sn2.html">S<sub>N</sub>2</a></li>
+          <li><a href="e1.html">E1</a></li>
+          <li><a href="e2.html">E2</a></li>
+          <li><a href="electrophilic-addition.html">Addition</a></li>
+          <li><a href="syn-addition.html" class="active">Syn</a></li>
+          <li><a href="anti-addition.html">Anti</a></li>
+          <li><a href="oxidative-cleavage.html">Cleavage</a></li>
+          <li><a href="polymerization-metathesis.html">Polymer</a></li>
+          <li><a href="predictor.html">Predictor</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="chat.html">Q&amp;A Chat</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> &rsaquo; <span>Reactions of Alkenes (Ch 8)</span> &rsaquo; <span>Syn</span>
+    </div>
+
+    <div class="header-box">
+      <div class="source-cite">📖 Grounded Knowledge: <code>wiki/syn-addition.md</code> &bull; Raw source: <code>raw/ch 8.pdf</code></div>
+      <h1>Syn Addition to Alkenes</h1>
+      <p class="lead">Same-Face Addition &bull; Concerted or Surface Delivery &bull; No Rearrangements</p>
+    </div>
+
+    <section class="card">
+      <h2>1. Overview &amp; Kinetics</h2>
+<p>In a <strong>syn addition</strong>, both new groups add to the <strong>same face</strong> of the C=C. Both groups are delivered together — by a concerted four-centered transition state, a metal surface, or a cyclic ester — so no free carbocation forms.</p><div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Reaction</th><th>Reagent(s)</th><th>Product</th><th>Orientation</th><th>Section</th></tr></thead><tbody><tr><td>Hydroboration–oxidation</td><td>(1) BH<sub>3</sub>·THF (2) H<sub>2</sub>O<sub>2</sub>, <sup>−</sup>OH</td><td>Alcohol</td><td><strong>Anti</strong>-Markovnikov</td><td>8-7</td></tr><tr><td>Catalytic hydrogenation</td><td>H<sub>2</sub> + Pt, Pd, or Ni</td><td>Alkane</td><td>N/A</td><td>8-10</td></tr><tr><td>Simmons–Smith</td><td>CH<sub>2</sub>I<sub>2</sub> + Zn(Cu)</td><td>Cyclopropane</td><td>N/A</td><td>8-11A</td></tr><tr><td>Alpha elimination</td><td>CHBr<sub>3</sub> + 50% NaOH</td><td>Dihalocyclopropane</td><td>N/A</td><td>8-11B</td></tr><tr><td>Syn dihydroxylation</td><td>OsO<sub>4</sub>/H<sub>2</sub>O<sub>2</sub> or cold dilute KMnO<sub>4</sub></td><td><strong>cis</strong>-Diol</td><td>N/A</td><td>8-14</td></tr></tbody></table></div><div class="callout"><div class="callout-title">Kinetics</div><p>No numeric rate law in Wade Ch 8. Hydroboration is <strong>one concerted step</strong>. Hydrogenation is <strong>heterogeneous catalysis</strong> (solid catalyst, room temperature, 1 atm H<sub>2</sub>). OsO<sub>4</sub> is used in catalytic amounts and recycled by H<sub>2</sub>O<sub>2</sub>.</p></div><div class="svg-container">
+<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs>
+<marker id="ax" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/></marker>
+<marker id="cr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker>
+<marker id="cb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker>
+<marker id="half" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 5 z" fill="#7C3AED"/></marker>
+</defs><line x1="60" y1="260" x2="720" y2="260" stroke="#64748B" stroke-width="2" marker-end="url(#ax)"/><line x1="60" y1="260" x2="60" y2="20" stroke="#64748B" stroke-width="2" marker-end="url(#ax)"/><text x="710" y="285" font-size="12" fill="#64748B" text-anchor="end" font-weight="600">Reaction Coordinate →</text><text x="25" y="150" font-size="12" fill="#64748B" transform="rotate(-90 25,150)" text-anchor="middle" font-weight="600">Free Energy (G) →</text><path d="M 80 190 C 205.0 190, 205.0 60, 330 60 C 510.0 60, 510.0 235, 690 235" fill="none" stroke="#2563EB" stroke-width="3.5"/><circle cx="330" cy="60" r="5" fill="#DC2626"/><text x="330" y="48" font-size="12" fill="#DC2626" text-anchor="middle" font-weight="600">Four-centered TS‡</text><circle cx="80" cy="190" r="5" fill="#1E3A8A"/><text x="72" y="212" font-size="12" fill="#1E3A8A" text-anchor="start" font-weight="600">Alkene + BH₃</text><circle cx="690" cy="235" r="5" fill="#1E3A8A"/><text x="690" y="223" font-size="12" fill="#1E3A8A" text-anchor="middle" font-weight="600">Alkylborane</text></svg>
+<div class="svg-caption">Figure 2.1: Hydroboration has a single transition state and no intermediate (concerted).</div></div>
+    </section>
+    <section class="card">
+      <h2>2. Step-by-Step Mechanism</h2>
+<h3>Hydroboration–Oxidation</h3><p>BH<sub>3</sub> has only six valence electrons, so it is a strong electrophile. <strong>B adds to the less substituted carbon</strong> (δ+ is more stable on the more substituted carbon, and B is bulky) and H adds to the more substituted carbon. One BH<sub>3</sub> can react with three alkenes. H<sub>2</sub>O<sub>2</sub>/NaOH then replaces B with OH <strong>with retention</strong>.</p><div class="svg-container">
+<svg viewBox="0 0 800 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs>
+<marker id="ax" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/></marker>
+<marker id="cr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker>
+<marker id="cb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker>
+<marker id="half" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 5 z" fill="#7C3AED"/></marker>
+</defs><rect x="15" y="15" width="370" height="270" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/><text x="200" y="40" font-size="14" fill="#1E3A8A" text-anchor="middle" font-weight="600">Hydroboration — one concerted step</text><text x="120" y="120" font-size="20" fill="#2563EB" text-anchor="middle" font-weight="600">H–BH₂</text><text x="120" y="200" font-size="20" fill="var(--text)" text-anchor="middle" font-weight="600">H₃C–CH=CH₂</text><path d="M 153 183 C 178 160, 176 140, 158 127" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#cr)"/><path d="M 112 127 C 92 150, 100 172, 122 186" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#cb)"/><text x="200" y="250" font-size="12" fill="#64748B" text-anchor="middle" font-weight="600">B → less substituted C; H → more substituted C</text><line x1="385" y1="150" x2="420" y2="150" stroke="#64748B" stroke-width="2" marker-end="url(#ax)"/><rect x="425" y="15" width="360" height="270" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/><text x="605" y="40" font-size="14" fill="#1E3A8A" text-anchor="middle" font-weight="600">Four-centered transition state</text><polygon points="540,110 660,110 660,190 540,190" fill="none" stroke="#94A3B8" stroke-dasharray="5"/><text x="540" y="100" font-size="16" fill="#2563EB" text-anchor="middle" font-weight="600">H</text><text x="660" y="100" font-size="16" fill="#2563EB" text-anchor="middle" font-weight="600">BH₂</text><text x="530" y="215" font-size="13" fill="#DC2626" text-anchor="middle" font-weight="600">Cδ+ (more subst.)</text><text x="675" y="215" font-size="16" fill="var(--text)" text-anchor="middle" font-weight="600">C</text><text x="605" y="255" font-size="12" fill="#0D9488" text-anchor="middle" font-weight="600">Both new bonds on the SAME face → syn</text><text x="605" y="275" font-size="11" fill="#64748B" text-anchor="middle" font-weight="600">then H₂O₂ / ⁻OH: C–B → C–OH (retention)</text></svg>
+<div class="svg-caption">Figure 2.2: Hydroboration of propene — red arrow: π electrons to empty p orbital on B; blue arrow: B–H electrons to carbon. No carbocation, so no rearrangement.</div></div><h3>Catalytic Hydrogenation</h3><p>H<sub>2</sub> is adsorbed on Pt, Pd, or Ni and the H–H bond weakens. One face of the alkene binds to the surface and two H atoms are inserted. Example: 1,2-dideuteriocyclohexene + H<sub>2</sub> → <strong>cis</strong> product.</p><div class="svg-container">
+<svg viewBox="0 0 800 180" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs>
+<marker id="ax" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/></marker>
+<marker id="cr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker>
+<marker id="cb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker>
+<marker id="half" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 5 z" fill="#7C3AED"/></marker>
+</defs><rect x="15" y="10" width="770" height="160" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/><rect x="60" y="125" width="680" height="22" fill="#CBD5E1"/><text x="400" y="141" font-size="12" fill="#1E3A8A" text-anchor="middle" font-weight="600">Pt / Pd / Ni metal surface</text><text x="260" y="55" font-size="16" fill="var(--text)" text-anchor="middle" font-weight="600">C=C (one face down)</text><text x="245" y="115" font-size="16" fill="#2563EB" text-anchor="middle" font-weight="600">H</text><text x="285" y="115" font-size="16" fill="#2563EB" text-anchor="middle" font-weight="600">H</text><path d="M 245 100 L 245 68" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#cb)"/><path d="M 285 100 L 285 68" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#cb)"/><line x1="400" y1="55" x2="470" y2="55" stroke="#64748B" stroke-width="2" marker-end="url(#ax)"/><text x="600" y="60" font-size="16" fill="#0D9488" text-anchor="middle" font-weight="600">H–C–C–H (cis)</text><text x="600" y="95" font-size="12" fill="#64748B" text-anchor="middle" font-weight="600">H atoms come from the surface → syn addition</text></svg>
+<div class="svg-caption">Figure 2.3: Catalytic hydrogenation — both H atoms add from the metal surface to the same face.</div></div><h3>Carbenes → Cyclopropanes</h3><p>A carbene (R<sub>2</sub>C:) adds to C=C in one step. <strong>Simmons–Smith:</strong> CH<sub>2</sub>I<sub>2</sub> + Zn(Cu) → ICH<sub>2</sub>ZnI (carbenoid). <strong>Alpha elimination:</strong> CHBr<sub>3</sub> + base loses H<sup>+</sup> and Br<sup>−</sup> from the same carbon → :CBr<sub>2</sub>. Alkene geometry is kept.</p><h3>Syn Dihydroxylation</h3><p>OsO<sub>4</sub> (or cold, dilute, basic KMnO<sub>4</sub>) adds in one step to form a <strong>cyclic osmate/manganate ester</strong>, which is hydrolyzed to a <strong>cis-diol</strong>. Purple KMnO<sub>4</sub> → brown MnO<sub>2</sub> is a test for alkenes. Warm or acidic KMnO<sub>4</sub> cleaves the C=C instead.</p>
+    </section>
+    <section class="card">
+      <h2>3. Stereochemistry</h2>
+<p>Every reaction on this page is a <strong>syn addition</strong>. On a ring, the two new groups are <strong>cis</strong>. Example: 1-methylcyclopentene + BH<sub>3</sub>·THF, then H<sub>2</sub>O<sub>2</sub>/<sup>−</sup>OH → <strong>trans-2-methylcyclopentanol</strong> (H and OH cis to each other). Cyclohexene + OsO<sub>4</sub> → <strong>cis</strong>-cyclohexane-1,2-diol. Achiral reactants giving chiral products → racemic.</p>
+    </section>
+    <section class="card">
+      <h2>4. Controlling Factors</h2>
+<div class="grid-2"><div class="factor-pill"><h4>1. Substrate (Alkene)</h4><p>Boron goes to the <strong>less substituted, less hindered</strong> carbon. Catalysts bind the less hindered face. Alkene cis/trans geometry is kept (stereospecific).</p></div><div class="factor-pill"><h4>2. Electrophile / Nucleophile</h4><p>BH<sub>3</sub> (electron-deficient B); H<sub>2</sub> on metal; carbene or carbenoid; OsO<sub>4</sub> (high yield) or KMnO<sub>4</sub> (cheap).</p></div><div class="factor-pill"><h4>3. Leaving Group</h4><p>Not applicable to the addition. In alpha elimination, X<sup>−</sup> leaves to make the carbene.</p></div><div class="factor-pill"><h4>4. Solvent &amp; Conditions</h4><p>BH<sub>3</sub>·THF, then basic H<sub>2</sub>O<sub>2</sub>. KMnO<sub>4</sub> must be cold, dilute, and basic.</p></div></div>
+    </section>
+    <section class="card">
+      <h2>5. Related Mechanisms</h2>
+<ul style="margin: 1rem 1.5rem; line-height: 1.8;"><li><a href="electrophilic-addition.html"><strong>Electrophilic Addition</strong></a> &mdash; Markovnikov alcohols (compare with anti-Markovnikov hydroboration).</li><li><a href="anti-addition.html"><strong>Anti Addition</strong></a> &mdash; anti (trans) diols vs. syn (cis) diols.</li><li><a href="oxidative-cleavage.html"><strong>Oxidative Cleavage</strong></a> &mdash; what happens when KMnO<sub>4</sub> is warm or acidic.</li><li><a href="e2.html"><strong>E2 Mechanism</strong></a> &mdash; E2 makes alkenes; hydrogenation turns them back into alkanes.</li></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Organic Chemistry Reaction Mechanism Wiki &bull; Syn &bull; Wade Chapter 8</p>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

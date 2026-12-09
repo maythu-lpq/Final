@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polymerization and Olefin Metathesis</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="brand">
+        <span>⚗️ O-Chem Mechanism Hub</span>
+        <span class="brand-badge">Polymer</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="sn1.html">S<sub>N</sub>1</a></li>
+          <li><a href="sn2.html">S<sub>N</sub>2</a></li>
+          <li><a href="e1.html">E1</a></li>
+          <li><a href="e2.html">E2</a></li>
+          <li><a href="electrophilic-addition.html">Addition</a></li>
+          <li><a href="syn-addition.html">Syn</a></li>
+          <li><a href="anti-addition.html">Anti</a></li>
+          <li><a href="oxidative-cleavage.html">Cleavage</a></li>
+          <li><a href="polymerization-metathesis.html" class="active">Polymer</a></li>
+          <li><a href="predictor.html">Predictor</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="chat.html">Q&amp;A Chat</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> &rsaquo; <span>Reactions of Alkenes (Ch 8)</span> &rsaquo; <span>Polymer</span>
+    </div>
+
+    <div class="header-box">
+      <div class="source-cite">📖 Grounded Knowledge: <code>wiki/polymerization-metathesis.md</code> &bull; Raw source: <code>raw/ch 8.pdf</code></div>
+      <h1>Polymerization &amp; Olefin Metathesis</h1>
+      <p class="lead">Chain-Growth Polymers &bull; Cationic / Radical / Anionic &bull; Alkylidene Exchange</p>
+    </div>
+
+    <section class="card">
+      <h2>1. Overview &amp; Kinetics</h2>
+<p>A <strong>polymer</strong> is a large molecule made of many repeating <strong>monomers</strong>. Alkenes form <strong>addition (chain-growth) polymers</strong>: a reactive intermediate adds to an alkene and creates a new reactive intermediate, again and again. <strong>Olefin metathesis</strong> swaps the =CHR groups between two alkenes using a metal catalyst.</p><div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Process</th><th>Initiator / Catalyst</th><th>Intermediate</th><th>Section</th></tr></thead><tbody><tr><td>Cationic polymerization</td><td>strong acid (BF<sub>3</sub> + H<sub>2</sub>O, H<sub>2</sub>SO<sub>4</sub>)</td><td>carbocation</td><td>8-16A</td></tr><tr><td>Free-radical polymerization</td><td>peroxide (radical initiator)</td><td>radical</td><td>8-16B</td></tr><tr><td>Anionic polymerization</td><td>strong base / carbanion</td><td>carbanion</td><td>8-16C</td></tr><tr><td>Olefin metathesis</td><td>Schrock (Mo) or Grubbs (Ru)</td><td>metallacyclobutane</td><td>8-17</td></tr></tbody></table></div><div class="callout"><div class="callout-title">Kinetics</div><p>No numeric rate law in Wade Ch 8. Polymerizations are <strong>chain reactions</strong>: initiation → propagation → termination. Metathesis is an <strong>equilibrium</strong>; a driving force (escaping ethylene gas or ring strain release) is needed for good yields.</p></div><div class="svg-container">
+<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs>
+<marker id="ax" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/></marker>
+<marker id="cr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker>
+<marker id="cb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker>
+<marker id="half" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 5 z" fill="#7C3AED"/></marker>
+</defs><line x1="60" y1="260" x2="720" y2="260" stroke="#64748B" stroke-width="2" marker-end="url(#ax)"/><line x1="60" y1="260" x2="60" y2="20" stroke="#64748B" stroke-width="2" marker-end="url(#ax)"/><text x="710" y="285" font-size="12" fill="#64748B" text-anchor="end" font-weight="600">Reaction Coordinate →</text><text x="25" y="150" font-size="12" fill="#64748B" transform="rotate(-90 25,150)" text-anchor="middle" font-weight="600">Free Energy (G) →</text><path d="M 80 90 C 115.0 90, 115.0 60, 150 60 C 190.0 60, 190.0 130, 230 130 C 265.0 130, 265.0 100, 300 100 C 340.0 100, 340.0 170, 380 170 C 415.0 170, 415.0 140, 450 140 C 490.0 140, 490.0 210, 530 210 C 565.0 210, 565.0 180, 600 180 C 645.0 180, 645.0 245, 690 245" fill="none" stroke="#2563EB" stroke-width="3.5"/><circle cx="230" cy="130" r="5" fill="#7C3AED"/><text x="230" y="152" font-size="12" fill="#7C3AED" text-anchor="middle" font-weight="600">Radical</text><circle cx="380" cy="170" r="5" fill="#7C3AED"/><text x="380" y="192" font-size="12" fill="#7C3AED" text-anchor="middle" font-weight="600">Radical</text><circle cx="530" cy="210" r="5" fill="#7C3AED"/><text x="530" y="232" font-size="12" fill="#7C3AED" text-anchor="middle" font-weight="600">Radical</text><circle cx="80" cy="90" r="5" fill="#1E3A8A"/><text x="72" y="114" font-size="12" fill="#1E3A8A" text-anchor="start" font-weight="600">Monomer + R•</text><circle cx="690" cy="245" r="5" fill="#1E3A8A"/><text x="690" y="233" font-size="12" fill="#1E3A8A" text-anchor="middle" font-weight="600">Polymer</text></svg>
+<div class="svg-caption">Figure 5.1: Chain-growth polymerization — each propagation step adds one monomer and is downhill (σ bond made, π bond broken).</div></div>
+    </section>
+    <section class="card">
+      <h2>2. Step-by-Step Mechanism</h2>
+<h3>Cationic</h3><p>Acid protonates the alkene (Markovnikov) → carbocation → attacked by the π bond of the next monomer → longer carbocation. Termination: loss of H<sup>+</sup>. Best for monomers that form stable carbocations, such as isobutylene.</p><h3>Free-Radical</h3><p>A peroxide gives radicals that add to the alkene → the more stable carbon radical → adds to the next monomer. Termination: two radicals combine. Used for polyethylene, polystyrene, and PVC.</p><h3>Anionic</h3><p>A strong nucleophile adds to an alkene with an <strong>electron-withdrawing group</strong> (C=O, C≡N) → stabilized carbanion → next monomer. Example: superglue (methyl α-cyanoacrylate).</p><h3>Olefin Metathesis</h3><p>[M]=CHR adds to the alkene → <strong>metallacyclobutane</strong> → breaks the other way → new alkene + new metal alkylidene. Example: 2 propylene ⇌ but-2-ene + ethylene. Nobel Prize 2005 (Chauvin, Grubbs, Schrock).</p><div class="svg-container">
+<svg viewBox="0 0 800 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs>
+<marker id="ax" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/></marker>
+<marker id="cr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker>
+<marker id="cb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker>
+<marker id="half" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 5 z" fill="#7C3AED"/></marker>
+</defs><rect x="15" y="15" width="380" height="270" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/><text x="205" y="40" font-size="14" fill="#1E3A8A" text-anchor="middle" font-weight="600">Free-radical polymerization</text><text x="80" y="110" font-size="20" fill="#7C3AED" text-anchor="middle" font-weight="600">RO•</text><text x="230" y="110" font-size="18" fill="var(--text)" text-anchor="middle" font-weight="600">CH₂=CH–Ph</text><path d="M 92 95 C 130 60, 170 65, 200 92" fill="none" stroke="#7C3AED" stroke-width="2" marker-end="url(#half)"/><path d="M 225 92 C 215 60, 180 60, 165 88" fill="none" stroke="#7C3AED" stroke-width="2" marker-end="url(#half)"/><text x="205" y="170" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="600">RO–CH₂–•CH–Ph</text><text x="205" y="195" font-size="12" fill="#64748B" text-anchor="middle" font-weight="600">→ adds to the next monomer …</text><text x="205" y="240" font-size="12" fill="#0D9488" text-anchor="middle" font-weight="600">initiation → propagation → termination</text><rect x="405" y="15" width="380" height="270" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/><text x="595" y="40" font-size="14" fill="#1E3A8A" text-anchor="middle" font-weight="600">Olefin metathesis (Grubbs / Schrock)</text><text x="495" y="100" font-size="18" fill="#2563EB" text-anchor="middle" font-weight="600">[M]=CHR</text><text x="495" y="160" font-size="16" fill="var(--text)" text-anchor="middle" font-weight="600">R¹CH=CHR²</text><line x1="565" y1="130" x2="600" y2="130" stroke="#64748B" stroke-width="2" marker-end="url(#ax)"/><rect x="625" y="95" width="70" height="60" fill="none" stroke="var(--text)" stroke-width="2"/><text x="618" y="90" font-size="13" fill="#2563EB" text-anchor="middle" font-weight="600">[M]</text><text x="705" y="90" font-size="13" fill="var(--text)" text-anchor="middle" font-weight="600">CHR</text><text x="615" y="172" font-size="13" fill="var(--text)" text-anchor="middle" font-weight="600">CHR¹</text><text x="705" y="172" font-size="13" fill="var(--text)" text-anchor="middle" font-weight="600">CHR²</text><text x="660" y="205" font-size="12" fill="#64748B" text-anchor="middle" font-weight="600">metallacyclobutane</text><text x="595" y="245" font-size="12" fill="#0D9488" text-anchor="middle" font-weight="600">ring breaks the other way → new alkene</text><text x="595" y="265" font-size="12" fill="#0D9488" text-anchor="middle" font-weight="600">+ new [M]=CHR¹</text></svg>
+<div class="svg-caption">Figure 5.2: Left: fishhook arrows (one electron each) for radical chain growth on styrene. Right: alkylidene exchange through a four-membered metallacyclobutane.</div></div>
+    </section>
+    <section class="card">
+      <h2>3. Stereochemistry</h2>
+<p>Chapter 8 does not focus on polymer stereochemistry. Olefin metathesis usually gives a <strong>mixture of cis and trans</strong> alkenes.</p>
+    </section>
+    <section class="card">
+      <h2>4. Controlling Factors</h2>
+<div class="grid-2"><div class="factor-pill"><h4>1. Monomer</h4><p>Cationic: electron-rich alkenes (stable cations). Radical: most vinyl monomers. Anionic: alkenes with electron-withdrawing groups.</p></div><div class="factor-pill"><h4>2. Initiator / Catalyst</h4><p>H<sup>+</sup> → cation; peroxide → radical; strong base → anion; Schrock/Grubbs → metathesis.</p></div><div class="factor-pill"><h4>3. Leaving Group</h4><p>Not applicable. In metathesis a small alkene (ethylene) is released.</p></div><div class="factor-pill"><h4>4. Conditions</h4><p>Chain length depends on propagation vs. termination. Remove gaseous ethylene to drive metathesis forward.</p></div></div>
+    </section>
+    <section class="card">
+      <h2>5. Related Mechanisms</h2>
+<ul style="margin: 1rem 1.5rem; line-height: 1.8;"><li><a href="electrophilic-addition.html"><strong>Electrophilic Addition</strong></a> &mdash; cationic polymerization uses the same carbocation step; radical polymerization resembles radical HBr addition.</li><li><a href="sn1.html"><strong>S<sub>N</sub>1 Mechanism</strong></a> &mdash; same carbocation stability order.</li><li><a href="syn-addition.html"><strong>Syn Addition</strong></a> &mdash; another metal-catalyzed process (hydrogenation).</li></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Organic Chemistry Reaction Mechanism Wiki &bull; Polymer &bull; Wade Chapter 8</p>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

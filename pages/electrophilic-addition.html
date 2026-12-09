@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electrophilic Addition to Alkenes — HX, Hydration, Oxymercuration</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="brand">
+        <span>⚗️ O-Chem Mechanism Hub</span>
+        <span class="brand-badge">Addition</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="sn1.html">S<sub>N</sub>1</a></li>
+          <li><a href="sn2.html">S<sub>N</sub>2</a></li>
+          <li><a href="e1.html">E1</a></li>
+          <li><a href="e2.html">E2</a></li>
+          <li><a href="electrophilic-addition.html" class="active">Addition</a></li>
+          <li><a href="syn-addition.html">Syn</a></li>
+          <li><a href="anti-addition.html">Anti</a></li>
+          <li><a href="oxidative-cleavage.html">Cleavage</a></li>
+          <li><a href="polymerization-metathesis.html">Polymer</a></li>
+          <li><a href="predictor.html">Predictor</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="chat.html">Q&amp;A Chat</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> &rsaquo; <span>Reactions of Alkenes (Ch 8)</span> &rsaquo; <span>Addition</span>
+    </div>
+
+    <div class="header-box">
+      <div class="source-cite">📖 Grounded Knowledge: <code>wiki/electrophilic-addition.md</code> &bull; Raw source: <code>raw/ch 8.pdf</code></div>
+      <h1>Electrophilic Addition to Alkenes</h1>
+      <p class="lead">π Bond as Nucleophile &bull; Markovnikov vs. Anti-Markovnikov &bull; Carbocation Intermediate</p>
+    </div>
+
+    <section class="card">
+      <h2>1. Overview &amp; Kinetics</h2>
+<p>The C=C π electrons are loosely held, so an alkene acts as a <strong>nucleophile</strong> and attacks an <strong>electrophile</strong> such as H<sup>+</sup>. Breaking the weak π bond and making two σ bonds is usually exothermic, so <strong>addition</strong> is the typical alkene reaction.</p><div class="callout"><div class="callout-title">Rate-Determining Step</div><p>Wade does not give a numeric rate law. Step 1 (protonation to form the carbocation) is the slow step, so the reaction goes through the <strong>most stable carbocation</strong> (3° &gt; 2° &gt; 1°) — the same order as in S<sub>N</sub>1 and E1.</p></div><div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Reaction</th><th>Reagent(s)</th><th>Orientation</th><th>Rearrangement?</th><th>Section</th></tr></thead><tbody><tr><td>Hydrohalogenation</td><td>HCl, HBr, HI</td><td>Markovnikov</td><td>Yes</td><td>8-3A</td></tr><tr><td>Radical HBr addition</td><td>HBr + ROOR (peroxides)</td><td><strong>Anti</strong>-Markovnikov</td><td>No</td><td>8-3B</td></tr><tr><td>Acid-catalyzed hydration</td><td>H<sub>2</sub>O, H<sup>+</sup></td><td>Markovnikov</td><td>Yes</td><td>8-4</td></tr><tr><td>Oxymercuration–demercuration</td><td>(1) Hg(OAc)<sub>2</sub>, H<sub>2</sub>O (2) NaBH<sub>4</sub></td><td>Markovnikov</td><td>No</td><td>8-5</td></tr><tr><td>Alkoxymercuration–demercuration</td><td>(1) Hg(OAc)<sub>2</sub>, ROH (2) NaBH<sub>4</sub></td><td>Markovnikov (ether)</td><td>No</td><td>8-6</td></tr></tbody></table></div><div class="svg-container">
+<svg viewBox="0 0 760 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs>
+<marker id="ax" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/></marker>
+<marker id="cr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker>
+<marker id="cb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker>
+<marker id="half" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 5 z" fill="#7C3AED"/></marker>
+</defs><line x1="60" y1="260" x2="720" y2="260" stroke="#64748B" stroke-width="2" marker-end="url(#ax)"/><line x1="60" y1="260" x2="60" y2="20" stroke="#64748B" stroke-width="2" marker-end="url(#ax)"/><text x="710" y="285" font-size="12" fill="#64748B" text-anchor="end" font-weight="600">Reaction Coordinate →</text><text x="25" y="150" font-size="12" fill="#64748B" transform="rotate(-90 25,150)" text-anchor="middle" font-weight="600">Free Energy (G) →</text><path d="M 80 190 C 155.0 190, 155.0 50, 230 50 C 310.0 50, 310.0 150, 390 150 C 460.0 150, 460.0 110, 530 110 C 610.0 110, 610.0 235, 690 235" fill="none" stroke="#2563EB" stroke-width="3.5"/><circle cx="230" cy="50" r="5" fill="#DC2626"/><text x="230" y="38" font-size="12" fill="#DC2626" text-anchor="middle" font-weight="600">TS1‡ (slow)</text><circle cx="390" cy="150" r="5" fill="#0D9488"/><text x="390" y="172" font-size="12" fill="#0D9488" text-anchor="middle" font-weight="600">Carbocation intermediate</text><circle cx="530" cy="110" r="5" fill="#D97706"/><text x="530" y="98" font-size="12" fill="#D97706" text-anchor="middle" font-weight="600">TS2‡</text><circle cx="80" cy="190" r="5" fill="#1E3A8A"/><text x="72" y="212" font-size="12" fill="#1E3A8A" text-anchor="start" font-weight="600">Alkene + HX</text><circle cx="690" cy="235" r="5" fill="#1E3A8A"/><text x="690" y="223" font-size="12" fill="#1E3A8A" text-anchor="middle" font-weight="600">Alkyl halide</text></svg>
+<div class="svg-caption">Figure 1.1: Energy diagram for ionic HX addition — step 1 (protonation) has the highest transition state; the carbocation sits in the valley.</div></div>
+    </section>
+    <section class="card">
+      <h2>2. Step-by-Step Mechanism</h2>
+<h3>HX Addition (Markovnikov)</h3><p><strong>Step 1:</strong> the π bond attacks H of H–X; H adds to the less substituted carbon, giving the more substituted carbocation. <strong>Step 2:</strong> X<sup>−</sup> attacks the carbocation.</p><div class="callout"><div class="callout-title">Markovnikov's Rule</div><p>Original: H adds to the carbon that already has <strong>more H atoms</strong>. Extended: the electrophile adds so as to form the <strong>most stable intermediate</strong>. Example: 2-methylbut-2-ene + HBr → 2-bromo-2-methylbutane.</p></div><div class="svg-container">
+<svg viewBox="0 0 800 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs>
+<marker id="ax" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/></marker>
+<marker id="cr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker>
+<marker id="cb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker>
+<marker id="half" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 5 z" fill="#7C3AED"/></marker>
+</defs><rect x="15" y="15" width="380" height="270" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/><text x="205" y="40" font-size="14" fill="#1E3A8A" text-anchor="middle" font-weight="600">Step 1 — Protonation (slow)</text><text x="110" y="150" font-size="20" fill="var(--text)" text-anchor="middle" font-weight="600">H₃C–CH=CH₂</text><text x="300" y="150" font-size="20" fill="var(--text)" text-anchor="middle" font-weight="600">H–Br</text><path d="M 150 130 C 180 80, 250 80, 282 128" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#cr)"/><path d="M 305 158 C 315 195, 335 195, 335 165" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#cb)"/><text x="205" y="235" font-size="12" fill="#64748B" text-anchor="middle" font-weight="600">π bond attacks H; H adds to the CH₂ end</text><text x="205" y="255" font-size="12" fill="#0D9488" text-anchor="middle" font-weight="600">→ 2° carbocation (more stable)</text><line x1="395" y1="150" x2="425" y2="150" stroke="#64748B" stroke-width="2" marker-end="url(#ax)"/><rect x="430" y="15" width="355" height="270" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/><text x="607" y="40" font-size="14" fill="#1E3A8A" text-anchor="middle" font-weight="600">Step 2 — Capture (fast)</text><text x="540" y="150" font-size="20" fill="#0D9488" text-anchor="middle" font-weight="600">H₃C–C⁺H–CH₃</text><text x="540" y="200" font-size="20" fill="#DC2626" text-anchor="middle" font-weight="600">:Br⁻</text><path d="M 530 190 C 505 180, 515 165, 535 160" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#cr)"/><line x1="640" y1="150" x2="668" y2="150" stroke="#64748B" stroke-width="2" marker-end="url(#ax)"/><text x="722" y="145" font-size="13" fill="var(--text)" text-anchor="middle" font-weight="600">H₃C–CHBr–CH₃</text><text x="725" y="170" font-size="11" fill="#64748B" text-anchor="middle" font-weight="600">2-bromopropane</text><text x="607" y="255" font-size="12" fill="#0D9488" text-anchor="middle" font-weight="600">Markovnikov product</text></svg>
+<div class="svg-caption">Figure 1.2: Curved-arrow mechanism of HBr addition to propene. Red arrows: electron pairs attacking; blue: bond electrons leaving with Br.</div></div><h3>Radical HBr Addition (Anti-Markovnikov)</h3><p>With peroxides (ROOR), the weak O–O bond breaks into RO•, which makes Br•. Br• adds first to the less substituted carbon, giving the more stable radical; that radical then takes H from HBr. This works <strong>only with HBr</strong>, not HCl or HI (Kharasch &amp; Mayo, 1933).</p><div class="svg-container">
+<svg viewBox="0 0 800 170" width="100%" xmlns="http://www.w3.org/2000/svg" role="img"><defs>
+<marker id="ax" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/></marker>
+<marker id="cr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker>
+<marker id="cb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker>
+<marker id="half" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 5 z" fill="#7C3AED"/></marker>
+</defs><rect x="15" y="10" width="770" height="150" rx="8" fill="var(--surface-alt)" stroke="var(--border)"/><text x="130" y="60" font-size="20" fill="#7C3AED" text-anchor="middle" font-weight="600">Br•</text><text x="250" y="60" font-size="18" fill="var(--text)" text-anchor="middle" font-weight="600">CH₂=CH–CH₃</text><path d="M 140 45 C 170 15, 210 20, 232 45" fill="none" stroke="#7C3AED" stroke-width="2" marker-end="url(#half)"/><path d="M 262 45 C 250 15, 215 15, 200 40" fill="none" stroke="#7C3AED" stroke-width="2" marker-end="url(#half)"/><line x1="330" y1="55" x2="370" y2="55" stroke="#64748B" stroke-width="2" marker-end="url(#ax)"/><text x="470" y="60" font-size="18" fill="#7C3AED" text-anchor="middle" font-weight="600">Br–CH₂–•CH–CH₃</text><text x="470" y="85" font-size="11" fill="#64748B" text-anchor="middle" font-weight="600">2° radical (more stable)</text><line x1="575" y1="55" x2="615" y2="55" stroke="#64748B" stroke-width="2" marker-end="url(#ax)"/><text x="595.0" y="47" font-size="11" fill="#64748B" text-anchor="middle" font-weight="600">H–Br</text><text x="690" y="60" font-size="16" fill="var(--text)" text-anchor="middle" font-weight="600">Br–CH₂CH₂CH₃</text><text x="690" y="85" font-size="11" fill="#7C3AED" text-anchor="middle" font-weight="600">+ Br• (chain)</text><text x="400" y="135" font-size="12" fill="#64748B" text-anchor="middle" font-weight="600">Fishhook (half-headed) arrows show one electron moving. Br adds to the less substituted carbon → anti-Markovnikov.</text></svg>
+<div class="svg-caption">Figure 1.3: Propagation steps of the free-radical (peroxide) addition of HBr.</div></div><h3>Acid-Catalyzed Hydration</h3><p>Protonation → carbocation → water attacks → loss of H<sup>+</sup>. H<sup>+</sup> is regenerated (catalyst). Hydration is the <strong>reverse of E1 dehydration</strong>: excess water favors the alcohol; heat and removing water favor the alkene (principle of microscopic reversibility).</p><h3>Oxymercuration–Demercuration</h3><p><sup>+</sup>HgOAc adds to form a three-membered <strong>mercurinium ion</strong> (no free carbocation). Water attacks the <strong>more substituted</strong> carbon from the back side; NaBH<sub>4</sub> then replaces Hg with H. Result: Markovnikov alcohol, <strong>no rearrangement</strong>. With ROH instead of water (alkoxymercuration) the product is an <strong>ether</strong>. Mercury compounds are very toxic.</p>
+    </section>
+    <section class="card">
+      <h2>3. Stereochemistry</h2>
+<p>The carbocation (and the radical) is <strong>planar sp<sup>2</sup></strong>, so the nucleophile can attack either face. When a new stereocenter forms from achiral reactants, a <strong>racemic mixture</strong> is formed. Wade lists the stereochemistry of these reactions as <strong>N/A</strong>.</p>
+    </section>
+    <section class="card">
+      <h2>4. Controlling Factors</h2>
+<div class="grid-2"><div class="factor-pill"><h4>1. Substrate (Alkene)</h4><p>More substituted alkene carbons carry the positive charge. The <strong>nucleophile</strong> ends up on the <strong>more substituted</strong> carbon (ionic). 1,2-hydride or methyl shifts occur with HX and H<sub>3</sub>O<sup>+</sup>.</p></div><div class="factor-pill"><h4>2. Electrophile / Nucleophile</h4><p>Electrophile: H<sup>+</sup>, <sup>+</sup>HgOAc, or Br•. Nucleophile: X<sup>−</sup>, H<sub>2</sub>O, ROH.</p></div><div class="factor-pill"><h4>3. Leaving Group</h4><p>Not applicable — nothing leaves the alkene. (In reverse E1 dehydration, H<sub>2</sub>O is the leaving group.)</p></div><div class="factor-pill"><h4>4. Solvent &amp; Conditions</h4><p>Peroxides/light → radical, anti-Markovnikov HBr. Dilute acid + excess water → hydration. Use oxymercuration for Markovnikov alcohol without rearrangement.</p></div></div>
+    </section>
+    <section class="card">
+      <h2>5. Related Mechanisms</h2>
+<ul style="margin: 1rem 1.5rem; line-height: 1.8;"><li><a href="sn1.html"><strong>S<sub>N</sub>1 Mechanism</strong></a> &mdash; same carbocation stability order and 1,2-shifts.</li><li><a href="e1.html"><strong>E1 Mechanism</strong></a> &mdash; acid hydration is the reverse of E1 dehydration.</li><li><a href="syn-addition.html"><strong>Syn Addition</strong></a> &mdash; hydroboration gives the anti-Markovnikov alcohol.</li><li><a href="anti-addition.html"><strong>Anti Addition</strong></a> &mdash; halonium ions are opened like the mercurinium ion.</li><li><a href="polymerization-metathesis.html"><strong>Polymerization &amp; Metathesis</strong></a> &mdash; cationic polymerization is repeated electrophilic addition.</li></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Organic Chemistry Reaction Mechanism Wiki &bull; Addition &bull; Wade Chapter 8</p>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>
