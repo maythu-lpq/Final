@@ -1580,3 +1580,39 @@ body.side-menu-open .side-menu-backdrop { opacity: 1; pointer-events: auto; }
 .m2d-key .k-src { background: #FDE047; box-shadow: 0 0 6px #FDE047; }
 .m2d-key .k-tgt { border: 2px dashed #DC2626; }
 .m2d-key .k-arr { width: 18px; height: 0; border-top: 2.5px solid #DC2626; border-radius: 0; }
+
+/* ==========================================================================
+   Arrow-Pushing Game (assets/arrow-game.js)
+   ========================================================================== */
+.ag-wrap { display: grid; grid-template-columns: 220px 1fr; gap: 1.2rem; }
+.ag-list { display: flex; flex-direction: column; gap: 0.8rem; }
+.ag-group h4 { margin: 0 0 0.35rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+.ag-prob { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 0.4rem; text-align: left; font: inherit; font-size: 0.88rem;
+  padding: 0.45rem 0.65rem; margin-bottom: 0.25rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.ag-prob:hover { border-color: var(--primary); }
+.ag-prob.on { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+.ag-prob small { font-size: 0.7rem; flex: none; }
+.ag-top { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+.ag-title { margin: 0; color: var(--primary); font-size: 1.15rem; margin-right: auto; }
+.ag-step { font-size: 0.78rem; font-weight: 700; color: #FFFFFF; background: var(--primary); border-radius: 999px; padding: 0.15rem 0.6rem; }
+.ag-score { font-weight: 800; color: #16A34A; }
+.ag-task { margin: 0.6rem 0; font-size: 0.95rem; }
+.ag-board { border: 2px dashed var(--border); border-radius: 12px; background: var(--surface); touch-action: none; user-select: none; }
+.ag-board svg { display: block; cursor: crosshair; }
+.ag-hit { fill: transparent; stroke: none; cursor: pointer; }
+.ag-hit.ag-bond { fill: rgba(37, 99, 235, 0.07); }
+.ag-hit.on { fill: rgba(37, 99, 235, 0.18); stroke: #2563EB; stroke-width: 1.2; }
+.ag-shake { animation: agShake 0.35s ease 2; }
+@keyframes agShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.ag-feedback { min-height: 2.6em; margin: 0.7rem 0; padding: 0.55rem 0.8rem; border-radius: 8px; font-size: 0.92rem; line-height: 1.5; }
+.ag-feedback:empty { padding: 0; min-height: 0; }
+.ag-feedback.ok { background: #DCFCE7; color: #14532D; border: 1px solid #86EFAC; }
+.ag-feedback.bad { background: #FEE2E2; color: #7F1D1D; border: 1px solid #FCA5A5; }
+.ag-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ag-controls button { font: inherit; font-size: 0.88rem; padding: 0.45rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.ag-controls button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.ag-controls button:disabled { opacity: 0.45; cursor: default; }
+.ag-controls .ag-next { background: var(--primary); color: #FFFFFF; border-color: var(--primary); font-weight: 700; margin-left: auto; }
+.ag-controls .ag-next:hover { color: #FFFFFF; filter: brightness(1.1); }
+.ag-help { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.8rem; }
+@media (max-width: 760px) { .ag-wrap { grid-template-columns: 1fr; } .ag-list { flex-direction: row; overflow-x: auto; } .ag-group { min-width: 200px; } }

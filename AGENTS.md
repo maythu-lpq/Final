@@ -20,6 +20,8 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
 - `assets/mol3d.js` + `assets/mol3d-data.js`: 3D animated ball-and-stick models (keyframes + moving electron pairs) on every mechanism page.
 - `assets/mech2d.js` + `assets/mech2d-data.js`: 2D zigzag (bond-line) animated mechanisms on every mechanism page — the electron source
   glows yellow, the attacked atom gets a red ring, curved arrows draw one by one, then bonds break/form. Every new mechanism page needs a scene.
+- `pages/arrow-game.html` + `assets/arrow-game.js` + `assets/arrow-game-data.js`: Arrow-Pushing Game. Students draw each step's
+  curved arrows (drag or tap-tap); problems = every `mech2d` scene + extra practice problems. Add new mechanisms to its ORDER list.
 - `tools/llm-proxy-worker.js`: optional server proxy for the AI Tutor (keeps the API key off the site).
 
 ## 3. LLM Wiki & Q&A Rules
