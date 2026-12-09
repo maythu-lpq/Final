@@ -14,7 +14,10 @@
     B:  { r: 0.40, c: '#FDBA74', e: '#C2410C' },
     M:  { r: 0.66, c: '#0D9488', e: '#134E4A' },
     R:  { r: 0.48, c: '#8B5CF6', e: '#4C1D95' },
-    S:  { r: 0.50, c: '#FACC15', e: '#A16207' }
+    S:  { r: 0.50, c: '#FACC15', e: '#A16207' },
+    Me: { r: 0.50, c: '#94A3B8', e: '#334155' },
+    Et: { r: 0.54, c: '#A78BFA', e: '#5B21B6' },
+    Pr: { r: 0.54, c: '#34D399', e: '#065F46' }
   };
   const HOLD = 1700, MOVE = 1600;               // ms per keyframe hold / transition
   const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -205,7 +208,9 @@
     if (moving) (fA.arrows || []).forEach(([from, to]) => {
       const src = from.includes('-') ? from.split('-') : [from];
       const p0 = src.map(id => pos[id]).reduce((m, p) => m.map((v, j) => v + p[j] / src.length), [0, 0, 0]);
-      const p2 = pos[to]; if (!p2) return;
+      const dst = to.includes('-') ? to.split('-') : [to];
+      if (dst.some(id => !pos[id])) return;
+      const p2 = dst.map(id => pos[id]).reduce((m, p) => m.map((v, j) => v + p[j] / dst.length), [0, 0, 0]);
       const mid = [(p0[0] + p2[0]) / 2, (p0[1] + p2[1]) / 2 + 0.6, (p0[2] + p2[2]) / 2 + 0.6];
       const at = u => [0, 1, 2].map(j => (1 - u) * (1 - u) * p0[j] + 2 * (1 - u) * u * mid[j] + u * u * p2[j]);
       const u = Math.min(1, this.t * 1.25);

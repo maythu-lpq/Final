@@ -154,3 +154,122 @@
   };
   void down;
 })();
+
+/* ---------- Chapters 6–7: SN2, SN1, E2, E1 ---------- */
+(function () {
+  const dn = [[1.42, 0, -0.5], [-0.71, 1.23, -0.5], [-0.71, -1.23, -0.5]];   // umbrella pointing down
+  const flat = [[1.5, 0, 0], [-0.75, 1.3, 0], [-0.75, -1.3, 0]];             // planar sp2
+  const pos3 = (ids, base, v) => Object.fromEntries(ids.map((id, i) => [id, [base, ...v[i]]]));
+  const tags = { Me: 'CH₃', Et: 'Et', Pr: 'Pr', Me2: 'CH₃', Me3: 'CH₃' };
+
+  Object.assign(window.MOL3D_SCENES, {
+
+    /* SN2: Walden inversion */
+    sn2: {
+      title: 'SN2 back-side attack with inversion',
+      el: { C: 'C', H: 'H', Me: 'Me', Et: 'Et', Br: 'Br', O: 'O', Ho: 'H' }, tags,
+      legend: [['C', 'carbon'], ['H', 'hydrogen'], ['Br', 'bromine'], ['O', 'oxygen'], ['Me', 'CH₃'], ['Et', 'ethyl']],
+      frames: [
+        { caption: 'OH<sup>−</sup> (nucleophile) approaches from the side <b>opposite</b> to Br (the leaving group): back-side attack. The three groups form an "umbrella" pointing toward OH<sup>−</sup>.',
+          atoms: { C: [0, 0, 0], Br: [1.95, 0, 0], O: [-3.3, 0, 0] },
+          subs: { H: ['C', -0.36, 1.03, 0], Me: ['C', -0.5, -0.72, 1.25], Et: ['C', -0.5, -0.72, -1.25], Ho: ['O', -0.9, 0, 0.35] },
+          bonds: [['C', 'Br'], ['C', 'H'], ['C', 'Me'], ['C', 'Et'], ['O', 'Ho']],
+          labels: { O: '−' }, arrows: [['O', 'C'], ['C-Br', 'Br']] },
+        { caption: '<b>Transition state</b> (one step, no intermediate): the O–C bond is forming while the C–Br bond is breaking. The three groups are flat — the umbrella is turning inside out.',
+          atoms: { O: [-2.0, 0, 0], Br: [2.3, 0, 0] },
+          subs: { H: ['C', 0, 1.08, 0], Me: ['C', 0, -0.75, 1.3], Et: ['C', 0, -0.75, -1.3], Ho: ['O', -0.9, 0, 0.35] },
+          bonds: [['C', 'O', 1, 'partial'], ['C', 'Br', 1, 'partial'], ['C', 'H'], ['C', 'Me'], ['C', 'Et'], ['O', 'Ho']],
+          labels: { O: 'δ−', Br: 'δ−' } },
+        { caption: 'Product: the umbrella has flipped — <b>Walden inversion</b> (R → S). Br<sup>−</sup> leaves. Rate = k[substrate][Nu].',
+          atoms: { O: [-1.43, 0, 0], Br: [3.9, 0, 0] },
+          subs: { H: ['C', 0.36, 1.03, 0], Me: ['C', 0.5, -0.72, 1.25], Et: ['C', 0.5, -0.72, -1.25], Ho: ['O', -0.6, 0, 0.75] },
+          bonds: [['C', 'O'], ['C', 'H'], ['C', 'Me'], ['C', 'Et'], ['O', 'Ho']],
+          labels: { Br: '−' } }
+      ]
+    },
+
+    /* SN1: ionization, planar carbocation, attack from both faces */
+    sn1: {
+      title: 'SN1 ionization and racemization',
+      el: { C: 'C', Me: 'Me', Et: 'Et', Pr: 'Pr', Br: 'Br', O1: 'O', H1a: 'H', H1b: 'H', O2: 'O', H2a: 'H', H2b: 'H' }, tags,
+      legend: [['C', 'carbon'], ['Br', 'bromine'], ['O', 'oxygen (H₂O)'], ['Me', 'CH₃'], ['Et', 'ethyl'], ['Pr', 'propyl']],
+      frames: [
+        { caption: 'A 3° alkyl bromide. <b>Step 1 (slow, rate-determining)</b>: the C–Br bond breaks by itself; both electrons go to Br.',
+          atoms: { C: [0, 0, 0], Br: [0, 0, 1.95], O1: [0, 0, 3.2], O2: [0, 0, -3.2] },
+          subs: { ...pos3(['Me', 'Et', 'Pr'], 'C', dn), H1a: ['O1', 0.75, 0, 0.55], H1b: ['O1', -0.75, 0, 0.55], H2a: ['O2', 0.75, 0, -0.55], H2b: ['O2', -0.75, 0, -0.55] },
+          bonds: [['C', 'Br'], ['C', 'Me'], ['C', 'Et'], ['C', 'Pr']],
+          hide: ['O1', 'H1a', 'H1b', 'O2', 'H2a', 'H2b'], arrows: [['C-Br', 'Br']] },
+        { caption: '<b>Carbocation</b>: flat (sp<sup>2</sup>) with an empty p orbital above and below. Br<sup>−</sup> has left. Rate = k[substrate].',
+          atoms: { Br: [2.6, 1.6, 2.6] },
+          subs: pos3(['Me', 'Et', 'Pr'], 'C', flat),
+          bonds: [['C', 'Me'], ['C', 'Et'], ['C', 'Pr']], labels: { C: '+', Br: '−' },
+          hide: ['O1', 'H1a', 'H1b', 'O2', 'H2a', 'H2b'] },
+        { caption: '<b>Step 2 (fast)</b>: water can attack the flat carbocation from the <b>top</b> or the <b>bottom</b> face with equal chance.',
+          atoms: { O1: [0, 0, 2.6], O2: [0, 0, -2.6] },
+          subs: { H1a: ['O1', 0.75, 0, 0.55], H1b: ['O1', -0.75, 0, 0.55], H2a: ['O2', 0.75, 0, -0.55], H2b: ['O2', -0.75, 0, -0.55] },
+          bonds: [['C', 'Me'], ['C', 'Et'], ['C', 'Pr']], labels: { C: '+', Br: '−' },
+          arrows: [['O1', 'C'], ['O2', 'C']] },
+        { caption: 'Attack from the top gives this product; attack from the bottom gives its <b>mirror image</b>. 50 : 50 → <b>racemization</b> (after loss of H<sup>+</sup>, an alcohol).',
+          atoms: { O1: [0, 0, 1.45], O2: [0, 0, -3.0] },
+          subs: { ...pos3(['Me', 'Et', 'Pr'], 'C', dn), H1a: ['O1', 0.75, 0, 0.55], H1b: ['O1', -0.75, 0, 0.55], H2a: ['O2', 0.75, 0, -0.55], H2b: ['O2', -0.75, 0, -0.55] },
+          bonds: [['C', 'O1'], ['O1', 'H1a'], ['O1', 'H1b'], ['C', 'Me'], ['C', 'Et'], ['C', 'Pr']],
+          labels: { O1: '+', Br: '−' }, hide: ['O2', 'H2a', 'H2b'] }
+      ]
+    },
+
+    /* E2: anti-periplanar, one step */
+    e2: {
+      title: 'E2 anti-periplanar elimination',
+      el: { Ca: 'C', Cb: 'C', Hb: 'H', Hb2: 'H', Hb3: 'H', Ha1: 'H', Ha2: 'H', Br: 'Br', O: 'O', Ho: 'H' }, tags,
+      legend: [['C', 'carbon'], ['H', 'hydrogen'], ['Br', 'bromine'], ['O', 'oxygen (base)']],
+      frames: [
+        { caption: 'The β-H (bottom) and Br (top) are <b>anti-periplanar</b>: 180° apart, in one plane. A strong base (OH<sup>−</sup>) comes for the β-H.',
+          atoms: { Ca: [0.77, 0, 0], Cb: [-0.77, 0, 0], O: [-1.5, 0, -2.9] },
+          subs: { Br: ['Ca', 0.45, 0, 1.9], Ha1: ['Ca', 0.4, 0.92, -0.45], Ha2: ['Ca', 0.4, -0.92, -0.45],
+                  Hb: ['Cb', -0.4, 0, -1.0], Hb2: ['Cb', -0.4, 0.92, 0.45], Hb3: ['Cb', -0.4, -0.92, 0.45], Ho: ['O', -0.9, 0, -0.3] },
+          bonds: [['Ca', 'Cb'], ['Ca', 'Br'], ['Ca', 'Ha1'], ['Ca', 'Ha2'], ['Cb', 'Hb'], ['Cb', 'Hb2'], ['Cb', 'Hb3'], ['O', 'Ho']],
+          labels: { O: '−' }, arrows: [['O', 'Hb'], ['Cb-Hb', 'Ca-Cb'], ['Ca-Br', 'Br']] },
+        { caption: '<b>One concerted step</b>: O–H forms, C–H breaks, the π bond forms and C–Br breaks — all at the same time (rate = k[substrate][base]).',
+          atoms: { O: [-1.45, 0, -2.4] },
+          subs: { Br: ['Ca', 0.3, 0, 2.3], Hb: ['Cb', -0.35, 0, -1.4], Ha1: ['Ca', 0.5, 0.92, -0.25], Ha2: ['Ca', 0.5, -0.92, -0.25], Hb2: ['Cb', -0.5, 0.92, 0.25], Hb3: ['Cb', -0.5, -0.92, 0.25], Ho: ['O', -0.9, 0, -0.3] },
+          bonds: [['Ca', 'Cb', 1], ['Ca', 'Br', 1, 'partial'], ['Cb', 'Hb', 1, 'partial'], ['O', 'Hb', 1, 'partial'], ['Ca', 'Ha1'], ['Ca', 'Ha2'], ['Cb', 'Hb2'], ['Cb', 'Hb3'], ['O', 'Ho']],
+          labels: { O: 'δ−', Br: 'δ−' } },
+        { caption: 'Products: a flat <b>alkene</b> (C=C), water and Br<sup>−</sup>. No carbocation, so no rearrangement.',
+          atoms: { Ca: [0.67, 0, 0], Cb: [-0.67, 0, 0], O: [-1.7, 0, -2.6] },
+          subs: { Br: ['Ca', 0.9, 0, 3.0], Hb: ['O', 0.55, 0, 0.75], Ha1: ['Ca', 0.55, 0.93, 0], Ha2: ['Ca', 0.55, -0.93, 0], Hb2: ['Cb', -0.55, 0.93, 0], Hb3: ['Cb', -0.55, -0.93, 0], Ho: ['O', -0.9, 0, -0.3] },
+          bonds: [['Ca', 'Cb', 2], ['Ca', 'Ha1'], ['Ca', 'Ha2'], ['Cb', 'Hb2'], ['Cb', 'Hb3'], ['O', 'Hb'], ['O', 'Ho']],
+          labels: { Br: '−' } }
+      ]
+    },
+
+    /* E1: carbocation, then loss of beta-H */
+    e1: {
+      title: 'E1 elimination through a carbocation',
+      el: { C: 'C', C1: 'C', Hb: 'H', H1b: 'H', H1c: 'H', Me2: 'Me', Me3: 'Me', Br: 'Br', O: 'O', Ho1: 'H', Ho2: 'H' }, tags,
+      legend: [['C', 'carbon'], ['H', 'hydrogen'], ['Br', 'bromine'], ['O', 'oxygen (H₂O)'], ['Me', 'CH₃']],
+      frames: [
+        { caption: '<b>Step 1 (slow)</b>: the C–Br bond breaks by itself (same first step as S<sub>N</sub>1). Rate = k[substrate].',
+          atoms: { C: [0, 0, 0], Br: [0, 0, 1.95], O: [3.0, 0, 2.7] },
+          subs: { C1: ['C', 1.42, 0, -0.5], Me2: ['C', -0.71, 1.23, -0.5], Me3: ['C', -0.71, -1.23, -0.5],
+                  Hb: ['C1', 0.35, 0, 1.0], H1b: ['C1', 0.35, 0.9, -0.5], H1c: ['C1', 0.35, -0.9, -0.5], Ho1: ['O', 0.75, 0, 0.55], Ho2: ['O', -0.45, 0, 0.75] },
+          bonds: [['C', 'Br'], ['C', 'C1'], ['C', 'Me2'], ['C', 'Me3'], ['C1', 'Hb'], ['C1', 'H1b'], ['C1', 'H1c']],
+          hide: ['O', 'Ho1', 'Ho2'], arrows: [['C-Br', 'Br']] },
+        { caption: '<b>Carbocation</b> (flat, empty p orbital). A C–H bond on the next carbon (β-H) lines up with the empty p orbital.',
+          atoms: { Br: [-2.4, 1.8, 2.4] },
+          subs: { C1: ['C', 1.5, 0, 0], Me2: ['C', -0.75, 1.3, 0], Me3: ['C', -0.75, -1.3, 0], Hb: ['C1', 0.35, 0, 1.0], H1b: ['C1', 0.35, 0.9, -0.5], H1c: ['C1', 0.35, -0.9, -0.5] },
+          bonds: [['C', 'C1'], ['C', 'Me2'], ['C', 'Me3'], ['C1', 'Hb'], ['C1', 'H1b'], ['C1', 'H1c']],
+          labels: { C: '+', Br: '−' }, hide: ['O', 'Ho1', 'Ho2'] },
+        { caption: '<b>Step 2 (fast)</b>: a weak base (H<sub>2</sub>O) removes the β-H. The C–H electrons move in to make the C=C π bond.',
+          atoms: { O: [2.3, 0, 2.3] },
+          subs: { Ho1: ['O', 0.75, 0, 0.55], Ho2: ['O', -0.45, 0, 0.75] },
+          bonds: [['C', 'C1'], ['C', 'Me2'], ['C', 'Me3'], ['C1', 'Hb'], ['C1', 'H1b'], ['C1', 'H1c']],
+          labels: { C: '+', Br: '−' }, arrows: [['O', 'Hb'], ['C1-Hb', 'C-C1']] },
+        { caption: 'Product: an <b>alkene</b> (2-methylpropene) + H<sub>3</sub>O<sup>+</sup>. With a choice of β-H, the more substituted alkene wins (<b>Zaitsev</b>). Heat favors E1 over S<sub>N</sub>1.',
+          atoms: { O: [2.6, 0, 2.6] },
+          subs: { C1: ['C', 1.34, 0, 0], Hb: ['O', -0.6, 0, -0.75], H1b: ['C1', 0.55, 0.93, 0], H1c: ['C1', 0.55, -0.93, 0], Ho1: ['O', 0.75, 0, 0.55], Ho2: ['O', -0.45, 0, 0.75] },
+          bonds: [['C', 'C1', 2], ['C', 'Me2'], ['C', 'Me3'], ['C1', 'H1b'], ['C1', 'H1c'], ['O', 'Hb'], ['O', 'Ho1'], ['O', 'Ho2']],
+          labels: { O: '+', Br: '−' } }
+      ]
+    }
+  });
+})();
