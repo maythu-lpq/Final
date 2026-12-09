@@ -108,32 +108,9 @@
         <button type="submit" class="chat-send-btn">Ask</button>
       </form>
       <div class="tutor-toggle-row">
-        <label><input type="checkbox" id="tutor-toggle"> Ask the <strong>AI Tutor</strong> (step-by-step teacher answer with electron-flow diagrams). A photo always goes to the AI Tutor.</label>
+        <label><input type="checkbox" id="tutor-toggle"> Ask the <strong>AI Tutor</strong> instead (step-by-step teacher answer with electron-flow diagrams). A photo always goes to the AI Tutor panel — open it any time with the 🧑‍🏫 button at the bottom-right of every page.</label>
       </div>
     </div>
-
-    <!-- AI Tutor settings (Mode B) -->
-    <details class="card tutor-settings" id="tutor-settings">
-      <summary>⚙️ AI Tutor settings (for photo questions)</summary>
-      <p class="tutor-note">The AI Tutor reads your photo with a vision AI model and teaches it step by step, using your <code>wiki/</code> as its main source.
-      Your API key is saved <strong>only in this browser</strong> (localStorage) and sent only to the provider you choose — it is never stored in the GitHub repo.</p>
-      <p class="tutor-note" id="tutor-proxy-note" hidden>✅ A proxy URL is set in <code>assets/config.js</code>, so no key is needed here.</p>
-      <div class="tutor-grid">
-        <label>Provider
-          <select id="tutor-provider"><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option></select>
-        </label>
-        <label>Model
-          <input id="tutor-model" type="text" spellcheck="false">
-        </label>
-        <label>API key
-          <input id="tutor-key" type="password" autocomplete="off" spellcheck="false" placeholder="paste your own key">
-        </label>
-        <label>Explanation language
-          <select id="tutor-lang"><option>English</option><option value="Traditional Chinese (繁體中文)">繁體中文</option><option value="Burmese (မြန်မာ)">မြန်မာ</option></select>
-        </label>
-      </div>
-      <div class="tutor-actions"><button type="button" id="tutor-save" class="chat-send-btn">Save</button><button type="button" id="tutor-clear" class="tutor-btn-ghost">Remove key</button><span id="tutor-saved"></span></div>
-    </details>
 
     <!-- Explanatory Card -->
     <section class="card">
@@ -194,11 +171,12 @@
   <script src="../assets/config.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/chat.js"></script>
-  <script src="../assets/tutor.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
     });
   </script>
+  <script src="../assets/tutor-core.js"></script>
+  <script src="../assets/tutor.js"></script>
 </body>
 </html>

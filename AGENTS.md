@@ -63,7 +63,10 @@ Whenever new textbook chapters or reaction mechanisms (e.g., Addition Reactions)
 - Every answer must cite its source file (e.g. "Source: wiki/sn2.md › Stereochemistry"). Link the citation to the matching `pages/*.html`.
 - Answer ONLY what was asked: chunks are `##` sections split further into `###` sub-sections; show the single best passage
   (two for a comparison), trim mixed sections to the lines about the topic, and fold other mentions under "More about this in the wiki".
-- Mode B (AI Tutor, `assets/tutor.js`): a photo (or the "Ask the AI Tutor" box) sends the question + all `wiki/*.md` to a vision model.
+- Mode B (AI Tutor side panel on EVERY page: `assets/tutor.js` UI, `assets/tutor-core.js` prompt + API calls,
+  `tutor-sw.js` background service worker). The question runs in the worker, so it keeps going while the student
+  opens other pages; the conversation is saved (Cache Storage) and shown on every page. Fallback without a worker: runs in the page.
+  A photo (or the "Ask the AI Tutor" box on the chat page) sends the question + all `wiki/*.md` to a vision model.
   The reply is JSON (problem, steps with electron-flow diagrams, answer, tip, wiki citations, notInWiki) rendered as a teacher-style answer.
   Keys: proxy URL in `assets/config.js`, or the student's own key saved only in their browser (localStorage). Never in the repo.
 - If no chunk matches, reply: "This is not in the wiki yet. Suggested: add it to wiki/<file>.md."

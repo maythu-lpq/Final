@@ -497,3 +497,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+
+/**
+ * 8. Hand-over to the AI Tutor side panel (assets/tutor.js):
+ *    a photo, or the "Ask the AI Tutor" box, sends the question to the panel.
+ */
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('chat-form');
+  const input = document.getElementById('chat-input');
+  const file = document.getElementById('tutor-file');
+  const preview = document.getElementById('tutor-preview');
+  let photo = null;
+  const show = img => {
+    photo = img;
+    if (!preview) return;
+    preview.hidden = !img;
+    preview.innerHTML = img ? `<img src="${img.thumb}" alt="attached problem photo"><span>Photo attached — it will go to the AI Tutor.</span><button type="button" title="Remove photo">✕</button>` : '';
+    if (img) preview.querySelector('button').onclick = () => show(null);
+  };
+  if (file) file.addEventListener('change', async e => {
+    try { if (window.OchemTutor) show(await window.OchemTutor.readImage(e.target.files[0])); } catch (err) { alert(err.message); }
+    e.target.value = '';
+  });
+  if (input) input.addEventListener('paste', async e => {
+    const f = [...(e.clipboardData?.files || [])].find(x => /^image\//.test(x.type));
+    if (f && window.OchemTutor) { e.preventDefault(); show(await window.OchemTutor.readImage(f)); }
+  });
+  if (form) form.addEventListener('submit', e => {
+    const text = input.value.trim();
+    const toggle = document.getElementById('tutor-toggle');
+    if ((photo || (toggle && toggle.checked)) && window.OchemTutor) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      window.OchemTutor.ask(text, photo); input.value = ''; show(null);
+    } else if (!text) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+});
