@@ -1,0 +1,17 @@
+{
+  "name": "O-Chem Naming Practice",
+  "short_name": "O-Chem Naming",
+  "description": "IUPAC nomenclature practice (Wade Ch 6, 7, 9, 10): name it, pick the structure, type the name. Works offline.",
+  "id": "./pages/nomenclature.html?app=1",
+  "start_url": "./pages/nomenclature.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1E3A8A",
+  "icons": [
+    { "src": "assets/icons/naming-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/naming-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/naming-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
