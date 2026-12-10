@@ -150,3 +150,16 @@ which node it returned to, what rule was added to AGENTS.md.
 - N6 Content Check must also fail a slide if a sentence is too long or uses
   an unexplained technical term.
 - N6 also checks Section 11: simple English, short sentences, terms explained.
+
+## 12. Language Switch (EN / 繁體中文)
+- Every page loads `assets/i18n-zh.js` (dictionary) and `assets/i18n.js` (runtime) before `</body>`. The 中 / EN button sits in the top bar;
+  the choice is saved in localStorage (`ochem_lang`) and applied without reloading. English HTML stays the source of truth.
+- Chinese style: Traditional Chinese (Taiwan) with the English term in brackets the first time it appears in a block,
+  e.g. 碳陽離子 (carbocation). Chemical formulas, IUPAC names, rate laws and wiki file names stay in English.
+- Dictionary source: `tools/i18n/zh_*.txt` ("id<TAB>中文" by ID from `ids.json`, "W<TAB>English<TAB>中文" for labels/plain text,
+  "F<TAB>exact English HTML<TAB>中文 HTML" for whole blocks). Build with `python3 tools/i18n/i18n_build.py`.
+- After changing any English text (pages, quiz, problems, captions, mechanisms.json), run `tools/i18n/i18n_collect.py` to find new text,
+  add translations, rebuild, then run `tools/i18n/i18n_check.py` (crawls every page in 中文 and lists leftover English).
+- Never put `<sub>`/`<sup>` inside an inline `<svg>` (it breaks the SVG); use `<tspan baseline-shift>` instead.
+- The chatbot accepts Chinese questions (`ZH_TERMS` in `assets/chat.js` maps Chinese terms to English keywords); answers quote the English wiki
+  with a note in 中文 mode. The AI Tutor answers in the site language unless the student picks another language in ⚙️.

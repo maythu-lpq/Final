@@ -1,0 +1,50 @@
+423	📖 知識依據：<code>wiki/e2.md</code>
+424	E2 反應機構
+425	觀察鹼拔走反式共平面的 β-H，同時 Br 離開 —— 全部在一步內完成 —— 形成烯類。按 <strong>Play</strong>，用 ◀ ▶ 一步一步看，或拖曳模型旋轉。
+426	<strong>E2</strong>（脫去、<strong>雙分子</strong>）反應是一步完成的協同脫去。強鹼從 β-碳拔走質子，同時離去基從 α-碳離開，直接形成碳–碳 <strong>π 鍵</strong>，沒有碳陽離子中間體。
+427	<strong>Rate = <em>k</em>[Substrate][Base]</strong> —— 雙分子速率定律。受質或鹼的濃度任一加倍，整體速率加倍。提高鹼的濃度會強烈促進 E2，勝過單分子路徑（E1/S<sub>N</sub>1）。
+428	TS<sup>‡</sup>（協同能障）
+429	反式共平面的過渡態
+430	烯類 + B–H + LG<sup>−</sup>
+431	熱力學有利的產物
+432	圖 4.1：E2 反應座標能量圖，只有一個協同的活化能峰，沒有中間體。
+433	2. 協同機構與反式共平面規則
+434	為了讓斷開的 C<sub>β</sub>–H σ 鍵和正在形成的 π 系統軌域重疊最大，β-氫和離去基必須在同一平面上，<strong>雙面角 (dihedral angle) 為 180°</strong>（<strong>反式共平面, anti-periplanar</strong>）。
+435	1. 鹼拔走 β-H
+436	2. 形成 π 鍵
+437	3. 離去基離開
+438	B. 幾何要求：雙面角 180°
+439	雙面角 = 180°
+440	• 反式共平面排列
+441	• 在環己烷中：必須是
+442	反式雙直立 (trans-diaxial)（兩者都是直立鍵）
+443	圖 4.2：E2 協同機構：三中心同時的電子轉移（A 圖）與 180° 反式共平面的紐曼投影 (Newman) 構形（B 圖）。
+444	3. 區域選擇性：札伊采夫與霍夫曼脫去
+445	當受質有不等價的 β-氫時，鹼的種類決定哪一個烯類異構物為主：
+446	鹼的立體體積
+447	代表性的鹼
+448	主產物
+449	決定原理
+450	<strong>小 / 無立體障礙</strong>
+452	<strong style="color: #166534;">札伊采夫產物 (Zaitsev)</strong>（取代較多的烯類）
+453	烯類的熱力學穩定性（超共軛）使過渡態能量較低。
+454	<strong>大體積 / 有立體障礙</strong>
+456	<strong style="color: #DC2626;">霍夫曼產物 (Hofmann)</strong>（取代較少的烯類）
+457	立體擁擠讓鹼碰不到內側的 β-H，於是拔走障礙較小的末端 β-H。
+458	4. 控制因素與 S<sub>N</sub>2 和 E2 的競爭
+459	反應性：<strong>3° &gt; 2° &gt; 1°</strong>。較擁擠的受質強烈抑制 S<sub>N</sub>2 背面攻擊，讓強鹼只走 E2。
+460	2. 鹼的性質
+461	需要<strong>強鹼</strong>（共軛酸 pKa &gt; 14）。大體積的鹼（KO<em>t</em>Bu）即使對一級受質也能完全關閉 S<sub>N</sub>2。
+462	3. 溫度
+463	<strong>高溫（Δ）</strong>強烈有利於 E2 勝過 S<sub>N</sub>2，因為脫去反應由兩個粒子變成三個（ΔS &gt; 0）。
+464	4. 離去基與幾何
+465	需要好的離去基（I<sup>−</sup>、Br<sup>−</sup>、OTs<sup>−</sup>）。在環上，除非 H 和離去基能達到<strong>雙直立 (diaxial)</strong> 構形，否則反應無法發生。
+466	探索和其他反應機構的關聯：
+467	<a href="sn2.html"><strong>S<sub>N</sub>2 反應機構</strong></a> —— 使用強試劑時的主要競爭者。小的親核基、1° 受質與較低溫度有利於 S<sub>N</sub>2。
+468	<a href="e1.html"><strong>E1 反應機構</strong></a> —— 弱鹼下經碳陽離子的單分子脫去。沒有立體專一性，容易重排。
+469	<a href="sn1.html"><strong>S<sub>N</sub>1 反應機構</strong></a> —— 弱親核基下經碳陽離子的分步取代。
+470	有機化學反應機構 Wiki • E2 反應機構指南
+W	Base + H–C	鹼 + H–C
+W	A. Three Concerted Electron Movements	A. 三個協同的電子移動
+W	3D animated model: E2 anti-periplanar elimination	3D 動畫模型：E2 反式共平面脫去
+W	E2 Mechanism — Bimolecular Elimination	E2 反應機構 — 雙分子脫去

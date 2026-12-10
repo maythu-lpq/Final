@@ -1,0 +1,81 @@
+639	<span>⚗️ 有機反應機構學習中心</span> <span class="brand-badge">斷裂</span>
+642	📖 知識依據：<code>wiki/oxidative-cleavage.md</code> • 原始資料：<code>raw/ch 8.pdf</code>
+643	C=C 兩個鍵都斷開 • 臭氧分解與過錳酸鹽 • 找出雙鍵位置
+644	強氧化會把 π 鍵和 σ 鍵<strong>都</strong>打斷。每個烯碳都變成 <strong>C=O</strong> 碳。把兩個 C=O 碳接回去，就能看出原本的雙鍵在哪裡。
+W	Reagent	試劑
+W	Conditions	條件
+647	<strong>臭氧分解 (Ozonolysis)</strong>
+648	酮與<strong>醛</strong>（溫和）
+649	溫熱和/或酸性、濃
+650	酮與<strong>羧酸</strong>（醛被過度氧化）
+651	快速判斷產物規則
+652	圖 4.1：定性能量圖 —— 臭氧能量很高（比 O₂ 高 142 kJ/mol），所以即使在 −78 °C，各步驟仍是往下坡進行。
+W	Ozonolysis	臭氧分解
+654	O<sub>3</sub> 加成到 C=C 上 → 有兩個弱 O–O 鍵的<strong>初級臭氧化物 (molozonide)</strong> → 重排成<strong>臭氧化物 (ozonide)</strong> → 用二甲基硫醚（或 Zn/H<sup>+</sup>）還原，得到兩個羰基化合物。
+655	圖 4.2：臭氧分解 —— 臭氧加成到 C=C（紅：π 電子給 O；藍：O 的電子給 C），形成臭氧化物，再被二甲基硫醚還原成兩個羰基化合物。
+656	過錳酸鹽斷裂
+657	MnO<sub>4</sub><sup>−</sup> 先形成環狀錳酸酯 → 二醇。溫熱、濃或酸性的條件會把二醇繼續氧化並打斷 C–C 鍵。醛會繼續被氧化成羧酸。
+658	要選哪一個？
+659	雙鍵被破壞，所以烯類的 cis/trans 幾何<strong>消失</strong>。環狀烯類會被切開，變成<strong>一個</strong>帶有<strong>兩個</strong>羰基的分子。
+660	每個烯碳上烷基和 H 的數目，決定得到酮還是醛/酸。
+W	Not applicable.	不適用。
+662	<a href="anti-addition.html"><strong>反側加成</strong></a> —— 環氧化是對 C=C 比較溫和的氧化。
+663	<a href="e1.html"><strong>E1 反應機構</strong></a> —— 斷裂前製造烯類的一種方法。
+664	<a href="e2.html"><strong>E2 反應機構</strong></a> —— 製造烯類的另一種方法。
+665	有機化學反應機構 Wiki • 斷裂 • Wade 第 8 章
+W	Molozonide	初級臭氧化物
+W	Ozonide	臭氧化物
+W	Step 1 — O₃ adds	第 1 步 — O₃ 加成
+W	cyclic addition	環狀加成
+W	Molozonide → Ozonide	初級臭氧化物 → 臭氧化物
+W	unstable O–O bonds	不穩定的 O–O 鍵
+W	rearrange at −78 °C	在 −78 °C 重排
+W	ketone	酮
+W	aldehyde	醛
+W	3D animated model: Ozonolysis of ethene	3D 動畫模型：乙烯的臭氧分解
+W	Oxidative Cleavage of Alkenes — KMnO4 and Ozonolysis	烯類的氧化斷裂 — KMnO4 與臭氧分解
+680	<span>⚗️ 有機反應機構學習中心</span> <span class="brand-badge">聚合</span>
+683	📖 知識依據：<code>wiki/polymerization-metathesis.md</code> • 原始資料：<code>raw/ch 8.pdf</code>
+684	聚合與烯烴複分解
+685	鏈成長聚合物 • 陽離子 / 自由基 / 陰離子 • 亞烷基交換
+W	Process	過程
+W	Initiator / Catalyst	起始劑 / 催化劑
+W	Intermediate	中間體
+W	Cationic polymerization	陽離子聚合
+690	強酸（BF<sub>3</sub> + H<sub>2</sub>O、H<sub>2</sub>SO<sub>4</sub>）
+W	carbocation	碳陽離子
+W	Free-radical polymerization	自由基聚合
+W	peroxide (radical initiator)	過氧化物（自由基起始劑）
+W	radical	自由基
+W	Anionic polymerization	陰離子聚合
+W	strong base / carbanion	強鹼 / 碳陰離子
+W	carbanion	碳陰離子
+W	metallacyclobutane	金屬環丁烷
+700	圖 5.1：鏈成長聚合 —— 每個增長步驟加上一個單體，而且是下坡（形成 σ 鍵、打斷 π 鍵）。
+W	Cationic	陽離子型
+702	酸把烯類質子化（馬可尼可夫）→ 碳陽離子 → 被下一個單體的 π 鍵攻擊 → 更長的碳陽離子。終止：失去 H<sup>+</sup>。最適合能形成穩定碳陽離子的單體，例如異丁烯。
+W	Free-Radical	自由基型
+704	過氧化物產生自由基，加到烯類上 → 較穩定的碳自由基 → 加到下一個單體。終止：兩個自由基結合。用於聚乙烯、聚苯乙烯與 PVC。
+W	Anionic	陰離子型
+706	強親核基加到帶有<strong>拉電子基</strong>（C=O、C≡N）的烯類上 → 穩定的碳陰離子 → 下一個單體。例：強力膠（methyl α-cyanoacrylate）。
+W	Olefin Metathesis	烯烴複分解
+708	[M]=CHR 加到烯類上 → <strong>金屬環丁烷 (metallacyclobutane)</strong> → 往另一個方向斷開 → 新的烯類 + 新的金屬亞烷基。例：2 丙烯 ⇌ but-2-ene + 乙烯。2005 年諾貝爾獎（Chauvin、Grubbs、Schrock）。
+709	圖 5.2：左：苯乙烯自由基鏈成長的魚鉤箭頭（每個一個電子）。右：經由四員環金屬環丁烷的亞烷基交換。
+W	1. Monomer	1. 單體
+711	陽離子型：富電子的烯類（陽離子穩定）。自由基型：大多數乙烯基單體。陰離子型：帶有拉電子基的烯類。
+W	2. Initiator / Catalyst	2. 起始劑 / 催化劑
+713	H<sup>+</sup> → 陽離子；過氧化物 → 自由基；強鹼 → 陰離子；Schrock/Grubbs → 複分解。
+714	不適用。複分解中會放出小分子烯類（乙烯）。
+W	4. Conditions	4. 條件
+716	<a href="sn1.html"><strong>S<sub>N</sub>1 反應機構</strong></a> —— 相同的碳陽離子穩定性順序。
+717	<a href="syn-addition.html"><strong>同側加成</strong></a> —— 另一個金屬催化的過程（氫化）。
+718	有機化學反應機構 Wiki • 聚合 • Wade 第 8 章
+W	Radical	自由基
+W	Polymer	聚合物
+W	→ adds to the next monomer …	→ 加到下一個單體 …
+W	initiation → propagation → termination	起始 → 增長 → 終止
+W	Olefin metathesis (Grubbs / Schrock)	烯烴複分解（Grubbs / Schrock）
+W	ring breaks the other way → new alkene	環往另一個方向斷開 → 新的烯類
+W	+ new [M]=CHR¹	+ 新的 [M]=CHR¹
+W	3D animated model: Olefin metathesis	3D 動畫模型：烯烴複分解
+W	Polymerization and Olefin Metathesis	聚合與烯烴複分解

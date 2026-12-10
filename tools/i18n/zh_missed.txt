@@ -1,0 +1,66 @@
+2032	<span class="feature-label">重排</span> <span class="feature-val">會（HX、H<sub>3</sub>O<sup>+</sup>）</span>
+2033	學習親電子加成 →
+2034	兩個基團在一步內或從金屬表面加到同一面。硼氫化–氧化得到反馬可尼可夫的醇。
+2035	臭氧分解 · KMnO<sub>4</sub>
+2036	<span class="feature-label">溫熱 KMnO<sub>4</sub></span> <span class="feature-val">酮 + 酸</span>
+2037	學習氧化斷裂 →
+2038	學習聚合與複分解 →
+2039	<span class="feature-label">鹼</span> <span class="feature-val">NaNH<sub>2</sub>（不是 NaOH）</span>
+2043	單分子親核取代 • 分步解離 • 平面中間體
+2046	雙分子親核取代 • 協同背面攻擊 • Walden 構型反轉
+2049	單分子脫去 • 碳陽離子中間體 • 札伊采夫區域選擇性
+2052	雙分子脫去 • 協同過渡態 • 反式共平面幾何
+2055	烯類的親電子加成
+2056	HBr 加成到丙烯：觀察電子對（黃色）從 π 鍵移到 H，形成平面的碳陽離子，接著 Br<sup>−</sup> 接到取代較多的碳上（馬可尼可夫）。按 <strong>Play</strong>，用 ◀ ▶ 一步一步看，或拖曳模型旋轉。
+2061	取代較多的烯碳帶正電荷。<strong>親核基</strong>最後接在<strong>取代較多</strong>的碳上（離子型）。HX 與 H<sub>3</sub>O<sup>+</sup> 會發生 1,2-氫或甲基轉移。
+2062	<a href="polymerization-metathesis.html"><strong>聚合與複分解</strong></a> —— 陽離子聚合就是重複的親電子加成。
+2064	丙烯的硼氫化–氧化：B 和 H 經由四中心過渡態加到<strong>同一面</strong>，接著 OH 取代 B。按 <strong>Play</strong>，用 ◀ ▶ 一步一步看，或拖曳模型旋轉。
+2068	OsO<sub>4</sub>/H<sub>2</sub>O<sub>2</sub> 或冷、稀的 KMnO<sub>4</sub>
+2069	Wade 第 8 章沒有數字化的速率定律。硼氫化是<strong>一個協同步驟</strong>。氫化是<strong>非均相催化</strong>（固體催化劑、室溫、1 atm H<sub>2</sub>）。OsO<sub>4</sub> 只用催化量，並由 H<sub>2</sub>O<sub>2</sub> 再生。
+2070	BH<sub>3</sub> 只有六個價電子，所以是強親電子基。<strong>B 加到取代較少的碳</strong>（δ+ 在取代較多的碳上較穩定，而且 B 體積較大），H 加到取代較多的碳。一個 BH<sub>3</sub> 可以和三個烯類反應。接著 H<sub>2</sub>O<sub>2</sub>/NaOH 把 B 換成 OH，<strong>構型保留</strong>。
+2071	碳烯 (R<sub>2</sub>C:) 一步加到 C=C 上。<strong>Simmons–Smith：</strong>CH<sub>2</sub>I<sub>2</sub> + Zn(Cu) → ICH<sub>2</sub>ZnI（類碳烯, carbenoid）。<strong>α-脫去：</strong>CHBr<sub>3</sub> + 鹼從同一個碳失去 H<sup>+</sup> 和 Br<sup>−</sup> → :CBr<sub>2</sub>。烯類的幾何會保留。
+2072	OsO<sub>4</sub>（或冷、稀、鹼性的 KMnO<sub>4</sub>）一步加成形成<strong>環狀鋨酸/錳酸酯</strong>，水解後得到 <strong>cis-二醇</strong>。紫色 KMnO<sub>4</sub> → 棕色 MnO<sub>2</sub> 可用來檢驗烯類。溫熱或酸性的 KMnO<sub>4</sub> 則會切斷 C=C。
+2073	本頁每個反應都是<strong>同側加成</strong>。在環上，兩個新基團是 <strong>cis</strong>。例：1-methylcyclopentene + BH<sub>3</sub>·THF，再加 H<sub>2</sub>O<sub>2</sub>/<sup>−</sup>OH → <strong>trans-2-methylcyclopentanol</strong>（H 和 OH 彼此為 cis）。環己烯 + OsO<sub>4</sub> → <strong>cis</strong>-cyclohexane-1,2-diol。非掌性反應物得到掌性產物 → 外消旋。
+2074	BH<sub>3</sub>（缺電子的 B）；金屬上的 H<sub>2</sub>；碳烯或類碳烯；OsO<sub>4</sub>（產率高）或 KMnO<sub>4</sub>（便宜）。
+2075	BH<sub>3</sub>·THF，再加鹼性 H<sub>2</sub>O<sub>2</sub>。KMnO<sub>4</sub> 必須冷、稀且鹼性。
+2076	<a href="electrophilic-addition.html"><strong>親電子加成</strong></a> —— 馬可尼可夫的醇（和反馬可尼可夫的硼氫化比較）。
+2077	<a href="oxidative-cleavage.html"><strong>氧化斷裂</strong></a> —— KMnO<sub>4</sub> 溫熱或酸性時會發生什麼。
+2080	Wade 第 8 章沒有數字化的速率定律。形成鹵鎓離子是慢步驟。鹵鎓離子中所有原子都有八隅體，所以<strong>不會重排</strong>，但它有張力、帶正電的環是很強的親電子基。環氧化是一個協同步驟。
+2081	<a href="electrophilic-addition.html"><strong>親電子加成</strong></a> —— 汞鎓離子也用同樣方式打開。
+2082	<a href="oxidative-cleavage.html"><strong>氧化斷裂</strong></a> —— 更強的氧化會把 C=C 完全切斷。
+2083	烯類的氧化斷裂
+2084	乙烯的臭氧分解：臭氧加成，初級臭氧化物重排成臭氧化物，再由二甲基硫醚把它切成兩個 C=O 分子。按 <strong>Play</strong>，用 ◀ ▶ 一步一步看，或拖曳模型旋轉。
+2088	=CR<sub>2</sub> 端 → 酮 • =CHR 端 → 醛（O<sub>3</sub>）或酸（KMnO<sub>4</sub>）• =CH<sub>2</sub> 端 → 甲醛（O<sub>3</sub>）或 CO<sub>2</sub>（KMnO<sub>4</sub>）。
+2089	臭氧分解比較溫和（醛可以保留），找未知烯類的結構時較常用。KMnO<sub>4</sub> 比較便宜也比較強。
+2090	O<sub>3</sub>（親電子；中間的 O 帶 +）再加還原劑；或 KMnO<sub>4</sub>。
+2091	冷、稀、鹼性的 KMnO<sub>4</sub> → 只得到 cis-二醇（不斷裂）。溫熱/酸性的 KMnO<sub>4</sub> → 斷裂。O<sub>3</sub> 在 −78 °C。
+2092	<a href="syn-addition.html"><strong>同側加成</strong></a> —— 冷的 KMnO<sub>4</sub> 停在 cis-二醇。
+2094	烯烴複分解：[M]=CHR 和乙烯形成金屬環丁烷，再往另一個方向斷開，讓 =CH 基團交換伙伴。按 <strong>Play</strong>，用 ◀ ▶ 一步一步看，或拖曳模型旋轉。
+2097	<strong>聚合物 (polymer)</strong> 是由許多重複的<strong>單體 (monomers)</strong> 組成的大分子。烯類形成<strong>加成（鏈成長）聚合物</strong>：活性中間體加到烯類上，產生新的活性中間體，一再重複。<strong>烯烴複分解</strong>用金屬催化劑交換兩個烯類之間的 =CHR 基團。
+2098	Wade 第 8 章沒有數字化的速率定律。聚合是<strong>連鎖反應</strong>：起始 → 增長 → 終止。複分解是<strong>平衡反應</strong>；需要驅動力（乙烯氣體逸出或環張力釋放）才能得到好的產率。
+2099	第 8 章沒有著重在聚合物的立體化學。烯烴複分解通常得到 <strong>cis 與 trans 的混合物</strong>。
+2100	鏈長取決於增長與終止的競爭。移除乙烯氣體可推動複分解往右進行。
+2101	<a href="electrophilic-addition.html"><strong>親電子加成</strong></a> —— 陽離子聚合使用相同的碳陽離子步驟；自由基聚合類似自由基 HBr 加成。
+2104	丙炔 + NaNH<sub>2</sub>，再加溴乙烷 → pent-2-yne，用課本的畫法呈現。看哪個原子提供電子（<span style="background:#FEF08A;padding:0 4px;border-radius:4px">黃色</span>）、哪個原子被攻擊（<span style="color:#DC2626">紅圈</span>），接著鍵斷開又形成。
+2106	NaNH<sub>2</sub>（共軛酸 NH<sub>3</sub>，pKa 36）可以把末端炔去質子化。NaOH 和烷氧離子（pKa 16–18）太弱。內部炔沒有炔氫。
+2108	NaNH<sub>2</sub>，150 °C；再加 H<sub>2</sub>O
+2109	H<sub>2</sub>（過量），Pt/Pd/Ni
+2110	H<sub>2</sub>，Lindlar（Pd/BaSO<sub>4</sub>、喹啉）
+2111	冷、近中性的 KMnO<sub>4</sub> → <strong>α-二酮</strong>（末端炔 → 酮酸）。溫熱鹼性的 KMnO<sub>4</sub> 或 O<sub>3</sub>/H<sub>2</sub>O 會<strong>切斷</strong>三鍵 → 羧酸；末端的 ≡C–H 變成 CO<sub>2</sub>。
+2112	NaNH<sub>2</sub>（不是 NaOH）。X<sub>2</sub>/HX 的當量數。Lindlar 與 Na/NH<sub>3</sub> 決定 cis 或 trans。HgSO<sub>4</sub>（酮）與 Sia<sub>2</sub>BH（醛）。
+2113	炔化物用無水液態 NH<sub>3</sub>；熔融 KOH 200 °C 與 NaNH<sub>2</sub> 150 °C；Na/NH<sub>3</sub> 在 −33 °C 或更冷；冷的與溫熱的 KMnO<sub>4</sub>。
+2114	<a href="oxidative-cleavage.html"><strong>氧化斷裂</strong></a> —— 烯類的臭氧分解與 KMnO<sub>4</sub>。
+2117	R–MgX + …，再加 H<sub>3</sub>O<sup>+</sup>
+2118	LiAlH<sub>4</sub>（無水乙醚），再加 H<sub>3</sub>O<sup>+</sup>
+2119	<a href="electrophilic-addition.html"><strong>親電子加成</strong></a> —— 由烯類製備醇：酸催化水合與羥汞化。
+W	Electrophilic Addition (5)	親電子加成（5）
+W	Oxidative Cleavage (5)	氧化斷裂（5）
+W	HCl + 2-methylpropene	HCl + 2-甲基丙烯
+W	Halohydrin (Br2, H2O)	鹵醇（Br₂、H₂O）
+W	Olefin metathesis	烯烴複分解
+W	HBr + propene	HBr + 丙烯
+W	Hydroboration	硼氫化
+W	Br2 + cyclopentene	Br₂ + 環戊烯
+W	Acetylide alkylation	炔化物烷基化
+W	Grignard + acetone	格任亞試劑 + 丙酮
+W	HBr + 3-methylbut-1-ene (hydride shift)	HBr + 3-甲基-1-丁烯（氫轉移）

@@ -1,0 +1,227 @@
+W	Menu	選單
+2	<span>⚗️ 有機反應機構學習中心</span> <span class="brand-badge">Wiki v2.0</span>
+W	Home	首頁
+W	Addition	加成
+W	Syn	同側
+W	Anti	反側
+W	Cleavage	斷裂
+W	Polymer	聚合
+W	Predictor	預測器
+W	Quiz	測驗
+W	Compare	比較
+W	Q&A Chat	問答聊天
+W	Slides	投影片
+W	🌙 Dark	🌙 深色
+W	☀️ Light	☀️ 淺色
+15	🎓 學術學習資源 • 依據 Clayden / McMurry / Wade 教科書
+16	有機反應機構 (Organic Reaction Mechanisms)
+17	掌握脂肪族取代與脫去的四種基本反應機構：<strong>S<sub>N</sub>1、S<sub>N</sub>2、E1 與 E2</strong>，再加上<strong>烯類的反應 (reactions of alkenes)</strong>（第 8 章）。包含互動式反應能量圖、彎箭頭電子流 (electron flow) 圖、反應預測器、45 題測驗與並排比較工具。
+18	🧪 反應預測器 →
+19	輸入受質 (substrate)、試劑與條件，預測主要的反應機構，並附上 wiki 出處。
+20	📘 課本練習題 →
+21	Wade 第 8 章（8-46、47、50、52、55、56）與第 9 章（9-33、34、36）：產物、合成與反應機構。
+22	🎯 推電子箭頭遊戲 →
+23	自己畫出彎箭頭，並檢查每一步 —— 共 12 個練習反應機構。
+24	📝 反應機構測驗（45 題）→
+25	每個主題 5–6 題精選題目，立即提供解析，幫你檢查考試準備程度。
+26	⚖️ 並排比較工具 →
+27	比較 S_N1 與 S_N2、S_N2 與 E2，或任意兩個反應機構的 14 項化學特徵。
+28	💬 依據 wiki 的問答聊天 →
+29	只根據 wiki 筆記回答問題，附上出處，不會亂編答案。
+30	📊 教學投影片 →
+31	15 張給初學者的圖解投影片，用簡單的英文講解 SN1、SN2、E1 與 E2，並附講稿。
+32	核心反應機構
+33	逐步探索反應路徑、能量座標、過渡態 (transition state) 與立體化學 (stereochemistry)。
+34	分步進行的反應機構：C–LG 鍵先異裂 (heterolytic cleavage)，形成平面的碳陽離子 (carbocation) 中間體，接著親核基 (nucleophile) 從任一面進攻。
+35	<span class="feature-label">動力學</span> <span class="feature-val">Rate = <em>k</em>[R–LG]</span>
+36	<span class="feature-label">步驟</span> <span class="feature-val">2（解離與捕捉）</span>
+37	<span class="feature-label">中間體</span> <span class="feature-val"><span class="tag-badge tag-yes">碳陽離子（sp<sup>2</sup>）</span></span>
+38	<span class="feature-label">立體化學</span> <span class="feature-val">消旋化 (racemization)（離子對使構型反轉略多）</span>
+39	<span class="feature-label">最佳受質</span> <span class="feature-val">3° &gt;&gt; 2°（1° 或 CH<sub>3</sub> 不行）</span>
+40	學習 S<sub>N</sub>1 反應機構 →
+41	協同 (concerted) 的單一步驟背面攻擊 (backside attack)：成鍵與斷鍵同時發生，經過三角雙錐、五配位的過渡態。
+42	<span class="feature-label">動力學</span> <span class="feature-val">Rate = <em>k</em>[R–LG][Nu<sup>−</sup>]</span>
+43	<span class="feature-label">步驟</span> <span class="feature-val">1（協同）</span>
+44	<span class="feature-label">中間體</span> <span class="feature-val"><span class="tag-badge tag-no">無（1 個 TS<sup>‡</sup>）</span></span>
+45	<span class="feature-label">立體化學</span> <span class="feature-val">100% 構型反轉 (Walden inversion)</span>
+46	<span class="feature-label">最佳受質</span> <span class="feature-val">CH<sub>3</sub> &gt; 1° &gt; 2°（3° 不行）</span>
+47	學習 S<sub>N</sub>2 反應機構 →
+48	分步進行的脫去反應，與 S<sub>N</sub>1 共用碳陽離子中間體。在快速的第二步中，弱鹼拔走 β-氫，生成最穩定的札伊采夫 (Zaitsev) 烯類。
+49	<span class="feature-label">步驟</span> <span class="feature-val">2（解離與去質子化）</span>
+50	<span class="feature-label">區域化學</span> <span class="feature-val">札伊采夫 (Zaitsev)（取代較多者）</span>
+51	<span class="feature-label">競爭反應</span> <span class="feature-val">與 S<sub>N</sub>1 競爭（加熱有利於 E1）</span>
+52	學習 E1 反應機構 →
+53	協同的單一步驟反應：強鹼拔走 β-氫的同時離去基 (leaving group) 離開，必須是嚴格的反式共平面 (anti-periplanar) 180° 幾何。
+54	<span class="feature-label">動力學</span> <span class="feature-val">Rate = <em>k</em>[R–LG][Base]</span>
+55	<span class="feature-label">立體化學</span> <span class="feature-val">反式共平面（180° 雙直立鍵）</span>
+56	<span class="feature-label">區域化學</span> <span class="feature-val">札伊采夫（小的鹼）/ 霍夫曼 (Hofmann)（大體積的鹼）</span>
+57	學習 E2 反應機構 →
+58	烯類的反應（第 8 章）
+59	C=C 雙鍵的加成、氧化與鏈成長反應 —— 依據 <code>raw/ch 8.pdf</code>。
+60	HX · 水合 · 羥汞化
+61	π 鍵攻擊 H<sup>+</sup>，形成最穩定的碳陽離子，再由親核基加上去。HBr 加過氧化物時，會經由自由基連鎖反應以相反方向加成。
+62	<span class="feature-label">方向</span> <span class="feature-val">馬可尼可夫 (Markovnikov)（HBr/ROOR 時為反馬氏）</span>
+63	<span class="feature-label">中間體</span> <span class="feature-val"><span class="tag-badge tag-yes">碳陽離子</span></span>
+64	<span class="feature-label">立體化學</span> <span class="feature-val">不適用（外消旋）</span>
+65	同側
+66	硼氫化 · H<sub>2</sub>/Pt · 碳烯 · OsO<sub>4</sub>
+67	<span class="feature-label">方向</span> <span class="feature-val">反馬可尼可夫 (anti-Markovnikov)（BH<sub>3</sub>）</span>
+68	<span class="feature-label">中間體</span> <span class="feature-val"><span class="tag-badge tag-no">無（協同）</span></span>
+69	<span class="feature-label">立體化學</span> <span class="feature-val">同側 (syn)（環上為 cis）</span>
+70	<span class="feature-label">重排</span> <span class="feature-val">無</span>
+71	學習同側加成 →
+72	反側
+73	X<sub>2</sub> · 鹵醇 · 環氧化物
+74	三員環的鹵鎓離子 (halonium ion)（或環氧化物）擋住一面；從背面開環得到 trans 產物。
+75	<span class="feature-label">方向</span> <span class="feature-val">馬可尼可夫（鹵醇的 OH）</span>
+76	<span class="feature-label">中間體</span> <span class="feature-val"><span class="tag-badge tag-yes">鹵鎓離子</span></span>
+77	<span class="feature-label">立體化學</span> <span class="feature-val">反側 (anti)（trans）</span>
+78	學習反側加成 →
+79	C=C 的兩個鍵都斷開，每個烯碳都變成 C=O —— 酮、醛或酸。
+80	<span class="feature-label">臭氧分解</span> <span class="feature-val">酮 + 醛</span>
+81	<span class="feature-label">立體化學</span> <span class="feature-val">消失</span>
+82	<span class="feature-label">用途</span> <span class="feature-val">找出 C=C 的位置</span>
+83	聚合
+84	陽離子 · 自由基 · 陰離子 · Grubbs
+85	鏈成長聚合物由重複加成形成；烯烴複分解 (olefin metathesis) 經由金屬環丁烷交換 =CHR 基團。
+86	<span class="feature-label">階段</span> <span class="feature-val">起始 → 增長 → 終止</span>
+87	<span class="feature-label">複分解</span> <span class="feature-val">Schrock (Mo) / Grubbs (Ru)</span>
+88	<span class="feature-label">立體化學</span> <span class="feature-val">cis + trans（複分解）</span>
+89	<span class="feature-label">驅動力</span> <span class="feature-val">乙烯氣體逸出</span>
+90	炔類與醇類（第 9–10 章）
+91	三鍵化學與形成 C–C 鍵的醇類合成 —— 依據 <code>raw/ch 9.pdf</code> 與 <code>raw/ch 10.pdf</code>。
+92	炔化物 · 還原 · 水合
+93	炔類的反應（第 9 章）
+94	末端炔 (terminal alkyne)（pKa 25）可變成炔化物親核基 (acetylide)；兩個 π 鍵可加上 H<sub>2</sub>、X<sub>2</sub>、HX 或水一次或兩次。
+95	<span class="feature-label">C–C 鍵</span> <span class="feature-val">炔化物 + 1° R–X（S<sub>N</sub>2）</span>
+96	<span class="feature-label">還原</span> <span class="feature-val">Lindlar → cis · Na/NH<sub>3</sub> → trans</span>
+97	<span class="feature-label">水合</span> <span class="feature-val">HgSO<sub>4</sub> → 酮 · Sia<sub>2</sub>BH → 醛</span>
+98	學習炔類 →
+99	格任亞 (Grignard) · 氫化物 · 硫醇
+100	醇類的結構與合成（第 10 章）
+101	格任亞試劑 (Grignard reagent) 與有機鋰試劑加到 C=O 上，生成 1°、2°、3° 醇；NaBH<sub>4</sub> 與 LiAlH<sub>4</sub> 可還原羰基 (carbonyl)。
+102	<span class="feature-label">酸性</span> <span class="feature-val">酚（10）≫ 醇（16–18）</span>
+103	<span class="feature-label">RMgX + C=O</span> <span class="feature-val">HCHO → 1° · RCHO → 2° · 酮 → 3°</span>
+104	<span class="feature-label">酯</span> <span class="feature-val">加 2 個 RMgX → 3°</span>
+105	<span class="feature-label">還原</span> <span class="feature-val">NaBH<sub>4</sub> 溫和 · LiAlH<sub>4</sub> 強</span>
+106	學習醇類 →
+107	完整比較表
+108	並排分析動力學、反應座標、條件需求與選擇性。
+109	性質
+110	分子數 (molecularity)
+111	單分子
+112	雙分子
+113	速率定律 (rate law)
+117	步驟數
+118	2 步（解離 → 攻擊）
+119	1 步（協同背面攻擊）
+120	2 步（解離 → 去質子化）
+121	1 步（協同脫去）
+122	中間體
+123	<span class="tag-badge tag-yes">碳陽離子（sp<sup>2</sup> 平面）</span>
+124	<span class="tag-badge tag-no">無（三角雙錐 TS<sup>‡</sup>）</span>
+125	<span class="tag-badge tag-no">無（共平面 TS<sup>‡</sup>）</span>
+126	受質反應性
+127	3° &gt;&gt; 2° &gt; 1°（不反應）
+128	CH<sub>3</sub> &gt; 1° &gt; 2° &gt;&gt; 3°（被擋住）
+129	親核基 / 鹼
+130	弱親核基即可（H<sub>2</sub>O、ROH）
+131	強且易極化的親核基（I<sup>−</sup>、CN<sup>−</sup>、RS<sup>−</sup>）
+132	弱鹼（H<sub>2</sub>O、EtOH）
+133	強鹼（OH<sup>−</sup>、EtO<sup>−</sup>、<em>t</em>-BuO<sup>−</sup>）
+134	最佳溶劑
+135	極性質子性溶劑 (polar protic)（H<sub>2</sub>O、MeOH、EtOH）
+136	極性非質子性溶劑 (polar aprotic)（DMSO、DMF、丙酮）
+137	極性質子性溶劑（H<sub>2</sub>O、EtOH）
+138	極性非質子性或質子性（搭配強鹼）
+139	立體化學
+140	消旋化（構型反轉略多）
+141	100% 構型反轉（Walden 反轉）
+142	非立體專一（<em>E</em>/<em>Z</em> 混合物）
+143	反式共平面（立體專一）
+144	區域化學 (regiochemistry)
+145	不適用（取代反應）
+146	札伊采夫規則（較穩定的烯類）
+147	札伊采夫（小的鹼）/ 霍夫曼（大體積的鹼）
+148	會重排嗎？
+149	可能（氫 / 烷基轉移）
+150	不會（沒有碳陽離子）
+151	溫度效應
+152	低溫 / 中溫有利
+153	高溫有利於 E1 勝過 S<sub>N</sub>1
+154	高溫有利於 E2 勝過 S<sub>N</sub>2
+155	有機化學反應機構 Wiki 與學習中心 • 依據 Clayden、McMurry 與 Wade。
+W	S N 1 Page	S<sub>N</sub>1 頁面
+W	Page	頁面
+W	E1 Page	E1 頁面
+W	E2 Page	E2 頁面
+W	Alkene Reactions	烯類反應
+W	Teaching Slides	教學投影片
+W	AI Tutor	AI 家教
+158	<strong>🧑‍🏫 AI 家教</strong><span class="tw-sub" id="tw-status">瀏覽其他頁面時也會繼續作答</span>
+W	keeps working while you browse	瀏覽其他頁面時也會繼續作答
+W	Save	儲存
+W	Remove key	刪除金鑰
+161	金鑰只存在這個瀏覽器，只會送到你選擇的服務商 —— 絕不會上傳到 GitHub。
+162	<strong>課本題目卡住了嗎？</strong>
+163	點 📷 拍照或附上照片（也可以貼上截圖）。家教會一步一步講解，並畫出電子流箭頭。
+164	回答可能需要 20–60 秒。你可以繼續看其他頁面 —— 答案會在這裡等你。
+W	Ask	發問
+W	⚗️ O-Chem Mechanism Hub	⚗️ 有機反應機構學習中心
+W	🏠 Home	🏠 首頁
+W	Substitution & Elimination	取代與脫去
+W	Wade Ch 6–7	Wade 第 6–7 章
+W	Unimolecular substitution	單分子取代
+W	Bimolecular substitution	雙分子取代
+W	Unimolecular elimination	單分子脫去
+W	Bimolecular elimination	雙分子脫去
+W	Reactions of Alkenes	烯類的反應
+W	Wade Ch 8	Wade 第 8 章
+W	Electrophilic Addition	親電子加成
+W	HX · hydration · oxymercuration	HX · 水合 · 羥汞化
+W	Syn Addition	同側加成
+W	hydroboration · H₂ · carbenes · OsO₄	硼氫化 · H₂ · 碳烯 · OsO₄
+W	Anti Addition	反側加成
+W	X₂ · halohydrins · epoxides	X₂ · 鹵醇 · 環氧化物
+W	Oxidative Cleavage	氧化斷裂
+W	ozonolysis · KMnO₄	臭氧分解 · KMnO₄
+W	Polymerization & Metathesis	聚合與複分解
+W	chain growth · Grubbs	鏈成長 · Grubbs
+W	Alkynes & Alcohols	炔類與醇類
+W	Wade Ch 9–10	Wade 第 9–10 章
+W	Alkynes	炔類 (Alkynes)
+W	acetylides · Lindlar vs Na/NH₃ · hydration	炔化物 · Lindlar 與 Na/NH₃ · 水合
+W	Alcohols	醇類 (Alcohols)
+W	Grignard · NaBH₄ / LiAlH₄ · thiols	格任亞 · NaBH₄ / LiAlH₄ · 硫醇
+W	Study Tools	學習工具
+W	practice & ask	練習與發問
+W	Reaction Predictor	反應預測器
+W	Arrow-Pushing Game	推電子箭頭遊戲
+W	draw the electron flow yourself	自己畫電子流
+W	Textbook Study Problems	課本練習題
+W	Wade Ch 8 & Ch 9 problems	Wade 第 8、9 章題目
+W	57 questions	57 題
+W	two mechanisms side by side	並排比較兩個反應機構
+W	answers from the wiki	依據 wiki 回答
+W	beginner deck	初學者投影片
+W	Provider	服務商
+W	Model	模型
+W	API key	API 金鑰
+W	Language	語言
+W	Speed	速度
+W	Open menu	開啟選單
+W	Switch to dark mode	切換深色模式
+W	Search mechanisms, kinetics, stereochemistry, solvents...	搜尋反應機構、動力學、立體化學、溶劑…
+W	Open AI Tutor	開啟 AI 家教
+W	Show / hide	顯示 / 隱藏
+W	Settings	設定
+W	Clear conversation	清除對話
+W	Dock to the side / float	固定在側邊 / 浮動
+W	Minimize (like a Messenger chat)	最小化（像 Messenger 聊天）
+W	Close	關閉
+W	paste your own key	貼上你自己的金鑰
+W	Attach / take a photo	附上 / 拍照
+W	Ask, or attach a photo of a problem…	輸入問題，或附上題目照片…
+W	Site menu	網站選單
+W	Close menu	關閉選單
+W	Organic Chemistry Mechanism Hub — SN1, SN2, E1, E2	有機化學反應機構學習中心 — SN1、SN2、E1、E2

@@ -1,0 +1,86 @@
+1914	冷、稀
+1915	溫熱、濃
+1920	OsO<sub>4</sub>（鋨酸）
+1922	熱、濃
+1923	H<sub>3</sub>O<sup>+</sup>（水）
+1924	HBr（氣體，過量）
+1925	CH<sub>3</sub>OOCH<sub>3</sub>（過氧化物）
+1926	Br<sub>2</sub>、H<sub>2</sub>O（溴水）
+1927	Cl<sub>2</sub>（氣體，過量）
+1919	mCPBA（過量）
+1932	H<sub>2</sub>SO<sub>4</sub>（加熱）
+1934	H<sup>+</sup>（催化劑）
+1935	HCl（1 當量）
+1936	HCl（2 當量）
+1937	H<sub>2</sub>（過量）
+1939	喹啉 (Lindlar)
+1940	Br<sub>2</sub>（1 當量）
+1941	Br<sub>2</sub>（2 當量）
+1942	冷、稀、近中性
+1944	溫熱、濃（再加 H<sup>+</sup>）
+1948	溴乙烷 (ethyl bromide)
+1949	再以 H<sub>3</sub>O<sup>+</sup> 後處理
+1950	第三丁基溴 (tert-butyl bromide)
+1951	甲醛（H<sub>2</sub>C=O）
+1952	環己酮 (cyclohexanone)
+1953	丁醛（CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CHO）
+1954	環己醇 (cyclohexanol)
+1955	丁-2-酮（CH<sub>3</sub>CH<sub>2</sub>COCH<sub>3</sub>）
+1956	NBS、hν（烯丙位溴化）
+1959	HBr（離子型）
+1960	先做 (a)，再加 H<sub>2</sub>O / NaOH（取代烯丙位的 Br）
+1961	H<sub>3</sub>O<sup>+</sup>（水合）
+1964	HBr（過量）
+1966	OsO<sub>4</sub>、H<sub>2</sub>O<sub>2</sub>（或冷、稀的 KMnO<sub>4</sub>）
+1968	冷、稀的 KMnO<sub>4</sub>
+1969	先做 (a)，再加 KO<i>t</i>-Bu、加熱（E2）
+1970	H<sub>2</sub>SO<sub>4</sub>，加熱
+1971	先做 (c)，再加 H<sub>2</sub>O
+1972	HBr，再加 H<sub>2</sub>O
+1973	NBS、hν，再加 H<sub>2</sub>O
+1974	(1) O<sub>3</sub> (2) (CH<sub>3</sub>)<sub>2</sub>S（這裡用熱 KMnO<sub>4</sub> 也可以）
+1975	自由基連鎖：Br• 加到 CH 碳 → 3° 自由基 → 從 HBr 拿走 H
+1976	離子型：H<sup>+</sup> 先加上 → 3° 碳陽離子 → Br<sup>−</sup>
+1977	離子型，並有氫轉移
+1978	一個協同步驟（四中心）
+1979	H<sup>+</sup> 加到 CH 碳 → 環碳上的 3° 陽離子 → H<sub>2</sub>O 攻擊 → 失去 H<sup>+</sup>
+1980	H<sup>+</sup> 加到環碳 → 2° 陽離子 → H<sub>2</sub>O 攻擊
+1981	水先加上，再加 H<sup>+</sup>
+1982	H 和 OH 協同同側加成
+1983	形成 2° 陽離子；Br<sup>−</sup> 捕捉其中一部分，其餘先經 1,2-氫轉移變成 3° 陽離子
+1984	先形成兩種不同的烯類
+1985	Br• 的自由基連鎖
+1986	溴鎓離子從任一個碳被打開
+1987	鹼從 CHBr<sub>3</sub> 拔走 H<sup>+</sup>；CBr<sub>3</sub><sup>−</sup> 失去 Br<sup>−</sup> → :CBr<sub>2</sub>，再一步加到 C=C 上
+1988	Br<sub>2</sub> 加上，再閉環
+1989	•CBr<sub>3</sub> 的自由基連鎖
+1990	苯乙烯 + CBr<sub>3</sub><sup>−</sup> 形成的碳陽離子
+1991	H<sup>+</sup> 加到 CH 碳；C–Br 上的陽離子被 Br 的孤對電子穩定；Cl<sup>−</sup> 或 EtOH 攻擊它
+1992	H<sup>+</sup> 加到 C–Br 碳；Cl<sup>−</sup> 攻擊 CH 碳
+1993	溴鎓離子被 Cl<sup>−</sup> 或 EtOH 打開
+1994	乙烯基溴上的 S<sub>N</sub>2
+1995	環氧化物的 O 質子化；水從背面攻擊一個碳（構型反轉）；失去 H<sup>+</sup> → 反側開環
+1996	水從正面攻擊中性的環氧化物（構型保留）
+1997	環先打開成自由的碳陽離子，再由水從任一面加上
+1998	兩個 OH 同側加成（像 OsO<sub>4</sub>）
+1999	環氧化物質子化；CH<sub>3</sub>OH 從背面攻擊；失去 H<sup>+</sup>
+2000	CH<sub>3</sub>O<sup>−</sup> 從正面攻擊中性的環氧化物
+2001	碳陽離子，再由甲醇從和 OH 同一面加上
+2002	環氧化物以自由基方式開環
+2003	H<sup>+</sup> → 苄基陽離子；第二個苯乙烯的 π 鍵攻擊它 → 新的苄基陽離子 → 失去 H<sup>+</sup>
+2004	兩個苯乙烯以自由基連鎖連接
+2005	碳烯插入 C–H
+2006	協同 [2+2] 再開環
+2007	NaNH<sub>2</sub>（過量），150 °C；再加 H<sub>2</sub>O
+2010	KOH（熔融或醇溶液），200 °C
+2014	(1) NaNH<sub>2</sub> (2) 丁醛
+2018	H<sub>2</sub>O，加熱
+2019	H<sub>2</sub>、Pd/BaSO<sub>4</sub>、喹啉（Lindlar）
+2020	H<sub>2</sub>（過量），Pt
+2021	Sia<sub>2</sub>BH，再加 H<sub>2</sub>O<sub>2</sub>
+2022	H<sub>2</sub>，Lindlar 催化劑
+2025	KMnO<sub>4</sub>，溫熱
+2026	O<sub>3</sub>，再加 H<sub>2</sub>O
+2027	(1) BH<sub>3</sub>·THF（過量）(2) H<sub>2</sub>O<sub>2</sub>
+2028	O<sub>3</sub>，再加 (CH<sub>3</sub>)<sub>2</sub>S
+2031	只有 hν（光）

@@ -47,7 +47,7 @@
     root.innerHTML = `
       <div class="sp-sets">${sets}</div>
       <div class="sp-head"><h3>${esc(set.title)} <small>(Wade, ${esc(set.chapter)})</small></h3><span class="sp-score">✅ ${score} / ${set.parts.length}</span></div>
-      <p class="sp-task">${esc(set.task)}</p>
+      <p class="sp-task">${set.task}</p>
       <div class="sp-tabs">${tabs}</div>
       <div class="sp-rxn">
         <div class="sp-part">(${part.p})</div>

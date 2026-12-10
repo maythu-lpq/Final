@@ -1,0 +1,86 @@
+541	<span>⚗️ 有機反應機構學習中心</span> <span class="brand-badge">同側</span>
+544	📖 知識依據：<code>wiki/syn-addition.md</code> • 原始資料：<code>raw/ch 8.pdf</code>
+545	烯類的同側加成 (Syn Addition)
+546	同一面加成 • 協同或由表面送上 • 不會重排
+547	在<strong>同側加成</strong>中，兩個新基團加到 C=C 的<strong>同一面</strong>。兩個基團是一起送上去的 —— 經由協同的四中心過渡態、金屬表面或環狀酯 —— 所以不會形成自由的碳陽離子。
+W	Product	產物
+W	Alcohol	醇
+550	催化氫化
+551	烷類
+W	Simmons–Smith	Simmons–Smith 反應
+553	α-脫去 (alpha elimination)
+554	二鹵環丙烷
+555	同側雙羥化 (syn dihydroxylation)
+556	<strong>cis</strong>-二醇
+W	Kinetics	動力學
+558	圖 2.1：硼氫化只有一個過渡態，沒有中間體（協同）。
+559	硼氫化–氧化 (Hydroboration–Oxidation)
+560	圖 2.2：丙烯的硼氫化 —— 紅色箭頭：π 電子給 B 的空 p 軌域；藍色箭頭：B–H 電子給碳。沒有碳陽離子，所以不會重排。
+561	催化氫化 (Catalytic Hydrogenation)
+562	H<sub>2</sub> 吸附在 Pt、Pd 或 Ni 上，H–H 鍵變弱。烯類的一面貼在表面上，兩個 H 原子插入。例：1,2-dideuteriocyclohexene + H<sub>2</sub> → <strong>cis</strong> 產物。
+563	圖 2.3：催化氫化 —— 兩個 H 原子都從金屬表面加到同一面。
+564	碳烯 (Carbenes) → 環丙烷
+565	同側雙羥化
+566	硼加到<strong>取代較少、障礙較小</strong>的碳。催化劑結合在障礙較小的一面。烯類的 cis/trans 幾何會保留（立體專一）。
+567	加成反應不適用。在 α-脫去中，X<sup>−</sup> 離開而形成碳烯。
+568	<a href="anti-addition.html"><strong>反側加成</strong></a> —— 反側 (trans) 二醇與同側 (cis) 二醇的比較。
+569	<a href="e2.html"><strong>E2 反應機構</strong></a> —— E2 製造烯類；氫化再把它們變回烷類。
+570	有機化學反應機構 Wiki • 同側 • Wade 第 8 章
+W	Four-centered TS‡	四中心 TS‡
+W	Alkylborane	烷基硼烷
+W	Hydroboration — one concerted step	硼氫化 — 一個協同步驟
+W	B → less substituted C; H → more substituted C	B → 取代較少的 C；H → 取代較多的 C
+W	Four-centered transition state	四中心過渡態
+W	Cδ+ (more subst.)	Cδ+（取代較多）
+W	Both new bonds on the SAME face → syn	兩個新鍵在同一面 → 同側 (syn)
+W	then H₂O₂ / ⁻OH: C–B → C–OH (retention)	接著 H₂O₂ / ⁻OH：C–B → C–OH（構型保留）
+W	Pt / Pd / Ni metal surface	Pt / Pd / Ni 金屬表面
+W	C=C (one face down)	C=C（一面朝下）
+W	H atoms come from the surface → syn addition	H 原子來自表面 → 同側加成
+W	3D animated model: Hydroboration–oxidation of propene	3D 動畫模型：丙烯的硼氫化–氧化
+W	Syn Addition — Hydroboration, Hydrogenation, Carbenes, Syn Dihydroxylation	同側加成 — 硼氫化、氫化、碳烯、同側雙羥化
+587	<span>⚗️ 有機反應機構學習中心</span> <span class="brand-badge">反側</span>
+590	📖 知識依據：<code>wiki/anti-addition.md</code> • 原始資料：<code>raw/ch 8.pdf</code>
+591	烯類的反側加成 (Anti Addition)
+592	三員環中間體 • 背面攻擊 • trans 產物
+593	Br<sub>2</sub> 加成到乙烯：溴鎓離子擋住上面，所以 Br<sup>−</sup> 從下面攻擊 —— 兩個 Br 最後是<strong>反側 (anti)</strong>。按 <strong>Play</strong>，用 ◀ ▶ 一步一步看，或拖曳模型旋轉。
+594	在<strong>反側加成</strong>中，兩個新基團加到<strong>相反的兩面</strong>。第一步形成三員環（<strong>鹵鎓離子</strong>或<strong>環氧化物</strong>）擋住一面；親核基用<strong>背面攻擊</strong>把它打開，就像 S<sub>N</sub>2 一樣。
+W	Stereo	立體
+W	Halogenation	鹵化
+598	鄰二鹵化物 (vic-dihalide)
+W	anti	反側 (anti)
+600	鹵醇的形成
+W	Halohydrin	鹵醇 (halohydrin)
+602	馬可尼可夫（OH 在取代較多的 C）
+W	Epoxidation	環氧化
+W	syn	同側 (syn)
+606	反側雙羥化
+607	<strong>trans</strong>-二醇
+608	圖 3.1：鹵素加成的能量圖 —— 鹵鎓離子是中間體（八隅體都填滿，所以不會重排）。
+609	鹵素加成
+610	<strong>第 1 步：</strong>π 電子攻擊 Br<sub>2</sub> 的一個 Br，把 Br<sup>−</sup> 推出去 → <strong>溴鎓離子 (bromonium ion)</strong>。<strong>第 2 步：</strong>Br<sup>−</sup> 從相反面攻擊環上的碳 → 反側二溴化物。紅棕色的 Br<sub>2</sub> 遇到烯類會很快褪色（C=C 的檢驗）。
+611	圖 3.2：溴化 —— 紅色箭頭是攻擊的電子對；藍色是 Br–Br 鍵電子以 Br⁻ 離開。溴鎓離子迫使反側加成。
+612	鹵醇的形成 (Halohydrin Formation)
+613	在水中，大量的 H<sub>2</sub>O 取代 X<sup>−</sup> 去打開鹵鎓離子。水攻擊<strong>取代較多</strong>的碳（δ+ 較多）。結果：X 在取代較少的碳，OH 在取代較多的碳 —— Br<sup>+</sup> 的加法就像 H<sup>+</sup>（馬可尼可夫），反側。
+614	環氧化與環氧化物開環
+615	過氧酸在一步內把外側的 O 轉移到 C=C 上 → <strong>環氧化物 (epoxide)</strong>（oxirane）+ 羧酸。在酸性水溶液中，質子化的環氧化物被水從背面打開 → <strong>trans-二醇</strong>。
+616	圖 3.3：反側雙羥化 —— 環氧化（同側，一步）後，再由水在酸催化下從背面開環。
+617	鹵化和鹵醇形成：<strong>反側</strong>。環戊烯 + Br<sub>2</sub> → <strong>trans</strong>-1,2-dibromocyclopentane（外消旋）。環氧化本身是<strong>同側</strong>（cis 烯類 → cis 環氧化物），但酸開環讓第二個 O 從反側加上 → <strong>trans</strong>-二醇。比較：OsO<sub>4</sub> 得到 <strong>cis</strong>-二醇（<a href="syn-addition.html">同側加成</a>）。
+618	水攻擊<strong>取代較多</strong>的環碳。cis 和 trans 烯類得到不同的立體異構物（立體專一）。
+619	親電子基：X<sub>2</sub> 或過氧酸的 O。開環的親核基：X<sup>−</sup> → 二鹵化物；H<sub>2</sub>O → 鹵醇；H<sub>2</sub>O/H<sup>+</sup> 作用於環氧化物 → 二醇。
+620	在第 1 步，X<sup>−</sup> 從 X<sub>2</sub> 離開。環氧化會放出 RCO<sub>2</sub>H。
+621	惰性溶劑 → 二鹵化物。水 → 鹵醇。極低濃度的 Br<sub>2</sub> + 光 (NBS) → 改為烯丙位取代（6-6B 節）。酸性水溶液會打開環氧化物。
+622	<a href="sn2.html"><strong>S<sub>N</sub>2 反應機構</strong></a> —— 開環是會構型反轉的背面攻擊。
+623	<a href="syn-addition.html"><strong>同側加成</strong></a> —— 同側 (cis) 二醇與反側 (trans) 二醇的比較。
+624	有機化學反應機構 Wiki • 反側 • Wade 第 8 章
+W	Bromonium ion	溴鎓離子
+W	vic-Dibromide	鄰二溴化物
+W	Step 1 — Halonium ion	第 1 步 — 鹵鎓離子
+W	π attacks Br; Br⁻ leaves	π 攻擊 Br；Br⁻ 離開
+W	Step 2 — Back-side attack	第 2 步 — 背面攻擊
+W	attacks from the face opposite Br⁺	從 Br⁺ 的相反面攻擊
+W	anti (trans) dibromide	反側 (trans) 二溴化物
+W	epoxide (syn)	環氧化物（同側）
+W	trans-diol (anti overall)	trans-二醇（整體為反側）
+W	3D animated model: Bromine adds to ethene	3D 動畫模型：溴加成到乙烯
+W	Anti Addition — Halogens, Halohydrins, Epoxides	反側加成 — 鹵素、鹵醇、環氧化物

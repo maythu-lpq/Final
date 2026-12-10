@@ -1,0 +1,69 @@
+W	Mechanisms	反應機構
+274	📖 知識依據：<code>wiki/sn1.md</code>
+275	S<sub>N</sub>1 反應機構
+W	🧪 3D Animated Model	🧪 3D 動畫模型
+277	觀察 C–Br 鍵自己斷開、形成平面的碳陽離子，再由水從任一面攻擊（消旋化）。按 <strong>Play</strong>，用 ◀ ▶ 一步一步看，或拖曳模型旋轉。
+W	❚❚ Pause	❚❚ 暫停
+W	▶ Play	▶ 播放
+W	⟳ Rotate	⟳ 旋轉
+W	✏️ Zigzag Mechanism (animated)	✏️ 鋸齒式結構反應機構（動畫）
+281	同一個反應用課本的畫法呈現。看哪個原子提供電子（<span style="background:#FEF08A;padding:0 4px;border-radius:4px">黃色</span>）、哪個原子被攻擊（<span style="color:#DC2626">紅圈</span>），接著鍵斷開又形成。
+282	1. 概述與動力學
+283	<strong>S<sub>N</sub>1</strong>（取代、親核、<strong>單分子</strong>）反應是兩步驟的取代反應，經過一個獨立的<strong>碳陽離子中間體 (carbocation intermediate)</strong>。因為一開始的異裂（解離）是最慢的一步，反應速率只由受質濃度決定。
+284	速率定律與分子數
+285	<strong>Rate = <em>k</em>[Substrate]</strong> —— 整體為一級反應。改變親核基的濃度或親核能力<strong>不會</strong>影響反應速率。
+286	平面碳陽離子中間體
+287	TS2<sup>‡</sup>（快）
+288	產物
+290	圖 1.1：S<sub>N</sub>1 反應座標能量圖，顯示兩個過渡態與碳陽離子中間體的低谷。
+291	2. 逐步反應機構
+292	第 1 步：異裂 (Heterolytic Bond Cleavage)（速率決定步驟）
+293	離去基帶著兩個鍵結電子離開。中心碳從四面體的 <strong>sp<sup>3</sup></strong> 混成變成平面三角形的 <strong>sp<sup>2</sup></strong>，留下一個沒有混成的空 <em>p</em> 軌域。
+294	第 2 步：親核基攻擊平面碳陽離子（快步驟）
+295	進來的親核基攻擊平面陽離子。因為空 <em>p</em> 軌域的兩面都暴露在外，攻擊可以從上方或下方發生，造成立體化學上的消旋化。
+296	慢
+297	第 2 步：親核捕捉（快）
+298	Nu:<sup>−</sup>（從上方攻擊）
+299	→ 構型保留（50%）
+300	Nu:<sup>−</sup>（從下方攻擊）
+301	→ 構型反轉（50%）
+302	圖 1.2：S<sub>N</sub>1 的彎箭頭電子流：第 1 步 C–Br 異裂，第 2 步親核基從兩面攻擊。
+303	3. 立體化學：消旋化與離子對遮蔽
+304	因為碳陽離子中間體是 <strong>sp<sup>2</sup> 混成且為平面</strong>，親核基理論上從兩面攻擊的機率相同，得到鏡像異構物 (enantiomer) 50:50 的混合物（<strong>消旋化</strong>），失去光學活性。
+305	離子對的實際情況（構型反轉略多）
+306	在溶液中，離開的離去基會短暫停留形成<em>緊密離子對 (intimate ion pair)</em>（[R<sup>+</sup> ••• LG<sup>−</sup>]），部分擋住它離開的那一面。親核基比較常從另一面攻擊，通常得到 <strong>55%–70% 構型反轉</strong>與 <strong>30%–45% 構型保留</strong>。
+307	4. 控制因素
+308	1. 受質類型
+309	需要靠超共軛 (hyperconjugation) 與誘導效應穩定碳陽離子：<strong>3° &gt;&gt; 2°</strong>。甲基和一級受質絕不會走 S<sub>N</sub>1。
+310	2. 親核基強度
+311	親核基不參與速率決定步驟。弱的中性親核基（H<sub>2</sub>O、ROH）最適合，也能避免 E2 競爭。
+312	3. 離去基好壞
+313	離開後必須是穩定的陰離子（弱鹼）。好的離去基：<strong>I<sup>−</sup> &gt; Br<sup>−</sup> &gt; Cl<sup>−</sup> ≈ OTs<sup>−</sup></strong>。OH<sup>−</sup> 必須先質子化成 H<sub>2</sub>O。
+314	4. 溶劑效應
+315	<strong>極性質子性溶劑</strong>（H<sub>2</sub>O、EtOH）透過氫鍵溶合並穩定 R<sup>+</sup> 與 LG<sup>−</sup>，大幅加快 S<sub>N</sub>1。
+316	5. 與其他反應機構的關係
+317	把 S<sub>N</sub>1 和其他基本路徑比較：
+318	<a href="sn2.html"><strong>S<sub>N</sub>2 反應機構</strong></a> —— 一步協同的背面攻擊；甲基/1° 受質、強親核基、極性非質子性溶劑有利。
+319	<a href="e1.html"><strong>E1 反應機構</strong></a> —— 直接競爭者；共用完全相同的碳陽離子中間體。高溫會讓天平偏向 E1。
+320	<a href="e2.html"><strong>E2 反應機構</strong></a> —— 協同的雙分子脫去，需要強鹼與反式共平面幾何。
+321	有機化學反應機構 Wiki • S<sub>N</sub>1 反應機構指南
+W	Reaction Coordinate →	反應座標 →
+W	Free Energy (ΔG) →	自由能 (ΔG) →
+W	Free Energy (G) →	自由能 (G) →
+W	Reactant	反應物
+W	Reactants	反應物
+W	Product	產物
+W	Products	產物
+W	(Slow / RDS)	（慢 / 速率決定步驟）
+W	STEP 1: C–LG Ionization (Slow)	第 1 步：C–LG 解離（慢）
+W	3D animated model: SN1 ionization and racemization	3D 動畫模型：SN1 解離與消旋化
+W	Previous step	上一步
+W	Next step	下一步
+W	Restart	重新開始
+W	Auto-rotate	自動旋轉
+W	SN1 Mechanism — Unimolecular Nucleophilic Substitution	SN1 反應機構 — 單分子親核取代
+W	drag to rotate	拖曳可旋轉
+W	electron pair	電子對
+W	electrons come from here	電子從這裡來
+W	atom being attacked	被攻擊的原子
+W	electron flow	電子流

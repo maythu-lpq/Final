@@ -1,0 +1,64 @@
+810	<span>⚗️ 有機反應機構學習中心</span> <span class="brand-badge">醇類</span>
+W	Alcohols (Ch 10)	醇類（第 10 章）
+812	📖 知識依據：<code>wiki/alcohols.md</code> • 原始資料：<code>raw/ch 10.pdf</code>
+813	醇類的結構與合成（Wade 第 10 章）
+814	1°/2°/3° • 酸性 • 格任亞與有機鋰試劑 • NaBH<sub>4</sub> 與 LiAlH<sub>4</sub> • 硫醇
+815	甲基溴化鎂加到丙酮上：C–Mg 鍵的電子攻擊羰基碳，得到鎂烷氧化物；酸性後處理 (work-up) 得到第三丁醇 (tert-butyl alcohol)。按 <strong>Play</strong>，用 ◀ ▶ 一步一步看，或拖曳模型旋轉。
+816	同一個格任亞反應用鍵線式表示。看哪個原子提供電子（<span style="background:#FEF08A;padding:0 4px;border-radius:4px">黃色</span>）、哪個原子被攻擊（<span style="color:#DC2626">紅圈</span>），接著鍵斷開又形成。
+817	醇類依照帶 OH 的碳來分類：<strong>1°</strong>（連一個 C）、<strong>2°</strong>（兩個）、<strong>3°</strong>（三個）。氫鍵讓沸點很高；小分子的醇可以和水互溶。
+W	Compound	化合物
+W	Why	原因
+W	small, well solvated	小，容易被溶合
+W	bulky alkoxide, poorly solvated	烷氧離子體積大，不易被溶合
+W	electron-withdrawing Cl	拉電子的 Cl
+824	<strong>酚 (Phenol)</strong>
+W	phenoxide resonance — reacts with NaOH	酚氧離子有共振 —— 會和 NaOH 反應
+W	Making alkoxides	製備烷氧離子 (alkoxide)
+827	R–OH + Na（或 K）→ R–O<sup>−</sup> Na<sup>+</sup> + ½ H<sub>2</sub>。反應慢、有立體障礙的醇用 K 或 NaH（在 THF 中）。
+828	Wade 這裡沒有給速率定律。格任亞試劑和氫化物的加成都是親核加成 → 烷氧離子；後處理是另一個步驟。酯會反應兩次，因為生成的酮反應性更高。LiAlH<sub>4</sub> 遠比 NaBH<sub>4</sub> 活潑。
+829	圖 1.1：定性能量圖 —— 親核加成得到烷氧離子中間體；另外的後處理步驟把它質子化。
+W	Organometallic reagents	有機金屬試劑
+831	R–X + Mg（無水乙醚/THF）→ <strong>R–MgX</strong>；R–X + 2 Li → <strong>R–Li</strong>。C–金屬鍵讓碳帶 <strong>δ−</strong>：是強親核基<em>也是</em>強鹼。鹵化物反應性 I &gt; Br &gt; Cl（F 不反應）。
+832	甲醛 H<sub>2</sub>C=O
+833	醛 R′CHO
+834	酮 R′<sub>2</sub>C=O
+835	酯 / 醯氯（2 當量 RMgX）
+836	<strong>3°</strong>，帶兩個相同的 R
+W	ethylene oxide	環氧乙烷
+838	圖 2.1：格任亞合成 3° 醇 —— CH<sub>3</sub>MgBr 的親核碳攻擊羰基碳（π 電子移到 O）；另外的酸性後處理把烷氧離子質子化。
+839	<strong>銅酸鹽 (Cuprates)：</strong>R<sub>2</sub>CuLi + R′–X → R–R′（把兩個碳基團接起來）。<strong>副反應：</strong>任何 O–H、N–H、S–H、COOH 或末端炔的 H 都會把 R–MgX 質子化 → R–H（用 D<sub>2</sub>O → R–D）；分子其他地方的 C=O、C≡N、N=O、S=O 也會反應 —— 一切都要保持乾燥並且相容。
+W	Reduction of carbonyl groups	羰基的還原
+W	Aldehyde	醛
+W	Ketone	酮
+W	Ester / acid	酯 / 酸
+844	NaBH<sub>4</sub>（MeOH、EtOH、鹼性 H<sub>2</sub>O）
+W	no reaction	不反應
+847	—（也會還原 C=C）
+848	圖 2.2：左 —— NaBH<sub>4</sub>/LiAlH<sub>4</sub> 把 H<sup>−</sup> 送到羰基碳上。右 —— 酯會加上兩個格任亞基團，因為先生成的酮比酯更活潑。
+W	Thiols	硫醇 (Thiols)
+850	R–SH（字尾 <em>-thiol</em>；–SH = mercapto 基）。氣味很強；比醇更酸（乙硫醇 pKa ≈ 10.5）。由 R–X + 過量 NaSH 製得（S<sub>N</sub>2）。溫和氧化（Br<sub>2</sub>）→ <strong>雙硫 (disulfide)</strong> R–S–S–R；還原（Zn、HCl）可逆轉。
+851	羰基碳是平面的（sp<sup>2</sup>），所以格任亞試劑和氫化物從<strong>任一面</strong>攻擊的機會相同。由非掌性反應物形成的新立體中心會得到<strong>外消旋</strong>混合物。環氧化物開環是背面（類似 S<sub>N</sub>2）攻擊。
+852	1. 受質（羰基 / 鹵化物）
+853	哪一種羰基決定 1°/2°/3°；酯會加上兩個 R 基；環氧乙烷會加上兩個碳。NaBH<sub>4</sub> 只還原醛/酮。
+854	2. 試劑（親核基）
+855	R–MgX / R–Li（碳親核基、非常強的鹼，共軛酸 pKa ≈ 50）；R<sub>2</sub>CuLi 用於偶合；NaBH<sub>4</sub> / LiAlH<sub>4</sub> 作為 H<sup>−</sup> 來源。
+856	Cl<sup>−</sup> 或 <sup>−</sup>OR 從醯氯/酯離開（所以會再加第二個 RMgX）；環氧乙烷中是環上的 O；銅酸鹽偶合中是 X<sup>−</sup>；醛/酮沒有離去基。
+857	無水乙醚或 THF，不能有酸性 H；酸性後處理是另外的第二步。NaBH<sub>4</sub> 在醇/水中；LiAlH<sub>4</sub> 在無水乙醚中（遇水會劇烈反應甚至爆炸）。
+858	<a href="alkynes.html"><strong>炔類</strong></a> —— 炔化物離子和格任亞試劑用同樣的方式加到 C=O。
+859	<a href="syn-addition.html"><strong>同側加成</strong></a> —— 硼氫化–氧化得到反馬可尼可夫的醇。
+860	<a href="anti-addition.html"><strong>反側加成</strong></a> —— 環氧化物與 trans 二醇。
+861	<a href="sn2.html"><strong>S<sub>N</sub>2 反應機構</strong></a> —— 硫醇合成和環氧化物開環都是背面攻擊。
+862	<a href="e1.html"><strong>E1 反應機構</strong></a> —— 醇類接下來的反應：酸催化脫水（第 11 章）。
+863	有機化學反應機構 Wiki • 醇類 • Wade 第 10 章
+W	TS‡₁ (C–C forms)	TS‡₁（形成 C–C）
+W	Alkoxide	烷氧離子
+W	TS‡₂ (proton transfer)	TS‡₂（質子轉移）
+W	Step 1 — Grignard adds to C=O	第 1 步 — 格任亞試劑加到 C=O
+W	magnesium alkoxide	鎂烷氧化物
+W	Step 2 — Acid work-up	第 2 步 — 酸性後處理
+W	tert-butyl alcohol (3°)	第三丁醇（3°）
+W	Hydride reduction	氫化物還原
+W	aldehyde → 1°, ketone → 2°	醛 → 1°，酮 → 2°
+W	→ R′–CO–R (ketone, + ⁻OR″)	→ R′–CO–R（酮，+ ⁻OR″）
+W	3D animated model: CH₃MgBr + acetone → tert-butyl alcohol	3D 動畫模型：CH₃MgBr + 丙酮 → 第三丁醇
+W	Alcohols — Grignard Synthesis and Carbonyl Reduction	醇類 — 格任亞合成與羰基還原

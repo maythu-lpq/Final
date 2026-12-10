@@ -168,6 +168,15 @@ const ALIASES = { 'markovnikov': ['markovnikov'], 'bromination': ['halogen', 'br
   'metathesis': ['metathesis'], 'simmons': ['carbene', 'simmons'], 'bromonium': ['bromonium', 'halogen'], 'halonium': ['halonium', 'halogen'], 'mercurinium': ['mercurinium', 'oxymercuration'], 'polymer': ['polymer'], 'carbene': ['carbene', 'simmons'], 'cyclopropane': ['carbene', 'simmons', 'cyclopropan'],
   'acidic': ['acidity'], 'acid': ['acidity'], 'grignard': ['grignard', 'organometallic'], 'acetylide': ['acetylide'], 'hydride': ['hydride', 'reduction'] };
 
+const ZH_TERMS = {"反馬可尼可夫": "anti-Markovnikov", "反式共平面": "anti-periplanar", "馬可尼可夫": "Markovnikov", "親電子加成": "electrophilic addition", "親核取代": "nucleophilic substitution", "親核試劑": "nucleophile", "碳陽離子": "carbocation", "碳正離子": "carbocation", "碳陰離子": "carbanion", "極性質子": "polar protic", "速率定律": "rate law", "速率決定": "rate-determining", "立體化學": "stereochemistry", "構型反轉": "inversion", "鏡像異構": "enantiomer", "札伊采夫": "Zaitsev", "查依采夫": "Zaitsev", "甲基轉移": "methyl shift", "順式加成": "syn addition", "反式加成": "anti addition", "臭氧分解": "ozonolysis", "過氧化物": "peroxide", "互變異構": "tautomerization", "溶劑效應": "solvent effects", "背面攻擊": "backside attack", "單分子": "unimolecular", "雙分子": "bimolecular", "親核基": "nucleophile", "親電子": "electrophile", "離去基": "leaving group", "質子性": "protic", "非質子": "aprotic", "過渡態": "transition state", "中間體": "intermediate", "外消旋": "racemic", "霍夫曼": "Hofmann", "氫轉移": "hydride shift", "大體積": "bulky", "反馬氏": "anti-Markovnikov", "硼氫化": "hydroboration", "羥汞化": "oxymercuration", "氧汞化": "oxymercuration", "過錳酸": "KMnO4", "雙羥化": "dihydroxylation", "複分解": "metathesis", "環丙烷": "cyclopropane", "自由基": "radical", "炔化物": "acetylide", "格任亞": "Grignard", "格林納": "Grignard", "有機鋰": "organolithium", "氫化物": "hydride", "能量圖": "energy diagram", "親電": "electrophile", "受質": "substrate", "基質": "substrate", "溶劑": "solvent", "速率": "rate", "反轉": "inversion", "消旋": "racemization", "脫去": "elimination", "消去": "elimination", "取代": "substitution", "重排": "rearrangement", "溫度": "temperature", "加熱": "heat", "強鹼": "strong base", "弱鹼": "weak base", "馬氏": "Markovnikov", "加成": "addition", "同側": "syn", "反側": "anti", "水合": "hydration", "氫化": "hydrogenation", "催化": "catalytic", "鹵醇": "halohydrin", "環氧": "epoxide", "溴鎓": "bromonium", "鹵鎓": "halonium", "汞鎓": "mercurinium", "臭氧": "ozonolysis", "斷裂": "cleavage", "氧化": "oxidation", "還原": "reduction", "二醇": "diol", "聚合": "polymerization", "碳烯": "carbene", "卡賓": "carbene", "烯醇": "enol", "三鍵": "triple bond", "格氏": "Grignard", "銅酸": "cuprate", "硫醇": "thiol", "雙硫": "disulfide", "烷氧": "alkoxide", "羰基": "carbonyl", "酸性": "acidity", "機構": "mechanism", "一級": "primary", "二級": "secondary", "三級": "tertiary", "甲基": "methyl", "協同": "concerted", "比較": "vs", "差別": "vs", "區別": "vs", "鹼": "base", "炔": "alkyne", "烯": "alkene", "醇": "alcohol", "酚": "phenol", "醛": "aldehyde", "酮": "ketone", "酯": "ester", "酸": "acid"};
+// Chinese questions: add the English keywords of every Chinese term found (longest terms first), so the English wiki can be searched.
+function withEnglishTerms(query) {
+  if (!/[\u4e00-\u9fff]/.test(query)) return query;
+  let rest = query; const add = [];
+  for (const [zh, en] of Object.entries(ZH_TERMS)) if (rest.includes(zh)) { add.push(en); rest = rest.split(zh).join(' '); }
+  return (query + ' ' + add.join(' ')).replace(/SN1|SN2/gi, m => m.toUpperCase());
+}
+
 function topicWords(query) {
   const words = tokenize(query).filter(w => !GENERIC.has(w));
   const out = new Set();
@@ -322,7 +331,7 @@ async function answerQuestion(query) {
   setTimeout(() => {
     removeTypingIndicator(typingId);
 
-    const scoredResults = rankChunks(trimmed);
+    const scoredResults = rankChunks(withEnglishTerms(trimmed));
     const topResult = scoredResults[0];
 
     // Check if matching chunks were found with reasonable relevance
@@ -330,7 +339,7 @@ async function answerQuestion(query) {
 
     if (!topResult || topResult.score < MIN_SCORE_THRESHOLD) {
       // Suggest fallback file based on query context
-      const qLower = trimmed.toLowerCase();
+      const qLower = withEnglishTerms(trimmed).toLowerCase();
       let suggestedFile = 'index.md';
       if (/alkyne|acetylide|lindlar|triple bond|tautomer|enol/.test(qLower)) suggestedFile = 'alkynes.md';
       else if (/alcohol|grignard|organolithium|cuprate|nabh4|lialh4|hydride|thiol|phenol|alkoxide/.test(qLower)) suggestedFile = 'alcohols.md';
@@ -385,6 +394,7 @@ async function answerQuestion(query) {
           <div class="chat-chunk-header" style="font-size: 0.95rem; font-weight: 700; color: var(--primary); margin-bottom: 0.4rem;">
             📌 ${chunk.sub || chunk.section} <span style="font-size: 0.75rem; font-weight: 400; color: var(--text-subtle);">(${chunk.sourceDisplay})</span>
           </div>
+          ${(window.OCHEM_I18N && window.OCHEM_I18N.lang === 'zh') ? '<div class="chat-zh-note">🌐 以下是英文 wiki 原文。打開下方連結的頁面，可以看完整的中文說明。</div>' : ''}
           <div class="chat-chunk-body">${markdownToHtml(body)}</div>
           <div class="chat-citation-bar" style="margin-top: 0.6rem; font-size: 0.8rem;">
             <a href="${chunk.pageUrl}" class="source-tag" target="_self">📖 ${citationText} &rarr;</a>

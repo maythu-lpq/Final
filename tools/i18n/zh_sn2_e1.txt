@@ -1,0 +1,79 @@
+336	📖 知識依據：<code>wiki/sn2.md</code>
+337	S<sub>N</sub>2 反應機構
+338	觀察 OH<sup>−</sup> 從背面攻擊，同時 Br<sup>−</sup> 在同一步離開 —— 三個基團像雨傘一樣翻過去（Walden 構型反轉）。按 <strong>Play</strong>，用 ◀ ▶ 一步一步看，或拖曳模型旋轉。
+339	<strong>S<sub>N</sub>2</strong>（取代、親核、<strong>雙分子</strong>）反應是一步完成的協同置換反應。親核基從後方（與離去基相隔 180°）攻擊親電子的碳，同時經過唯一一個<strong>三角雙錐過渡態 (trigonal bipyramidal transition state)</strong>把離去基推出去。
+340	二級動力學
+341	<strong>Rate = <em>k</em>[Substrate][Nu<sup>−</sup>]</strong> —— 對受質一級、對親核基一級。任一反應物加倍，速率加倍；兩者都加倍，速率變成四倍。
+343	TS<sup>‡</sup>（唯一的能障）
+344	五配位三角雙錐
+345	構型反轉的產物（放熱）
+346	圖 2.1：S<sub>N</sub>2 反應座標圖，只有一個協同過渡態，沒有反應中間體。
+347	2. 協同背面攻擊與 Walden 構型反轉
+348	親核基必須把電子密度送進 C–LG 鍵的 <strong>σ*（反鍵）</strong>軌域。這個軌域的形狀嚴格要求 <strong>180° 共線的背面攻擊</strong>。
+349	2. 五配位 TS<sup>‡</sup>
+350	赤道面上的 R 基呈平面
+351	3. Walden 構型反轉
+352	100% 構型反轉
+353	圖 2.2：S<sub>N</sub>2 協同背面攻擊機構：靠近、三角雙錐過渡態，以及像雨傘翻面的 Walden 構型反轉。
+354	3. 立體化學：100% 構型反轉（Walden 反轉）
+355	因為親核基只從背面進入，三個不反應的取代基會翻過去，就像雨傘在強風中被吹翻。
+356	立體專一性 (Stereospecificity)
+357	如果起始物是 <strong>(<em>R</em>)</strong> 立體中心，產物構型會反轉成 <strong>(<em>S</em>)</strong>（假設 CIP 優先順序不變）。光學純度完全保留（不會消旋化）。
+358	1. 受質（立體障礙最重要）
+359	反應性順序：<strong>CH<sub>3</sub> &gt; 1° &gt; 2° &gt;&gt; 3°（幾乎為零）</strong>。三級受質的背面完全被擋住。新戊基 (neopentyl) 也特別慢。
+360	2. 親核基強度與極化度
+361	速率直接取決於 [Nu]。強且容易極化的親核基（<strong>I<sup>−</sup>、RS<sup>−</sup>、CN<sup>−</sup>、N<sub>3</sub><sup>−</sup></strong>）會加快 S<sub>N</sub>2。
+362	3. 離去基
+363	離開和攻擊同時發生：<strong>I<sup>−</sup> &gt; Br<sup>−</sup> &gt; Cl<sup>−</sup> ≈ OTs<sup>−</sup> &gt;&gt; F<sup>−</sup></strong>。OH<sup>−</sup> 太差，未經活化無法離開。
+364	4. 溶劑（極性非質子性）
+365	<strong>極性非質子性溶劑</strong>（DMSO、DMF、丙酮、MeCN）沒有氫鍵。它們溶合陽離子，卻讓親核陰離子「裸露」而反應性極高。
+366	探索相關的反應路徑：
+367	<a href="sn1.html"><strong>S<sub>N</sub>1 反應機構</strong></a> —— 經碳陽離子分步取代；3° 受質在極性質子性溶劑中有利。
+368	<a href="e2.html"><strong>E2 反應機構</strong></a> —— 使用強鹼時 S<sub>N</sub>2 的主要競爭者。高溫與大體積有利於 E2。
+369	<a href="e1.html"><strong>E1 反應機構</strong></a> —— 單分子脫去；3° 受質、弱鹼、加熱時有利。
+370	有機化學反應機構 Wiki • S<sub>N</sub>2 反應機構指南
+W	1. Backside Attack (180°)	1. 背面攻擊（180°）
+W	3D animated model: SN2 back-side attack with inversion	3D 動畫模型：SN2 背面攻擊與構型反轉
+W	SN2 Mechanism — Bimolecular Nucleophilic Substitution	SN2 反應機構 — 雙分子親核取代
+377	📖 知識依據：<code>wiki/e1.md</code>
+378	E1 反應機構
+379	先看到碳陽離子形成（慢步驟），接著弱鹼拔走 β-H，形成 C=C。按 <strong>Play</strong>，用 ◀ ▶ 一步一步看，或拖曳模型旋轉。
+380	<strong>E1</strong>（脫去、<strong>單分子</strong>）是兩步驟的脫去反應。第 1 步，離去基解離，產生<strong>碳陽離子中間體</strong>（和 S<sub>N</sub>1 的第一步完全相同）。第 2 步，弱鹼拔走 β-質子，電子對往內形成新的碳–碳 <strong>π 鍵（烯類）</strong>。
+381	速率定律與一級動力學
+382	<strong>Rate = <em>k</em>[Substrate]</strong> —— 因為鹼不參與速率決定的解離步驟，它的濃度不出現在速率式中。[Substrate] 加倍則速率加倍；改變 [Base] 完全沒有影響。
+383	碳陽離子中間體
+384	TS2<sup>‡</sup>（去質子化）
+385	烯類 + B–H<sup>+</sup> + LG<sup>−</sup>
+386	札伊采夫烯類產物
+387	圖 3.1：E1 反應座標，先形成碳陽離子（速率決定的 TS1），再進行 β-去質子化（TS2）。
+388	第 1 步：異裂（慢，速率決定步驟）
+389	離去基帶走電子對離開，在 α-碳上產生平面的 <strong>sp<sup>2</sup> 碳陽離子</strong>。
+390	第 2 步：鹼拔走 β-氫（快）
+391	弱鹼（通常是溶劑，如 H<sub>2</sub>O 或 EtOH）從相鄰的 β-碳拔走一個氫。斷開的 C<sub>β</sub>–H 鍵電子直接流進 C<sub>α</sub> 上的空 <em>p</em> 軌域，形成 C=C π 鍵。
+392	第 2 步：β-H 去質子化與 π 鍵形成
+393	快
+395	烯類（札伊采夫產物）
+396	圖 3.2：E1 脫去機構：C–Br 異裂，接著拔走 β-氫並形成 π 鍵。
+397	3. 區域化學與立體化學
+398	札伊采夫規則（取代較多的烯類為主產物）
+399	當多個 β-碳都帶有氫時，脫去反應遵守<strong>札伊采夫規則 (Zaitsev's rule)</strong>：<strong>取代較多、熱力學較穩定的烯類</strong>為主。較強的超共軛與烷基的推電子效應降低了拔 β-質子的過渡態能量。
+400	沒有立體專一性與 <em>E</em>/<em>Z</em> 混合物
+401	和 E2 不同，E1 <strong>沒有嚴格的反式共平面要求</strong>。因為碳陽離子中間體在去質子化之前可以繞單鍵自由旋轉，<em>E</em>（trans）和 <em>Z</em>（cis）烯類都能形成。通常立體障礙較小的 <strong><em>E</em> 異構物</strong>為主。
+402	碳陽離子重排 (Carbocation Rearrangements)
+403	因為存在真正的碳陽離子中間體，只要二級碳陽離子能重排成更穩定的三級碳陽離子，就會發生 1,2-氫轉移與 1,2-烷基轉移。
+404	4. 控制因素與 S<sub>N</sub>1 競爭
+405	需要穩定的碳陽離子：<strong>3° &gt;&gt; 2°</strong>。一級和甲基受質絕不走 E1。
+406	2. 鹼與親核基
+407	弱鹼（溶劑如 H<sub>2</sub>O、EtOH）就足夠。強鹼會讓路徑轉向 <strong>E2</strong>。
+408	3. 溫度（決定性因素）
+409	<strong>高溫（Δ，迴流）</strong>因為熵有利（脫去反應 ΔS &gt; 0：2 個分子 → 3 個產物），強烈有利於 E1 勝過 S<sub>N</sub>1。
+410	<strong>極性質子性溶劑</strong>（水、醇類）以溶合層穩定碳陽離子中間體和離開的陰離子。
+411	把 E1 和其他路徑比較：
+412	<a href="sn1.html"><strong>S<sub>N</sub>1 反應機構</strong></a> —— 共用完全相同的碳陽離子中間體。室溫有利於 S<sub>N</sub>1；加熱有利於 E1。
+413	<a href="e2.html"><strong>E2 反應機構</strong></a> —— 協同的雙分子脫去，需要強鹼與反式共平面幾何。
+414	<a href="sn2.html"><strong>S<sub>N</sub>2 反應機構</strong></a> —— 協同取代，沒有立體障礙的受質有利。
+415	有機化學反應機構 Wiki • E1 反應機構指南
+W	(RDS Ionization)	（速率決定的解離）
+W	STEP 1: Ionization to Carbocation (Slow)	第 1 步：解離成碳陽離子（慢）
+W	3D animated model: E1 elimination through a carbocation	3D 動畫模型：經碳陽離子的 E1 脫去
+W	E1 Mechanism — Unimolecular Elimination	E1 反應機構 — 單分子脫去

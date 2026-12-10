@@ -1,0 +1,60 @@
+476	<span>⚗️ 有機反應機構學習中心</span> <span class="brand-badge">加成</span>
+W	Reactions of Alkenes (Ch 8)	烯類的反應（第 8 章）
+479	📖 知識依據：<code>wiki/electrophilic-addition.md</code> • 原始資料：<code>raw/ch 8.pdf</code>
+480	π 鍵作為親核基 • 馬可尼可夫與反馬可尼可夫 • 碳陽離子中間體
+481	C=C 的 π 電子被抓得比較鬆，所以烯類可以當<strong>親核基</strong>，去攻擊 H<sup>+</sup> 這類<strong>親電子基 (electrophile)</strong>。打斷弱的 π 鍵、形成兩個 σ 鍵通常是放熱的，所以<strong>加成 (addition)</strong> 是烯類最典型的反應。
+482	速率決定步驟
+483	Wade 沒有給數字化的速率定律。第 1 步（質子化形成碳陽離子）是慢步驟，所以反應會經過<strong>最穩定的碳陽離子</strong>（3° &gt; 2° &gt; 1°）—— 和 S<sub>N</sub>1、E1 的順序相同。
+484	反應
+485	試劑
+486	方向
+487	會重排嗎？
+488	章節
+489	氫鹵化 (Hydrohalogenation)
+491	馬可尼可夫
+492	會
+493	自由基 HBr 加成
+494	HBr + ROOR（過氧化物）
+495	<strong>反</strong>馬可尼可夫
+496	烷氧汞化–去汞化
+497	馬可尼可夫（醚）
+498	圖 1.1：離子性 HX 加成的能量圖 —— 第 1 步（質子化）的過渡態最高；碳陽離子位於低谷。
+499	HX 加成（馬可尼可夫）
+500	<strong>第 1 步：</strong>π 鍵攻擊 H–X 的 H；H 加到取代較少的碳上，形成取代較多的碳陽離子。<strong>第 2 步：</strong>X<sup>−</sup> 攻擊碳陽離子。
+501	馬可尼可夫規則 (Markovnikov's Rule)
+502	原始說法：H 加到<strong>已經有比較多 H</strong>的碳上。延伸說法：親電子基加成時，會形成<strong>最穩定的中間體</strong>。例：2-methylbut-2-ene + HBr → 2-bromo-2-methylbutane。
+503	圖 1.2：HBr 加成到丙烯的彎箭頭機構。紅色箭頭：攻擊的電子對；藍色：鍵結電子跟著 Br 離開。
+504	自由基 HBr 加成（反馬可尼可夫）
+505	有過氧化物 (ROOR) 時，弱的 O–O 鍵斷成 RO•，再產生 Br•。Br• 先加到取代較少的碳，得到較穩定的自由基；這個自由基再從 HBr 拿走 H。這<strong>只對 HBr 有效</strong>，HCl 或 HI 不行（Kharasch 與 Mayo，1933）。
+506	圖 1.3：HBr 自由基（過氧化物）加成的增長步驟。
+507	酸催化水合 (Acid-Catalyzed Hydration)
+508	質子化 → 碳陽離子 → 水攻擊 → 失去 H<sup>+</sup>。H<sup>+</sup> 會再生（催化劑）。水合是 <strong>E1 脫水的逆反應</strong>：過量的水有利於醇；加熱並移除水則有利於烯類（微觀可逆性原理）。
+509	羥汞化–去汞化 (Oxymercuration–Demercuration)
+510	<sup>+</sup>HgOAc 加上去形成三員環的<strong>汞鎓離子 (mercurinium ion)</strong>（沒有自由的碳陽離子）。水從背面攻擊<strong>取代較多</strong>的碳；接著 NaBH<sub>4</sub> 把 Hg 換成 H。結果：馬可尼可夫方向的醇，<strong>不會重排</strong>。用 ROH 取代水（烷氧汞化）時產物是<strong>醚</strong>。汞化合物毒性很強。
+511	3. 立體化學
+512	碳陽離子（和自由基）是<strong>平面 sp<sup>2</sup></strong>，親核基可以從任一面攻擊。當非掌性的反應物形成新的立體中心時，會得到<strong>外消旋混合物 (racemic mixture)</strong>。Wade 把這些反應的立體化學列為<strong>不適用 (N/A)</strong>。
+513	1. 受質（烯類）
+514	2. 親電子基 / 親核基
+515	親電子基：H<sup>+</sup>、<sup>+</sup>HgOAc 或 Br•。親核基：X<sup>−</sup>、H<sub>2</sub>O、ROH。
+516	不適用 —— 烯類上沒有東西離開。（在逆向的 E1 脫水中，H<sub>2</sub>O 是離去基。）
+517	4. 溶劑與條件
+518	過氧化物/光 → 自由基、反馬可尼可夫的 HBr 加成。稀酸 + 過量水 → 水合。想得到不重排的馬可尼可夫醇，就用羥汞化。
+519	5. 相關反應機構
+520	<a href="sn1.html"><strong>S<sub>N</sub>1 反應機構</strong></a> —— 相同的碳陽離子穩定性順序與 1,2-轉移。
+521	<a href="e1.html"><strong>E1 反應機構</strong></a> —— 酸催化水合是 E1 脫水的逆反應。
+522	<a href="syn-addition.html"><strong>同側加成</strong></a> —— 硼氫化得到反馬可尼可夫的醇。
+523	<a href="anti-addition.html"><strong>反側加成</strong></a> —— 鹵鎓離子的開環方式和汞鎓離子一樣。
+524	有機化學反應機構 Wiki • 加成 • Wade 第 8 章
+W	TS1‡ (slow)	TS1‡（慢）
+W	Carbocation intermediate	碳陽離子中間體
+W	Alkyl halide	鹵烷
+W	Step 1 — Protonation (slow)	第 1 步 — 質子化（慢）
+W	π bond attacks H; H adds to the CH₂ end	π 鍵攻擊 H；H 加到 CH₂ 那端
+W	→ 2° carbocation (more stable)	→ 2° 碳陽離子（較穩定）
+W	Step 2 — Capture (fast)	第 2 步 — 捕捉（快）
+W	Markovnikov product	馬可尼可夫產物
+W	2° radical (more stable)	2° 自由基（較穩定）
+W	+ Br• (chain)	+ Br•（連鎖）
+W	Fishhook (half-headed) arrows show one electron moving. Br adds to the less substituted carbon → anti-Markovnikov.	魚鉤（半頭）箭頭表示一個電子移動。Br 加到取代較少的碳 → 反馬可尼可夫。
+W	3D animated model: HBr adds to propene	3D 動畫模型：HBr 加成到丙烯
+W	Electrophilic Addition to Alkenes — HX, Hydration, Oxymercuration	烯類的親電子加成 — HX、水合、羥汞化

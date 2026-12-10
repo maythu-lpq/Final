@@ -1,0 +1,73 @@
+733	<span>⚗️ 有機反應機構學習中心</span> <span class="brand-badge">炔類</span>
+W	Alkynes (Ch 9)	炔類（第 9 章）
+735	📖 知識依據：<code>wiki/alkynes.md</code> • 原始資料：<code>raw/ch 9.pdf</code>
+736	炔類 (Alkynes)（Wade 第 9 章）
+737	酸性與炔化物離子 • 形成 C–C 鍵 • cis 與 trans 還原 • 水合成酮/醛
+738	丙炔把酸性的 H 交給胺基離子 (amide ion)，炔化物離子接著攻擊溴甲烷（S<sub>N</sub>2）得到 but-2-yne。按 <strong>Play</strong>，用 ◀ ▶ 一步一步看，或拖曳模型旋轉。
+739	炔類有 C≡C <strong>三鍵</strong>：一個 σ 鍵 + 兩個 π 鍵，位於 <strong>sp</strong> 碳上（直線，180°）。<strong>末端 (terminal)</strong> 炔（R–C≡C–H）有酸性的 H；<strong>內部 (internal)</strong> 炔（R–C≡C–R′）沒有。因為有兩個 π 鍵，大部分加成可以發生<strong>一次或兩次</strong>。
+W	Acid	酸
+W	Hybridization	混成
+W	Base Rule	鹼的規則
+744	Wade 這裡沒有給速率定律。去質子化很快；炔化物烷基化是 S<sub>N</sub>2（rate = k[acetylide][RX]）；第二次 HX 脫去很慢，需要約 150–200 °C；烯醇會很快互變異構。
+745	圖 1.1：炔化物烷基化的定性能量圖 —— 快速、下坡的酸鹼步驟（pKa 25 → 36），接著一個協同的 S<sub>N</sub>2 步驟。
+W	Synthesis of alkynes	炔類的合成
+W	Method	方法
+W	Reagents	試劑
+W	Result	結果
+W	Acetylide alkylation	炔化物烷基化
+751	R–C≡C–R′（新的 C–C 鍵）
+752	炔化物 + C=O
+753	1°（H<sub>2</sub>C=O）、2°（RCHO）、3°（酮）醇
+W	Double dehydrohalogenation	雙重脫鹵化氫
+755	熔融 KOH，200 °C
+756	最穩定的<strong>內部</strong>炔
+757	<strong>末端</strong>炔（以炔化物形式被困住）
+758	圖 2.1：炔化物合成 —— 胺基離子拔走酸性的炔氫；炔化物再從背面攻擊甲基/1° 鹵化物（S<sub>N</sub>2），形成新的 C–C 鍵。
+W	Addition reactions	加成反應
+W	Notes	備註
+W	alkane	烷類
+W	adds twice	加兩次
+763	<strong>cis</strong> 烯類
+764	同側；停在烯類
+765	<strong>trans</strong> 烯類
+766	反側；e<sup>−</sup>、H<sup>+</sup>、e<sup>−</sup>、H<sup>+</sup>
+767	X<sub>2</sub>（1 / 2 當量）
+768	trans 二鹵烯 / 四鹵化物
+769	第一個 X<sub>2</sub> 為反側
+770	HX（1 / 2 當量）
+771	乙烯基鹵化物 / <strong>偕 (geminal)</strong> 二鹵化物
+W	1-bromoalkene	1-溴烯類
+W	anti-Markovnikov (radical)	反馬可尼可夫（自由基）
+W	ketone (methyl ketone from terminal)	酮（末端炔得到甲基酮）
+W	Markovnikov enol → keto	馬可尼可夫烯醇 → 酮式
+W	aldehyde (from terminal)	醛（由末端炔得到）
+W	anti-Markovnikov enol → aldehyde	反馬可尼可夫烯醇 → 醛
+778	<strong>金屬–氨還原：</strong>(1) 加上一個電子 → 自由基陰離子；(2) NH<sub>3</sub> 質子化 → 乙烯基自由基（變成 trans 形狀）；(3) 再加一個電子 → 乙烯基陰離子；(4) 質子化 → <strong>trans 烯類</strong>。
+779	圖 2.2：末端炔的水合。馬可尼可夫（Hg²⁺）得到甲基酮；反馬可尼可夫（Sia₂BH）得到醛。兩者都經過會互變異構的烯醇。
+780	Lindlar → <strong>cis (Z)</strong> 烯類（同側）。Na/NH<sub>3</sub> → <strong>trans (E)</strong> 烯類（反側）。X<sub>2</sub>（1 當量）→ 主要為 trans。HBr/ROOR → E/Z 混合物。炔化物加到不對稱的 C=O 得到<strong>外消旋</strong>的醇。
+781	1. 受質（炔類）
+782	末端或內部決定了酸性、得到甲基酮還是醛，以及斷裂時是否失去 CO<sub>2</sub>。烷基化時，鹵烷必須是甲基或 1°。
+783	2. 試劑（鹼 / 親電子基）
+784	炔化物 S<sub>N</sub>2 中鹵離子或甲苯磺酸根離開；雙重脫鹵化氫中兩個 X<sup>−</sup> 離開；加成反應不適用。
+785	<a href="sn2.html"><strong>S<sub>N</sub>2 反應機構</strong></a> —— 炔化物烷基化是 S<sub>N</sub>2 反應。
+786	<a href="e2.html"><strong>E2 反應機構</strong></a> —— 2°/3° 鹵化物 + 炔化物 → 脫去；雙重脫鹵化氫。
+787	<a href="syn-addition.html"><strong>同側加成</strong></a> —— 烯類的氫化與硼氫化。
+788	<a href="anti-addition.html"><strong>反側加成</strong></a> —— 經由橋狀離子的鹵素加成。
+789	<a href="alcohols.html"><strong>醇類</strong></a> —— 炔化物和格任亞試劑用同樣的方式加到 C=O 上。
+790	有機化學反應機構 Wiki • 炔類 • Wade 第 9 章
+W	TS‡₁ (proton transfer)	TS‡₁（質子轉移）
+W	Acetylide + R′X	炔化物 + R′X
+W	Alkyne + ⁻NH₂	炔類 + ⁻NH₂
+W	Alkyne R–C≡C–R′	炔類 R–C≡C–R′
+W	Step 1 — Make the acetylide (acid–base)	第 1 步 — 形成炔化物（酸鹼反應）
+W	pKa 25 (alkyne) vs 36 (NH₃)	pKa 25（炔）對 36（NH₃）
+W	1° halide only (2°/3° → E2)	只能用 1° 鹵化物（2°/3° → E2）
+W	Hg²⁺ hydration	Hg²⁺ 水合
+W	enol R–C(OH)=CH₂	烯醇 R–C(OH)=CH₂
+W	→ R–CO–CH₃ (ketone)	→ R–CO–CH₃（酮）
+W	enol R–CH=CH–OH	烯醇 R–CH=CH–OH
+W	→ R–CH₂–CHO (aldehyde)	→ R–CH₂–CHO（醛）
+W	Tautomerization (acid)	互變異構（酸催化）
+W	Hydroboration	硼氫化
+W	3D animated model: Propyne → acetylide → but-2-yne	3D 動畫模型：丙炔 → 炔化物 → but-2-yne
+W	Alkynes — Acetylides, Additions, Reductions, Hydration	炔類 — 炔化物、加成、還原、水合

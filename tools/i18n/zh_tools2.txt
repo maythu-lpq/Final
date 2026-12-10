@@ -1,0 +1,113 @@
+1035	<span>⚗️ 有機反應機構學習中心</span> <span class="brand-badge">問答聊天機器人</span>
+W	Q&A Chatbot	問答聊天機器人
+1038	📖 依據檢索：<code>wiki/index.md</code> • 模式 A 本機 RAG 引擎
+1039	有機化學問答聊天機器人
+1040	提出任何反應機構問題，答案嚴格依據 <code>wiki/</code> 知識庫，並附上出處。
+W	💡 Suggested Questions:	💡 建議問題：
+W	⚖️ How to decide between SN2 and E2?	⚖️ 怎麼判斷 SN2 還是 E2？
+W	🔄 Why does SN1 cause racemization?	🔄 為什麼 SN1 會造成消旋化？
+W	📐 Stereochemical requirement for E2?	📐 E2 的立體化學要求是什麼？
+W	🌡️ How does temperature affect E1 vs SN1?	🌡️ 溫度如何影響 E1 和 SN1？
+W	🅱️ Explain hydroboration	🅱️ 解釋硼氫化
+W	🟤 What is a bromonium ion?	🟤 什麼是溴鎓離子？
+W	🌿 Zaitsev vs. Hofmann orientation?	🌿 札伊采夫和霍夫曼方向的差別？
+1050	嚴格依據 <code>wiki/*.md</code>
+1051	<strong>你好！我是你的有機化學反應機構家教。</strong>
+1052	我只根據你 <code>wiki/</code> 知識庫中的課本筆記來找答案、回答問題（涵蓋 <strong>S<sub>N</sub>1、S<sub>N</sub>2、E1、E2</strong>、<strong>烯類、炔類與醇類的反應</strong>）。可以用中文或英文發問。
+1053	在下面輸入問題，或點選建議的問題。課本題目卡住了？點 <strong>📷</strong> 傳照片 —— AI 家教會一步一步講解，並畫出電子流箭頭。
+1055	聊天機器人怎麼運作（AGENTS.md 第 8 節）
+1056	模式 A：瀏覽器端 RAG
+1057	自動讀取 <code>wiki/index.md</code> 列出的所有反應機構筆記，依 <code>##</code> 標題切成段落，再找出最相關的段落。
+1058	附上出處
+1059	每個回答都附上出處連結（例如 <code>Source: wiki/sn2.md › Stereochemistry</code>），可以直接連到對應的互動反應機構頁面。
+1060	精準回答
+1061	筆記被切成小段落（每個 <code>###</code> 小節）。機器人只顯示和你問題有關的段落；其他提到的地方收在「More about this in the wiki」裡。
+1062	模式 B：拍照 AI 家教
+1063	題目的照片會和 wiki 一起送到視覺模型。回答會分成步驟，每一步都有 <code>assets/tutor.js</code> 畫的電子流圖，並附上 wiki 出處。
+1064	依據的界線
+1065	如果 wiki 裡沒有這個資訊，引擎會回答：<em>「This is not in the wiki yet. Suggested: add it to wiki/&lt;file&gt;.md.」</em>（wiki 裡還沒有這個內容），避免亂編答案。
+1066	有機化學反應機構 Wiki • 依據 Clayden、McMurry 與 Wade
+W	Ask the	改問
+W	instead (step-by-step teacher answer with electron-flow diagrams). A photo always goes to the AI Tutor panel — open it any time with the 🧑‍🏫 button at the bottom-right of every page.	（老師式的逐步講解，附電子流圖）。照片一定會送到 AI 家教面板 —— 隨時可以用每頁右下角的 🧑‍🏫 按鈕打開。
+W	Attach a photo of a textbook problem	附上課本題目的照片
+W	Ask a question (e.g. 'Explain hydroboration') or attach / paste a photo of a problem...	輸入問題（例如「解釋硼氫化」或 'Explain hydroboration'），或附上 / 貼上題目照片…
+W	Organic Chemistry Q&A Chatbot — Grounded Wiki Guide	有機化學問答聊天機器人 — 依據 Wiki 的學習指南
+W	Ask the AI Tutor	問 AI 家教
+W	Indexing wiki knowledge base...	正在建立 wiki 知識庫索引…
+W	Error indexing wiki. Running with fallback.	建立 wiki 索引時出錯，改用備用模式。
+W	Photo attached — it will go to the AI Tutor.	已附上照片 —— 會送給 AI 家教。
+W	Remove photo	移除照片
+W	Study Tools	學習工具
+1075	🎯 練習 • 題目來自 <code>wiki/*.md</code>（Wade 第 6–10 章）
+W	Arrow-Pushing Game	推電子箭頭遊戲
+1077	自己畫彎箭頭：從電子所在的地方開始，結束在它們攻擊的原子上。每一步都會檢查你的箭頭。
+1078	第 6–7 章 · 取代與脫去
+1079	第 8 章 · 烯類的反應
+1084	第 9–10 章 · 炔類與醇類
+1087	📘 課本題目（Wade 第 8 章）
+W	Problem	題
+W	Solved Problem 8-5	例題 8-5
+W	0 pts	0 分
+W	💡 Hint	💡 提示
+W	👀 Show answer	👀 看答案
+W	↺ Restart problem	↺ 重新開始這題
+W	Next step ▶	下一步 ▶
+W	Next problem ▶	下一題 ▶
+W	See the product ▶	看產物 ▶
+1104	玩法：在孤對電子的原子或<strong>鍵的中間</strong><b>按住</b>，<b>拖曳</b>，再放到接收電子的原子（或鍵）上。手機上也可以<b>先點起點，再點終點</b>。第一次就對 +10 · 錯一次後答對 +5 · 每次提示 −3。
+W	Problems	題目
+W	drawing board	畫板
+W	Arrow-Pushing Game — Draw the Electron Flow	推電子箭頭遊戲 — 畫出電子流
+W	↩️ <b>Backwards!</b> Arrows start at the electrons and point to where they go.	↩️ <b>方向反了！</b>箭頭要從電子出發，指向電子要去的地方。
+W	⚡ Arrows must start at <b>electrons</b>: a lone pair (yellow dots) or a bond — not at an empty atom.	⚡ 箭頭必須從<b>電子</b>開始：孤對電子（黃點）或一個鍵 —— 不能從沒有電子的原子開始。
+W	👀 Nothing to draw in this step — read what happened, then continue.	👀 這一步不用畫 —— 看看發生了什麼，再繼續。
+W	👍 <b>Good start</b> — those electrons do move. But where do they go? Look for an electron-poor atom (+, δ+, or one that loses a bond).	👍 <b>起點對了</b> —— 這些電子確實會移動。但它們要去哪裡？找一個缺電子的原子（+、δ+，或會失去一個鍵的原子）。
+W	💡 The glowing spot is where the next arrow <b>starts</b>. (Press Hint again to see where it ends.)	💡 發光的地方是下一個箭頭的<b>起點</b>。（再按一次提示可以看終點。）
+W	💡 The red ring is where it <b>ends</b>.	💡 紅圈是它的<b>終點</b>。
+W	👀 Here are the arrows.	👀 箭頭在這裡。
+W	✅ <b>Correct!</b>	✅ <b>答對了！</b>
+W	Product:	產物：
+W	Textbook Study Problems	課本練習題
+1110	📘 章末練習題（Wade 第 8–9 章）• 答案依據 <code>wiki/*.md</code> 解說
+1112	打開課本翻到同一題。先預測產物，再檢查中間體、立體化學和原因。
+W	Choose the major product:	選出主產物：
+W	Choose the reagent(s):	選出試劑：
+W	Which mechanism explains this?	哪一個反應機構可以解釋？
+W	? reagents ?	? 試劑 ?
+W	◀ Previous	◀ 上一題
+W	Next ▶	下一題 ▶
+W	✅ Correct!	✅ 答對了！
+W	❌ Not quite — the green one is the major product.	❌ 不太對 —— 綠色的才是主產物。
+W	Key intermediate:	關鍵中間體：
+W	Why:	原因：
+W	🎯 Practise the arrows	🎯 練習畫箭頭
+W	Textbook Study Problems — Predict the Product	課本練習題 — 預測產物
+W	Not in the wiki yet (Ch 9 · Alkynes)	wiki 裡還沒有（第 9 章 · 炔類）
+W	AI Tutor is thinking…	AI 家教正在思考…
+W	Add your API key first (saved only in this browser).	請先加入你的 API 金鑰（只存在這個瀏覽器）。
+W	Add your API key in ⚙️ settings first.	請先在 ⚙️ 設定中加入你的 API 金鑰。
+W	Could not read this image.	無法讀取這張圖片。
+W	Key removed	金鑰已刪除
+W	New answer from the AI Tutor	AI 家教有新回答
+W	Please choose an image file.	請選擇圖片檔。
+W	Please wait until the current answer arrives.	請等目前的回答出來。
+W	The page was changed before the answer arrived. Please ask again.	回答出來前頁面已改變，請再問一次。
+W	● New answer — click to open	● 新回答 —— 點一下打開
+W	Replay arrows	重播箭頭
+W	electron-flow diagram	電子流圖
+W	The question asks:	題目問的是：
+W	✅ Answer	✅ 答案
+W	💡 Exam tip:	💡 考試小提醒：
+W	Exam tip:	考試小提醒：
+W	Thinking…	思考中…
+W	Photo attached	已附上照片
+W	Sorry — the tutor could not answer.	抱歉 —— 家教無法回答。
+W	Fast (less thinking)	快速（思考較少）
+W	Google Gemini	Google Gemini
+W	A proxy is set, so no key is needed.	已設定代理伺服器，不需要金鑰。
+W	(button only) ·	（只有按鈕）·
+W	(floating chat window) ·	（浮動聊天視窗）·
+W	(title bar only, like Messenger) ·	（只剩標題列，像 Messenger）·
+W	More about this in the wiki	wiki 裡更多相關內容
+W	Careful (slower, more thinking)	仔細（較慢，思考較多）
+W	Switch language / 切換語言	Switch language / 切換語言

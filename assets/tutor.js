@@ -38,7 +38,14 @@
   }
 
   /* ---------------- settings ---------------- */
-  const settings = () => { try { return { ...Core().DEFAULTS, ...JSON.parse(localStorage.getItem(STORE) || '{}') }; } catch (e) { return { ...Core().DEFAULTS }; } };
+  // The answer language follows the site's EN / 中文 switch (assets/i18n.js), unless the student picked another language (e.g. Burmese).
+  const TC = 'Traditional Chinese (繁體中文)';
+  const siteLang = () => { try { return localStorage.getItem('ochem_lang') === 'zh' ? TC : 'English'; } catch (e) { return 'English'; } };
+  const settings = () => {
+    let s; try { s = { ...Core().DEFAULTS, ...JSON.parse(localStorage.getItem(STORE) || '{}') }; } catch (e) { s = { ...Core().DEFAULTS }; }
+    if (!s.lang || s.lang === 'English' || s.lang === TC) s.lang = siteLang();
+    return s;
+  };
   const saveSettings = s => { try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) { /* private mode */ } };
   const proxyUrl = () => (typeof CHAT_CONFIG !== 'undefined' && CHAT_CONFIG.proxyUrl) || '';
   const seen = () => { try { return new Set(JSON.parse(sessionStorage.getItem(SEEN) || '[]')); } catch (e) { return new Set(); } };

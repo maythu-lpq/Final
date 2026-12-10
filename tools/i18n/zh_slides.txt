@@ -1,0 +1,122 @@
+209	<span>⚗️ 有機反應機構學習中心</span> <span class="brand-badge">教學投影片</span>
+W	Learning Hub	學習中心
+W	Teaching Presentation	教學投影片
+222	📖 教學標準 • AGENTS.md 第 10 與 11 節 • 依據 <code>wiki/*.md</code>
+223	認識 S<sub>N</sub>1、S<sub>N</sub>2、E1 與 E2
+224	給有機反應機構初學者的入門圖解投影片，一步一步講解。
+W	📖 Source:	📖 出處：
+W	Teacher's Note	老師的話
+W	💡 Teacher's Note	💡 老師的話
+W	← Previous	← 上一張
+W	Next →	下一張 →
+236	使用鍵盤 <kbd>←</kbd> 與 <kbd>→</kbd> 方向鍵或空白鍵切換投影片。
+237	教學架構與方法
+238	1. 適合初學者
+239	用簡單的英文、短句子（≤ 15 字）和生活化的比喻，先讓觀念清楚，再出現公式。
+240	2. 有結構的流程
+241	引子 → 為什麼重要 → 關鍵詞彙 → S<sub>N</sub>2 → S<sub>N</sub>1 → E2 → E1 → 比較 → 決策樹 → 練習 → 總結。
+242	3. 依據 Wiki
+243	每一張投影片都引用經過查證的 <code>wiki/*.md</code> 筆記，嚴格依照知識庫，不亂編內容。
+244	有機化學反應機構 Wiki • 教學投影片
+W	Organic Chemistry Reaction Mechanism Wiki • Teaching Presentation	有機化學反應機構 Wiki • 教學投影片
+W	Understanding SN1, SN2, E1, and E2 — Teaching Presentation	認識 SN1、SN2、E1 與 E2 — 教學投影片
+W	What Happens When Molecules Meet?	分子相遇時會發生什麼事？
+W	Organic molecules react to change their shapes and jobs.	有機分子會反應，改變它們的形狀和功能。
+W	A molecule can swap one piece for another piece.	分子可以把一個部分換成另一個部分。
+W	This swap reaction is called nucleophilic substitution.	這種交換反應叫做親核取代 (nucleophilic substitution)。
+W	A molecule can also lose pieces to make double bonds.	分子也可以失去一些部分，形成雙鍵。
+W	This loss reaction is called elimination.	這種失去的反應叫做脫去反應 (elimination)。
+W	Welcome to organic mechanisms. Today we explore substitution and elimination.	歡迎來到有機反應機構。今天我們來認識取代與脫去反應。
+W	Why It Matters: Building Life-Saving Molecules	為什麼重要：製造救命的分子
+W	Chemists use these reactions to build modern medicines.	化學家用這些反應來製造現代藥物。
+W	They also use them to create everyday plastics and materials.	也用它們來製造日常的塑膠和材料。
+W	If the wrong reaction happens, you make the wrong drug.	如果發生錯的反應，就會做出錯的藥。
+W	Learning the rules helps you pick the right reaction every time.	學會規則，每次都能選對反應。
+W	Knowing how molecules react gives us control over what we create.	了解分子如何反應，我們就能控制要做出什麼。
+W	Key Vocabulary: The Reaction Team	關鍵詞彙：反應團隊
+W	Substrate: The main carbon molecule that undergoes the reaction.	受質 (Substrate)：進行反應的主要碳分子。
+W	Leaving Group (LG): A part that departs with bond electrons.	離去基 (Leaving Group, LG)：帶著鍵結電子離開的部分。
+W	Nucleophile: An electron-rich atom that attacks a positive carbon.	親核基 (Nucleophile)：電子多、會攻擊帶正電碳的原子。
+W	Base: A molecule that removes a hydrogen proton from carbon.	鹼 (Base)：從碳上拔走氫質子的分子。
+W	These four players appear in all substitution and elimination reactions.	這四個角色出現在所有取代與脫去反應中。
+W	Key Vocabulary: Carbon Crowding (1°, 2°, 3°)	關鍵詞彙：碳的擁擠程度（1°、2°、3°）
+W	Carbons are named by how many other carbons touch them.	碳依照連著幾個其他碳來命名。
+W	Primary (1°): The reactive carbon touches only one other carbon.	一級 (Primary, 1°)：反應碳只連著一個其他碳。
+W	Secondary (2°): The reactive carbon touches two other carbons.	二級 (Secondary, 2°)：反應碳連著兩個其他碳。
+W	Tertiary (3°): The reactive carbon touches three other carbons.	三級 (Tertiary, 3°)：反應碳連著三個其他碳。
+W	Tertiary carbons are very crowded, like a packed room.	三級碳非常擁擠，像擠滿人的房間。
+W	Steric crowding determines which pathway a molecule can take.	立體擁擠 (steric crowding) 決定分子能走哪一條路徑。
+W	SN2: One Step, Backside Attack	SN2：一步完成，背面攻擊
+W	SN2 means Substitution Nucleophilic Bimolecular.	SN2 是「雙分子親核取代」(Substitution Nucleophilic Bimolecular)。
+W	The reaction takes place in one fast, concerted step.	反應在一個快速的協同 (concerted) 步驟中完成。
+W	The nucleophile attacks the back of the reactive carbon.	親核基從反應碳的背面攻擊。
+W	The leaving group gets pushed out at the same time.	離去基同時被推出去。
+W	Reaction speed depends on both substrate and nucleophile: Rate = k[substrate][Nu].	反應速率同時取決於受質和親核基：Rate = k[substrate][Nu]。
+W	Notice there is no waiting and no intermediate in SN2.	注意：SN2 沒有等待，也沒有中間體。
+W	SN2: The Umbrella Flip and Open Paths	SN2：雨傘翻面與暢通的路徑
+W	The backside attack turns the molecule inside out.	背面攻擊讓分子像雨傘一樣翻過來。
+W	This 3D shape flip is called Walden inversion.	這種立體形狀的翻轉叫做 Walden 構型反轉 (Walden inversion)。
+W	Crowded carbons block the nucleophile from attacking.	擁擠的碳會擋住親核基的攻擊。
+W	Speed order: Methyl > Primary (1°) > Secondary (2°) >>> Tertiary (3° never).	速率順序：甲基 > 一級 (1°) > 二級 (2°) >>> 三級（3° 不會發生）。
+W	Polar aprotic solvents like acetone speed up SN2.	像丙酮這類極性非質子性溶劑 (polar aprotic) 會加快 SN2。
+W	Like an umbrella blown inside out on a windy day, configuration inverts.	就像雨傘在大風中被吹翻，構型也翻轉了。
+W	SN1: Break First, Attach Later	SN1：先斷開，再接上
+W	SN1 means Substitution Nucleophilic Unimolecular.	SN1 是「單分子親核取代」(Substitution Nucleophilic Unimolecular)。
+W	The reaction happens in two separate steps.	反應分成兩個步驟進行。
+W	Step 1: The leaving group falls off first (slow step).	第 1 步：離去基先掉下來（慢步驟）。
+W	This leaves behind a carbocation, a flat positive carbon.	留下一個碳陽離子 (carbocation)，是平面的帶正電碳。
+W	Reaction speed depends only on the substrate: Rate = k[substrate].	反應速率只取決於受質：Rate = k[substrate]。
+W	Because ionization is the slow step, nucleophile concentration does not matter.	因為解離是慢步驟，親核基的濃度不影響速率。
+W	SN1: Flat Intermediate and Mixed Products	SN1：平面中間體與混合產物
+W	Step 2: The nucleophile attacks the flat carbocation (fast step).	第 2 步：親核基攻擊平面的碳陽離子（快步驟）。
+W	The nucleophile can attack from the top or the bottom.	親核基可以從上面或下面攻擊。
+W	Attacking both faces gives a 50:50 mixture called racemization.	從兩面攻擊得到 50:50 的混合物，叫做消旋化 (racemization)。
+W	Tertiary (3°) carbons make the most stable carbocations.	三級 (3°) 碳形成最穩定的碳陽離子。
+W	Polar protic solvents like water help the leaving group depart.	像水這類極性質子性溶劑 (polar protic) 幫助離去基離開。
+W	Planar geometry removes top and bottom differences, leading to racemization.	平面幾何讓上下兩面沒有差別，因此造成消旋化。
+W	E2: The One-Step Team Elimination	E2：一步完成的團隊脫去
+W	E2 means Elimination Bimolecular.	E2 是「雙分子脫去」(Elimination Bimolecular)。
+W	It forms a carbon-carbon double bond (alkene) in one step.	它在一步內形成碳碳雙鍵（烯類, alkene）。
+W	A strong base pulls off a neighboring beta-hydrogen.	強鹼拔走相鄰的 β-氫 (beta-hydrogen)。
+W	At the same time, the leaving group leaves.	同時，離去基離開。
+W	Speed depends on both substrate and base: Rate = k[substrate][base].	速率同時取決於受質和鹼：Rate = k[substrate][base]。
+W	All three bond changes occur together in a single transition state.	三個鍵的變化在同一個過渡態中一起發生。
+W	E2: The Opposite Line and Base Size	E2：相反的直線與鹼的大小
+W	The hydrogen and leaving group must point in opposite directions.	氫和離去基必須指向相反方向。
+W	This strict 180° line is called anti-periplanar geometry.	這條嚴格的 180° 直線叫做反式共平面 (anti-periplanar) 幾何。
+W	A small base gives the more stable alkene (Zaitsev rule).	小的鹼得到較穩定的烯類（札伊采夫規則, Zaitsev rule）。
+W	A bulky base gives the less crowded alkene (Hofmann rule).	大體積的鹼得到較不擁擠的烯類（霍夫曼規則, Hofmann rule）。
+W	Adding heat strongly favors E2 over substitution.	加熱強烈有利於 E2 而不是取代。
+W	Bulky bases like KOtBu cannot reach inside, so they pick the outer hydrogen.	像 KOtBu 這種大體積的鹼伸不進去，所以會拔外側的氫。
+W	E1: Two Steps to a Double Bond	E1：兩步形成雙鍵
+W	E1 means Elimination Unimolecular.	E1 是「單分子脫去」(Elimination Unimolecular)。
+W	Step 1: The leaving group falls off, making a carbocation.	第 1 步：離去基掉下來，形成碳陽離子。
+W	Step 2: A weak base removes a beta-hydrogen.	第 2 步：弱鹼拔走一個 β-氫。
+W	The electrons collapse to form a double bond (alkene).	電子往內形成雙鍵（烯類）。
+W	E1 always gives the most substituted alkene (Zaitsev product).	E1 總是得到取代最多的烯類（札伊采夫產物）。
+W	E1 shares Step 1 with SN1. High heat favors E1 over SN1.	E1 和 SN1 共用第 1 步。高溫有利於 E1 勝過 SN1。
+W	Comparison: The Four Pathways Side by Side	比較：四種路徑並排看
+W	SN2: 1 step, backside swap, prefers uncrowded 1° carbons.	SN2：1 步，背面交換，喜歡不擁擠的 1° 碳。
+W	SN1: 2 steps, carbocation swap, prefers crowded 3° carbons.	SN1：2 步，經碳陽離子交換，喜歡擁擠的 3° 碳。
+W	E2: 1 step, strong base elimination, anti-periplanar 180° geometry.	E2：1 步，強鹼脫去，反式共平面 180° 幾何。
+W	E1: 2 steps, weak base elimination, needs high heat.	E1：2 步，弱鹼脫去，需要高溫。
+W	Remember: '2' mechanisms take 1 step, and '1' mechanisms take 2 steps.	記住：名字有「2」的反應機構走 1 步，有「1」的走 2 步。
+W	How to Choose: The 3-Step Decision Tree	怎麼選：三步決策樹
+W	Step 1: Check carbon crowding (1° does SN2, 3° never does SN2).	第 1 步：看碳的擁擠程度（1° 走 SN2，3° 絕不走 SN2）。
+W	Step 2: Check reagent strength (Strong = SN2 or E2; Weak = SN1 or E1).	第 2 步：看試劑強弱（強 = SN2 或 E2；弱 = SN1 或 E1）。
+W	Step 3: Check temperature (High heat always promotes elimination).	第 3 步：看溫度（高溫總是促進脫去反應）。
+W	Follow these three steps to predict the correct product.	照這三步就能預測正確的產物。
+W	This simple 3-step logic solves almost every introductory exam problem.	這個簡單的三步邏輯幾乎能解決所有入門考題。
+W	Practice: Test Your Prediction Skills	練習：測試你的預測能力
+W	1-bromobutane (1°) with strong cyanide nucleophile → SN2 substitution.	1-bromobutane（1°）加強親核基氰離子 → SN2 取代。
+W	2-bromo-2-methylpropane (3°) with strong ethoxide base plus heat → E2 alkene.	2-bromo-2-methylpropane（3°）加強鹼乙氧離子並加熱 → E2 烯類。
+W	2-bromo-2-methylpropane (3°) with neutral water at room temp → SN1 alcohol.	2-bromo-2-methylpropane（3°）在室溫下加中性的水 → SN1 醇。
+W	Notice how temperature and reagent strength steer the outcome.	注意溫度和試劑強弱如何決定結果。
+W	Work through these examples using the 3-step decision tree.	用三步決策樹把這些例子做一遍。
+W	Summary: Your Reaction Cheat Sheet	總結：你的反應小抄
+W	Bimolecular (2) reactions happen in a single concerted step.	雙分子 (2) 反應在單一協同步驟中發生。
+W	Unimolecular (1) reactions form a flat carbocation intermediate.	單分子 (1) 反應會形成平面的碳陽離子中間體。
+W	Strong bases favor E2, while weak reagents allow carbocations.	強鹼有利於 E2，弱試劑則允許碳陽離子形成。
+W	High temperature acts as a switch to produce alkenes.	高溫就像開關，會產生烯類。
+W	You now understand SN1, SN2, E1, and E2 mechanisms!	你現在已經懂 SN1、SN2、E1 和 E2 反應機構了！
+W	Congratulations! You have mastered the core mechanisms of organic chemistry.	恭喜！你已經掌握有機化學的核心反應機構。

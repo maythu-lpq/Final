@@ -1,0 +1,131 @@
+883	<span>⚗️ 有機反應機構學習中心</span> <span class="brand-badge">預測器</span>
+W	Interactive Tools	互動工具
+886	📖 知識依據：<code>wiki/index.md</code>、<code>wiki/sn1.md</code>、<code>wiki/sn2.md</code>、<code>wiki/e1.md</code>、<code>wiki/e2.md</code>
+887	反應機構預測器
+888	選擇受質、親核基/鹼、溶劑和溫度，推出主要的反應路徑。
+889	輸入反應條件
+890	1. 受質類型（α-碳）：
+891	2. 親核基 / 鹼：
+892	3. 溶劑種類：
+893	4. 反應溫度：
+W	Predicted Primary Pathway	預測的主要路徑
+W	Grounded Source:	知識依據：
+W	Stereochemical Outcome:	立體化學結果：
+W	Regiochemical Outcome:	區域化學結果：
+W	Competing Reaction:	競爭反應：
+902	反應機構判斷邏輯
+903	這個預測完全依照 <code>wiki/index.md</code> 中的判斷演算法：
+904	<strong>受質立體障礙：</strong>甲基只走 S<sub>N</sub>2；3° 受質完全擋住 S<sub>N</sub>2（強鹼走 E2，弱鹼走 S<sub>N</sub>1/E1）。
+905	<strong>鹼性與親核性：</strong>大體積的鹼（KOtBu）一定走 E2（霍夫曼產物）。好的親核基但弱鹼（I⁻、RS⁻、CN⁻）一定走 S<sub>N</sub>2。
+906	<strong>溫度（熵）：</strong>高溫有利於脫去（E1/E2）勝過取代，因為 $\Delta S^\circ &gt; 0$。
+907	<strong>溶劑：</strong>極性質子性溶劑促進碳陽離子解離（S<sub>N</sub>1/E1）；極性非質子性溶劑讓陰離子不被包圍，有利於 S<sub>N</sub>2。
+908	有機化學反應機構 Wiki • 互動預測工具
+W	Reaction Predictor — Organic Chemistry Mechanism Hub	反應預測器 — 有機化學反應機構學習中心
+W	Methyl (CH₃–LG)	甲基（CH₃–LG）
+W	Primary (1°, RCH₂–LG)	一級（1°，RCH₂–LG）
+W	Secondary (2°, R₂CH–LG)	二級（2°，R₂CH–LG）
+W	Tertiary (3°, R₃C–LG)	三級（3°，R₃C–LG）
+W	Strong Base / Small Nu (OH⁻, NaOEt)	強鹼 / 小的親核基（OH⁻、NaOEt）
+W	Strong Bulky Base (KOtBu, LDA, DBU)	強且大體積的鹼（KOtBu、LDA、DBU）
+W	Strong Nu / Weak Base (I⁻, CN⁻, RS⁻, N₃⁻)	強親核基 / 弱鹼（I⁻、CN⁻、RS⁻、N₃⁻）
+W	Weak Nu / Weak Base (H₂O, MeOH, EtOH)	弱親核基 / 弱鹼（H₂O、MeOH、EtOH）
+W	Polar Aprotic (DMSO, DMF, Acetone)	極性非質子性（DMSO、DMF、丙酮）
+W	Polar Protic (H₂O, EtOH, MeOH)	極性質子性（H₂O、EtOH、MeOH）
+W	Nonpolar (Hexane, Et₂O)	非極性（己烷、Et₂O）
+W	Low / Ambient Temperature (25°C)	低溫 / 室溫（25°C）
+W	High Temperature (Heat / Reflux > 80°C)	高溫（加熱 / 迴流 > 80°C）
+W	100% Walden Inversion	100% Walden 構型反轉
+W	Achiral starting material; 100% inversion geometry	非掌性起始物；100% 構型反轉的幾何
+W	Anti-periplanar (180° dihedral angle required)	反式共平面（需要 180° 雙面角）
+W	Anti-periplanar geometry (180° dihedral angle)	反式共平面幾何（180° 雙面角）
+W	Anti-periplanar geometry required	需要反式共平面幾何
+W	Anti-periplanar requirement	需要反式共平面
+W	Backside attack is completely blocked by the three bulky alkyl groups (S_N2 rate = 0). Treatment with any strong base exclusively yields E2 elimination.	背面攻擊被三個大的烷基完全擋住（S_N2 速率 = 0）。用任何強鹼處理都只會得到 E2 脫去。
+W	Bulky sterically hindered bases (such as KOtBu or DBU) cannot access the electrophilic carbon for backside attack, steering even primary substrates into E2 elimination to give the Hofmann product.	大體積、有立體障礙的鹼（如 KOtBu 或 DBU）碰不到親電子碳去做背面攻擊，即使是一級受質也會走 E2 脫去，得到霍夫曼產物。
+W	E1 (minor)	E1（次要）
+W	Hofmann Product (less substituted alkene)	霍夫曼產物（取代較少的烯類）
+W	Hofmann Product (less substituted)	霍夫曼產物（取代較少）
+W	Methyl carbocations are too high in energy to form (ruling out S_N1/E1), and weak nucleophiles are too sluggish to displace leaving groups on methyl without activation.	甲基碳陽離子能量太高無法形成（排除 S_N1/E1），而弱親核基太慢，沒有活化就無法取代甲基上的離去基。
+W	Methyl substrates are unhindered with no β-hydrogens for elimination and cannot form methyl carbocations. A strong nucleophile forces S_N2 exclusively.	甲基受質沒有立體障礙，也沒有可脫去的 β-氫，又無法形成甲基碳陽離子。強親核基只會走 S_N2。
+W	Minor E2	次要 E2
+W	Minor S_N2	次要 S_N2
+W	No Reaction (Extremely Slow)	不反應（極慢）
+W	No Reaction	不反應
+W	Non-stereospecific (E/Z mixture)	非立體專一（E/Z 混合物）
+W	Non-stereospecific (mixture of E and Z isomers, E major)	非立體專一（E 與 Z 異構物混合，E 為主）
+W	None	無
+W	Primary carbocations are too unstable to undergo S_N1 or E1. Weak nucleophiles lack the driving force to achieve bimolecular displacement at practical rates.	一級碳陽離子太不穩定，不能走 S_N1 或 E1。弱親核基沒有足夠的驅動力，無法以實際可行的速率進行雙分子取代。
+W	Primary substrates experience minimal steric hindrance. Strong nucleophiles attack rapidly from the backside (180°) in a single concerted step, outcompeting elimination.	一級受質的立體障礙最小。強親核基在單一協同步驟中迅速從背面（180°）攻擊，勝過脫去反應。
+W	Racemization (with slight excess of inversion due to ion-pair shielding)	消旋化（因離子對遮蔽，構型反轉略多）
+W	Racemization (± slight inversion excess from ion-pair effect)	消旋化（± 離子對效應使構型反轉略多）
+W	Secondary substrates can ionize into a secondary carbocation in polar protic solvents. Elevated temperature (heat / reflux) favors elimination (E1) over substitution (S_N1) due to positive reaction entropy (ΔS° > 0).	二級受質在極性質子性溶劑中可解離成二級碳陽離子。因為反應熵為正（ΔS° > 0），高溫（加熱 / 迴流）有利於脫去 (E1) 勝過取代 (S_N1)。
+W	Secondary substrates ionize into a carbocation in polar protic solvent. At lower temperatures, nucleophilic capture (S_N1) dominates over elimination, giving racemization.	二級受質在極性質子性溶劑中解離成碳陽離子。在較低溫度下，親核捕捉 (S_N1) 勝過脫去，得到消旋化產物。
+W	Secondary substrates readily undergo E2 when exposed to strong bases. Bulky bases (KOtBu, LDA) abstract the less hindered terminal β-hydrogen, favoring the Hofmann product.	二級受質遇到強鹼很容易走 E2。大體積的鹼（KOtBu、LDA）拔走障礙較小的末端 β-氫，有利於霍夫曼產物。
+W	Secondary substrates treated with strong unhindered bases (such as NaOH or NaOEt) undergo both E2 and S_N2. Higher temperature and steric demand shift the predominant pathway to E2 (Zaitsev alkene).	二級受質用沒有立體障礙的強鹼（如 NaOH 或 NaOEt）處理時，E2 和 S_N2 都會發生。較高溫度和立體需求會讓主要路徑偏向 E2（札伊采夫烯類）。
+W	Species that are excellent nucleophiles but weak conjugate bases (I⁻, RS⁻, CN⁻, N₃⁻) perform backside displacement without initiating elimination. Polar aprotic solvents strongly enhance this pathway.	親核性很好但鹼性弱的物種（I⁻、RS⁻、CN⁻、N₃⁻）會進行背面取代而不引發脫去。極性非質子性溶劑會大大加強這條路徑。
+W	Strictly anti-periplanar (trans-diaxial in cyclohexanes)	嚴格反式共平面（環己烷中為反式雙直立）
+W	Tertiary substrates ionize readily (slow RDS). At moderate temperatures, the planar carbocation is trapped by the weak nucleophile from both faces, producing a racemic mixture.	三級受質容易解離（慢的速率決定步驟）。在中等溫度下，平面碳陽離子被弱親核基從兩面捕捉，得到外消旋混合物。
+W	Tertiary substrates readily ionize to form stable 3° carbocations. At high temperatures (reflux), deprotonation by the weak solvent base dominates, yielding the Zaitsev E1 alkene.	三級受質容易解離成穩定的 3° 碳陽離子。在高溫（迴流）下，溶劑這種弱鹼的去質子化佔優勢，得到札伊采夫 E1 烯類。
+W	Very minor E2	非常少的 E2
+W	Zaitsev Product (more substituted alkene)	札伊采夫產物（取代較多的烯類）
+W	Zaitsev Product (more substituted)	札伊采夫產物（取代較多）
+W	Zaitsev Product	札伊采夫產物
+911	<span>⚗️ 有機反應機構學習中心</span> <span class="brand-badge">測驗</span>
+W	Mechanism Quiz	反應機構測驗
+914	📖 57 題經查證的題目，依據 <code>data/questions.json</code> 與 <code>wiki/*.md</code>
+915	有機反應機構測驗
+916	測試你對 S<sub>N</sub>1、S<sub>N</sub>2、E1、E2 與烯類、炔類、醇類反應的理解。
+W	All Topics (57)	全部主題（57）
+919	只看 S<sub>N</sub>1（5）
+920	只看 S<sub>N</sub>2（5）
+W	E1 Only (5)	只看 E1（5）
+W	E2 Only (5)	只看 E2（5）
+W	Syn Addition (5)	同側加成（5）
+W	Anti Addition (5)	反側加成（5）
+W	Polymer & Metathesis (5)	聚合與複分解（5）
+W	Alkynes (6)	炔類（6）
+W	Alcohols (6)	醇類（6）
+W	Explanation:	解析：
+W	📖 Source:	📖 出處：
+W	Organic Chemistry Reaction Mechanism Wiki • Interactive Mechanism Quiz	有機化學反應機構 Wiki • 互動反應機構測驗
+W	Mechanism Quiz & Knowledge Check — Organic Chemistry Mechanism Hub	反應機構測驗與知識檢查 — 有機化學反應機構學習中心
+1008	<span>⚗️ 有機反應機構學習中心</span> <span class="brand-badge">比較工具</span>
+W	Side-by-Side Comparator	並排比較工具
+1011	📖 資料來源：<code>data/mechanisms.json</code> • 依據 <code>wiki/*.md</code>
+1012	反應機構比較工具
+1013	選擇任意兩個有機反應機構，並排比較動力學、過渡態與選擇性。
+1014	選擇兩個反應機構
+W	Mechanism 1	反應機構 1
+W	Mechanism 2	反應機構 2
+W	Chemical Property	化學性質
+W	Full Name	全名
+W	Steps	步驟
+W	Reagent Needed	需要的試劑
+W	Preferred Solvent	適合的溶劑
+W	Temperature	溫度
+W	Energy Diagram Profile	能量圖輪廓
+W	Grounded Source	知識依據
+W	Molecularity	分子數
+W	Rate Law	速率定律
+W	Stereochemistry	立體化學
+W	Regiochemistry	區域化學
+W	Rearrangements?	會重排嗎？
+W	Substrate Reactivity	受質反應性
+1027	經典的反應機構競爭
+1028	S<sub>N</sub>2 與 E2（雙分子之爭）
+1029	兩者都需要強試劑。S<sub>N</sub>2 在甲基/1° 受質與沒有立體障礙的親核基時勝出。E2 在 3° 受質、大體積的鹼（KOtBu）或高溫時勝出。
+1030	S<sub>N</sub>1 與 E1（單分子溶劑解）
+1031	兩者都經過在慢的速率決定步驟中形成的同一個碳陽離子中間體。中等溫度有利於 S<sub>N</sub>1；加熱因熵有利而偏向 E1。
+1032	有機化學反應機構 Wiki • 互動比較工具
+W	Mechanism Comparator — Side-by-Side Analysis	反應機構比較工具 — 並排分析
+W	S_N1 (Unimolecular Substitution)	S_N1（單分子取代）
+W	S_N2 (Bimolecular Substitution)	S_N2（雙分子取代）
+W	E1 (Unimolecular Elimination)	E1（單分子脫去）
+W	E2 (Bimolecular Elimination)	E2（雙分子脫去）
+W	Electrophilic Addition (HX, Hydration)	親電子加成（HX、水合）
+W	Syn Addition (Hydroboration, H₂)	同側加成（硼氫化、H₂）
+W	Anti Addition (X₂, Epoxides)	反側加成（X₂、環氧化物）
+W	Oxidative Cleavage (O₃, KMnO₄)	氧化斷裂（O₃、KMnO₄）
+W	Alkynes (Ch 9)	炔類（第 9 章）
+W	Alcohols (Ch 10)	醇類（第 10 章）
+W	Elimination produces three product particles from two reactant molecules (ΔS° > 0), whereas substitution produces only two. The -TΔS term makes elimination increasingly favorable at elevated temperatures.	脫去反應由兩個反應物分子產生三個產物粒子（ΔS° > 0），取代反應只產生兩個。−TΔS 項讓脫去反應在高溫時越來越有利。

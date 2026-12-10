@@ -1,0 +1,14 @@
+F	Master the four foundational mechanisms of aliphatic substitution and elimination: <strong>S<sub>N</sub>1, S<sub>N</sub>2, E1, and E2</strong> — plus the <strong>reactions of alkenes, alkynes and alcohols</strong> (Chapters 8–10). Features interactive reaction profiles, curved-arrow electron-flow diagrams, reaction predictor, 57-question quiz, and side-by-side comparator.	掌握脂肪族取代與脫去的四種基本反應機構：<strong>S<sub>N</sub>1、S<sub>N</sub>2、E1 與 E2</strong>，再加上<strong>烯類、炔類與醇類的反應</strong>（第 8–10 章）。包含互動式反應能量圖、彎箭頭電子流 (electron flow) 圖、反應預測器、57 題測驗與並排比較工具。
+F	Draw the curved arrows yourself and check every step — 14 practice mechanisms.	自己畫出彎箭頭，並檢查每一步 —— 共 14 個練習反應機構。
+F	📝 Mechanism Quiz (57 Qs) →	📝 反應機構測驗（57 題）→
+F	📖 57 Verified Questions Grounded in <code>data/questions.json</code> and <code>wiki/*.md</code>	📖 57 題經查證的題目，依據 <code>data/questions.json</code> 與 <code>wiki/*.md</code>
+F	Test your understanding of S<sub>N</sub>1, S<sub>N</sub>2, E1, E2 and the reactions of alkenes, alkynes and alcohols.	測試你對 S<sub>N</sub>1、S<sub>N</sub>2、E1、E2 與烯類、炔類、醇類反應的理解。
+F	I retrieve and answer questions strictly grounded in the textbook notes stored in your <code>wiki/</code> knowledge base (covering <strong>S<sub>N</sub>1, S<sub>N</sub>2, E1, E2</strong> and the <strong>reactions of alkenes, alkynes and alcohols</strong>). You can ask in English or Chinese.	我只根據你 <code>wiki/</code> 知識庫中的課本筆記來找答案、回答問題（涵蓋 <strong>S<sub>N</sub>1、S<sub>N</sub>2、E1、E2</strong>、<strong>烯類、炔類與醇類的反應</strong>）。可以用中文或英文發問。
+W	Organic Chemistry Reaction Mechanism Wiki • Textbook Study Problems	有機化學反應機構 Wiki • 課本練習題
+W	Organic Chemistry Reaction Mechanism Wiki • Arrow-Pushing Game	有機化學反應機構 Wiki • 推電子箭頭遊戲
+W	Game	遊戲
+W	Problems	練習題
+W	Switch to English	Switch to English
+W	vinyl bromide	乙烯基溴
+W	bromide on the chain	溴在鏈上
+W	ethylene + but-1-yne (E2)	乙烯 + but-1-yne（E2）

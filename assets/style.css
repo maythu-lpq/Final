@@ -1678,3 +1678,15 @@ body.side-menu-open .side-menu-backdrop { opacity: 1; pointer-events: auto; }
 .mechanism-card.alcohol::before { background: #B45309; }
 .mechanism-card.alkyne .card-code { color: #0F766E; }
 .mechanism-card.alcohol .card-code { color: #B45309; }
+
+/* ==========================================================================
+   EN / 中文 language switch (assets/i18n.js)
+   ========================================================================== */
+.lang-toggle { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); cursor: pointer; font: inherit; font-size: 0.8rem; line-height: 1; margin-right: 0.5rem; }
+.lang-toggle span, .lang-toggle b { padding: 5px 9px; border-radius: 999px; }
+.lang-toggle span { color: var(--text-muted); font-weight: 600; }
+.lang-toggle b { background: #1E3A8A; color: #fff; }
+.lang-toggle.lang-float { position: fixed; top: 12px; right: 12px; z-index: 1000; }
+html[data-lang="zh"] body { font-family: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
+.chat-zh-note { font-size: 0.8rem; color: var(--text-muted); background: var(--surface-alt); border-radius: 6px; padding: 4px 8px; margin-bottom: 0.4rem; }
