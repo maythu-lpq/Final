@@ -87,18 +87,18 @@ Here, the "mechanism" is the step-by-step **naming procedure**.
 
 ## Stereochemistry
 
-### Cis–trans (Section 7-5A)
+### Cis–Trans Nomenclature (Section 7-5A)
 - **cis:** similar groups on the **same side** of the C=C; **trans:** on opposite sides: cis-but-2-ene, trans-but-2-ene.
 - If **either** double-bond carbon carries two identical groups, there is **no** cis/trans isomer (but-1-ene, 2-methylbut-2-ene).
 - Cycloalkenes smaller than 8 carbons are **cis** (assumed unless named trans).
 
-### E–Z (Section 7-5B)
+### E/Z Nomenclature of Alkenes (E–Z, Section 7-5B)
 - Look at each end of the C=C separately and rank its two groups by the **Cahn–Ingold–Prelog** rules (higher atomic number first; if tied, compare the next atoms out).
 - **Z** (zusammen, "together"): the two higher-priority groups on the **same side**. **E** (entgegen, "opposite"): on **opposite sides**.
 - E/Z is always allowed and is **required** when cis/trans is unclear (most tri- and tetrasubstituted alkenes): (E)-3-methylpent-2-ene.
 - For simple 1,2-disubstituted alkenes, cis usually = Z and trans usually = E, but not always — always check the priorities.
 
-### R–S (Section 5-3)
+### R/S Nomenclature (Section 5-3)
 - Asymmetric carbons are named (R) or (S) with the same CIP priorities (see [SN2](sn2.md) for inversion of configuration).
 
 ---
