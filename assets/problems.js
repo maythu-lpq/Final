@@ -78,11 +78,11 @@
       if (done[key] === undefined) remember(key, right);
       const res = root.querySelector('.sp-result');
       res.hidden = false; res.className = 'sp-result ' + (right ? 'ok' : 'bad');
-      const page = `${part.source}.html`;
+      const page = part.source ? `${part.source}.html` : '';
       res.innerHTML = `<p class="sp-verdict">${right ? '✅ Correct!' : '❌ Not quite — the green one is the major product.'}</p>
         ${part.intermediate ? `<p><b>Key intermediate:</b> ${part.intermediate}</p>` : ''}
         <p><b>Why:</b> ${part.why}</p>
-        <div class="sp-links"><a class="source-tag" href="${esc(page)}">📖 wiki/${esc(part.source)}.md</a>
+        <div class="sp-links">${part.source ? `<a class="source-tag" href="${esc(page)}">📖 wiki/${esc(part.source)}.md</a>` : `<span class="source-tag sp-nowiki">⚠️ Not in the wiki yet (Ch 9 · Alkynes)</span>`}
         ${part.practice ? `<a class="source-tag sp-practice" href="arrow-game.html#${esc(part.practice)}">🎯 Practise the arrows</a>` : ''}</div>`;
       const sc = store(); root.querySelector('.sp-score').textContent = `✅ ${set.parts.filter(p => sc[set.id + p.p] === true).length} / ${set.parts.length}`;
       root.querySelector(`.sp-tab[data-i="${idx}"]`).classList.add(right ? 'ok' : 'bad');

@@ -29,7 +29,8 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
   (cis/trans/racemic). Each part: start, reagents, 4 options, answer, intermediate, why, wiki source, optional arrow-game link.
   Set modes: default "product" (structure choices), "reagent" (synthesis: show start → target, choose reagent text),
   "mechanism" (show start → product, choose the mechanism description). Multistep problems = consecutive parts.
-  Sets so far: 8-46, 8-47, 8-50 (h skipped), 8-52, 8-55(b), 8-56.
+  Sets so far: 8-46, 8-47, 8-50 (h skipped), 8-52, 8-55(b), 8-56; Ch 9: 9-33 (i skipped), 9-34, 9-36.
+  Ch 9 is not ingested into wiki/ yet, so its parts use source: null and show "Not in the wiki yet" (Section 3.3).
   Check every SMILES with RDKit before publishing. Same copyright rule: problem numbers + reactions only, own words.
 - `tools/llm-proxy-worker.js`: optional server proxy for the AI Tutor (keeps the API key off the site).
 

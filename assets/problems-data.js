@@ -235,3 +235,92 @@ window.STUDY_PROBLEMS = [
         why: 'This is the first step of cationic polymerization: the cation adds to another alkene, then loses H<sup>+</sup> to give the alkene product.', source: 'polymerization-metathesis', practice: 'wade-8-38a' }
     ] });
 })();
+
+/* ---------- Ch 9 (Alkynes) study problems — not in the wiki yet (source: null) ---------- */
+(function () {
+  const BY = 'CCC#C';
+  const b = (p, reag, opts, why, inter) => ({ p, start: BY, startName: 'but-1-yne', reagents: reag, options: opts, answer: 0, intermediate: inter || '', why, source: null });
+  const ac = (p, partner, partnerName, opts, why, inter) => ({ p, start: 'CCC#[C-].[Na+]', startName: 'sodium but-1-ynide + ' + partnerName, reagents: [partnerName, partner === '' ? '' : 'then H<sub>3</sub>O<sup>+</sup> work-up'].filter(Boolean), options: opts, answer: 0, intermediate: inter || '', why, source: null });
+
+  window.STUDY_PROBLEMS.push(
+  { id: '9-33', title: 'Problem 9-33', chapter: 'Ch 9',
+    task: 'Predict the product of but-1-yne with each reagent. Remember: a triple bond has TWO π bonds, so it can react once or twice.',
+    parts: [
+      b('a', ['HCl (1 equiv)'], [['CCC(Cl)=C', '2-chlorobut-1-ene'], ['ClC=CCC', '1-chlorobut-1-ene'], ['CCC(C)(Cl)Cl', '2,2-dichlorobutane'], ['CCC(C)=O', 'butan-2-one']],
+        'One HX adds Markovnikov: H to the terminal CH, Cl to the internal carbon (vinyl cation is more stable there).', 'Vinyl cation'),
+      b('b', ['HCl (2 equiv)'], [['CCC(C)(Cl)Cl', '2,2-dichlorobutane (geminal)'], ['ClCC(Cl)CC', '1,2-dichlorobutane (vicinal)'], ['CCCC(Cl)Cl', '1,1-dichlorobutane'], ['CCC(Cl)=C', '2-chlorobut-1-ene']],
+        'The second HCl also adds Markovnikov; the Cl already on C2 stabilizes the cation there (resonance), so both Cl end up on the same carbon.', 'Cl-stabilized carbocation'),
+      b('c', ['H<sub>2</sub> (excess)', 'Ni'], [['CCCC', 'butane'], ['CCC=C', 'but-1-ene'], ['CC=CC', 'cis-but-2-ene', 'cis'], ['CCCCO', 'butan-1-ol']],
+        'Excess H<sub>2</sub> with an active catalyst adds twice: alkyne → alkene → alkane.'),
+      b('d', ['H<sub>2</sub>, Pd/BaSO<sub>4</sub>', 'quinoline (Lindlar)'], [['CCC=C', 'but-1-ene'], ['CCCC', 'butane'], ['CC=CC', 'cis-but-2-ene', 'cis'], ['CC=CC', 'trans-but-2-ene', 'trans']],
+        'Lindlar\'s poisoned catalyst stops after one H<sub>2</sub> (syn). For a terminal alkyne the product is simply the terminal alkene — the C=C does not move.'),
+      b('e', ['Br<sub>2</sub> (1 equiv)'], [['CCC(Br)=CBr', '(E)-1,2-dibromobut-1-ene', 'trans (E)'], ['CCC(Br)=CBr', '(Z)-1,2-dibromobut-1-ene', 'cis (Z)'], ['CCC(Br)(Br)C(Br)Br', '1,1,2,2-tetrabromobutane'], ['CCC(Br)=C', '2-bromobut-1-ene']],
+        'Like alkenes, one Br<sub>2</sub> adds anti → mainly the trans (E) dibromoalkene.', 'Bromonium-like bridged ion'),
+      b('f', ['Br<sub>2</sub> (2 equiv)'], [['CCC(Br)(Br)C(Br)Br', '1,1,2,2-tetrabromobutane'], ['CCC(Br)=CBr', '1,2-dibromobut-1-ene', 'E'], ['BrCC(Br)CC', '1,2-dibromobutane'], ['CCC(C)(Br)Br', '2,2-dibromobutane']],
+        'With two equivalents, Br<sub>2</sub> adds to both π bonds → a tetrabromide (two Br on each former alkyne carbon).'),
+      b('g', ['KMnO<sub>4</sub>', 'cold, dilute, ~neutral'], [['CCC(=O)C(=O)O', '2-oxobutanoic acid (keto-acid)'], ['CCC(=O)O.O=C=O', 'propanoic acid + CO₂'], ['CCC(O)CO', 'butane-1,2-diol'], ['CCC(=O)C', 'butan-2-one']],
+        'Mild permanganate turns R–C≡C–R into an α-diketone. A terminal alkyne first gives a keto-aldehyde, which is oxidized on to the keto-acid.'),
+      b('h', ['KMnO<sub>4</sub>, NaOH', 'warm, concentrated (then H<sup>+</sup>)'], [['CCC(=O)O.O=C=O', 'propanoic acid + CO₂'], ['CCC(=O)C(=O)O', '2-oxobutanoic acid'], ['CC(=O)O.CC(=O)O', '2 acetic acid'], ['CCC=O.C=O', 'propanal + formaldehyde']],
+        'Strong permanganate cleaves the triple bond. The internal carbon becomes a carboxylic acid (propanoate → propanoic acid); the terminal CH becomes formate and then CO<sub>2</sub>.'),
+      b('j', ['NaNH<sub>2</sub>'], [['CCC#[C-].[Na+]', 'sodium but-1-ynide (acetylide)'], ['CCC=C', 'but-1-ene'], ['CC#CC', 'but-2-yne'], ['CCC(N)=C', 'enamine']],
+        'Terminal alkyne C–H is acidic (pK<sub>a</sub> ≈ 25); amide ion (NH<sub>2</sub><sup>−</sup>, pK<sub>a</sub> of NH<sub>3</sub> ≈ 35) removes it → acetylide ion.'),
+      b('k', ['H<sub>2</sub>SO<sub>4</sub>, HgSO<sub>4</sub>', 'H<sub>2</sub>O'], [['CCC(C)=O', 'butan-2-one'], ['CCCC=O', 'butanal'], ['CCC(O)=C', 'enol (not isolated)'], ['CCC(C)(O)O', 'gem-diol']],
+        'Hg<sup>2+</sup>-catalyzed hydration is Markovnikov → an enol, which tautomerizes to the ketone. Terminal alkynes give methyl ketones.', 'Enol → keto tautomerization'),
+      b('l', ['(1) Sia<sub>2</sub>BH', '(2) H<sub>2</sub>O<sub>2</sub>, <sup>−</sup>OH'], [['CCCC=O', 'butanal'], ['CCC(C)=O', 'butan-2-one'], ['CCCCO', 'butan-1-ol'], ['CCC=CO', 'enol (not isolated)']],
+        'Bulky disiamylborane adds once, anti-Markovnikov (B on the terminal carbon). Oxidation gives an enol that tautomerizes to the aldehyde.', 'Vinylborane → enol')
+    ] },
+
+  { id: '9-34', title: 'Problem 9-34', chapter: 'Ch 9', mode: 'reagent',
+    task: 'Synthesis: choose the reagents that carry out each transformation.',
+    parts: [
+      { p: 'a', start: 'CCC(C)(Br)Br', startName: '2,2-dibromobutane', target: 'CCC#C', targetName: 'but-1-yne',
+        options: [['NaNH<sub>2</sub> (excess), 150 °C; then H<sub>2</sub>O'], ['KOH, 200 °C'], ['H<sub>2</sub>, Lindlar'], ['Na, NH<sub>3</sub>(l)']], answer: 0,
+        why: 'Double dehydrohalogenation. With NaNH<sub>2</sub> the terminal alkyne is trapped as its acetylide salt (it is acidic), so the terminal isomer wins; water then reprotonates it.', source: null },
+      { p: 'b', start: 'CCC(C)(Br)Br', startName: '2,2-dibromobutane', target: 'CC#CC', targetName: 'but-2-yne',
+        options: [['KOH (fused or alcoholic), 200 °C'], ['NaNH<sub>2</sub> (excess), 150 °C; then H<sub>2</sub>O'], ['H<sub>2</sub>SO<sub>4</sub>, HgSO<sub>4</sub>'], ['Br<sub>2</sub>']], answer: 0,
+        why: 'Hot KOH removes 2 HBr and lets the triple bond move to the more stable INTERNAL position.', source: null },
+      { p: 'c', start: 'CCC#C', startName: 'but-1-yne', target: 'CCC#CCCCC', targetName: 'oct-3-yne',
+        options: [['(1) NaNH<sub>2</sub> (2) CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>Br'], ['(1) NaNH<sub>2</sub> (2) (CH<sub>3</sub>)<sub>3</sub>CBr'], ['CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>Br, AlCl<sub>3</sub>'], ['(1) NaNH<sub>2</sub> (2) butanal']], answer: 0,
+        why: 'Make the acetylide, then alkylate it by S<sub>N</sub>2 with a PRIMARY halide (a 3° halide would give E2 instead).', source: null },
+      { p: 'd', start: 'CC=CCCC', startName: 'trans-hex-2-ene', target: 'CC#CCCC', targetName: 'hex-2-yne',
+        options: [['(1) Br<sub>2</sub> (2) KOH, 200 °C'], ['(1) Br<sub>2</sub> (2) H<sub>2</sub>O'], ['NaNH<sub>2</sub>'], ['(1) HBr (2) KOH']], answer: 0,
+        why: 'Add Br<sub>2</sub> to get the vicinal dibromide, then remove 2 HBr with hot KOH (internal alkyne stays internal).', source: null },
+      { p: 'e', start: 'CCCCC(C)(Br)Br', startName: '2,2-dibromohexane', target: 'CCCCC#C', targetName: 'hex-1-yne',
+        options: [['NaNH<sub>2</sub> (excess), 150 °C; then H<sub>2</sub>O'], ['KOH, 200 °C'], ['Zn, CH<sub>3</sub>COOH'], ['H<sub>2</sub>O, heat']], answer: 0,
+        why: 'Same as part (a): NaNH<sub>2</sub> gives the terminal alkyne via its acetylide salt.', source: null },
+      { p: 'f', start: 'C1CCCCC#CCCC1', startName: 'cyclodecyne', target: 'C1CCCCC=CCCC1', targetName: 'cis-cyclodecene', targetTag: 'cis',
+        options: [['H<sub>2</sub>, Pd/BaSO<sub>4</sub>, quinoline (Lindlar)'], ['Na, NH<sub>3</sub>(l)'], ['H<sub>2</sub> (excess), Pt'], ['Sia<sub>2</sub>BH, then H<sub>2</sub>O<sub>2</sub>']], answer: 0,
+        why: 'Lindlar hydrogenation adds one H<sub>2</sub> syn → cis alkene.', source: null },
+      { p: 'g', start: 'C1CCCCC#CCCC1', startName: 'cyclodecyne', target: 'C1CCCCC=CCCC1', targetName: 'trans-cyclodecene', targetTag: 'trans',
+        options: [['Na, NH<sub>3</sub>(l)'], ['H<sub>2</sub>, Lindlar catalyst'], ['H<sub>2</sub>, Pt'], ['HBr, ROOR']], answer: 0,
+        why: 'Dissolving-metal reduction adds the two H atoms anti (through a radical anion) → trans alkene.', source: null },
+      { p: 'h', start: 'CCCCC#C', startName: 'hex-1-yne', target: 'CCCCC(C)=O', targetName: 'hexan-2-one',
+        options: [['H<sub>2</sub>SO<sub>4</sub>, HgSO<sub>4</sub>, H<sub>2</sub>O'], ['(1) Sia<sub>2</sub>BH (2) H<sub>2</sub>O<sub>2</sub>, <sup>−</sup>OH'], ['KMnO<sub>4</sub>, warm'], ['O<sub>3</sub>, then H<sub>2</sub>O']], answer: 0,
+        why: 'Markovnikov hydration (Hg<sup>2+</sup>) → enol → methyl ketone.', source: null },
+      { p: 'i', start: 'CCCCC#C', startName: 'hex-1-yne', target: 'CCCCCC=O', targetName: 'hexanal',
+        options: [['(1) Sia<sub>2</sub>BH (2) H<sub>2</sub>O<sub>2</sub>, <sup>−</sup>OH'], ['H<sub>2</sub>SO<sub>4</sub>, HgSO<sub>4</sub>, H<sub>2</sub>O'], ['(1) BH<sub>3</sub>·THF (excess) (2) H<sub>2</sub>O<sub>2</sub>'], ['O<sub>3</sub>, then (CH<sub>3</sub>)<sub>2</sub>S']], answer: 0,
+        why: 'Anti-Markovnikov hydration with the bulky Sia<sub>2</sub>BH (adds only once) → enol → aldehyde.', source: null },
+      { p: 'j', start: 'CC=CCCC', startName: 'trans-hex-2-ene', target: 'CC=CCCC', targetName: 'cis-hex-2-ene', targetTag: 'cis',
+        options: [['(1) Br<sub>2</sub> (2) KOH, 200 °C (3) H<sub>2</sub>, Lindlar'], ['(1) Br<sub>2</sub> (2) KOH, 200 °C (3) Na, NH<sub>3</sub>(l)'], ['H<sub>2</sub>, Lindlar'], ['hν (light) only']], answer: 0,
+        why: 'Go through the alkyne: dibromide → hex-2-yne (part d) → Lindlar gives the cis alkene. (Na/NH<sub>3</sub> would give trans again.)', source: null }
+    ] },
+
+  { id: '9-36', title: 'Problem 9-36', chapter: 'Ch 9',
+    task: 'Sodium but-1-ynide (CH<sub>3</sub>CH<sub>2</sub>C≡C<sup>−</sup> Na<sup>+</sup>) is a strong nucleophile AND a strong base. Predict the product with each compound.',
+    parts: [
+      ac('a', 'x', 'ethyl bromide', [['CCC#CCC', 'hex-3-yne'], ['C=C.CCC#C', 'ethylene + but-1-yne (E2)'], ['CCC#CC(C)Br', 'bromide on the chain'], ['CCC(Br)=CCC', 'vinyl bromide']],
+        'A 1° halide: the acetylide does S<sub>N</sub>2 → new C–C bond (alkylation).'),
+      ac('b', 'x', 'tert-butyl bromide', [['C=C(C)C.CCC#C', '2-methylpropene + but-1-yne (E2)'], ['CCC#CC(C)(C)C', '5,5-dimethylhex-3-yne (S<sub>N</sub>2)'], ['CC(C)(C)O', 'tert-butyl alcohol'], ['CCC#CBr', '1-bromobut-1-yne']],
+        'A 3° halide cannot do S<sub>N</sub>2; the strongly basic acetylide removes a β-H instead (E2).'),
+      ac('c', 'x', 'formaldehyde (H<sub>2</sub>C=O)', [['CCC#CCO', 'pent-2-yn-1-ol (1° alcohol)'], ['CCC#CC(=O)', 'pent-2-ynal'], ['CCC#CC(O)C', 'hex-3-yn-2-ol'], ['CCC#COC', 'alkynyl ether']],
+        'The acetylide attacks the C=O carbon (nucleophilic addition) → alkoxide; acid work-up gives the alcohol. Formaldehyde → primary alcohol.', 'Alkoxide ion'),
+      ac('d', 'x', 'cyclohexanone', [['CCC#CC1(O)CCCCC1', '1-(but-1-ynyl)cyclohexan-1-ol (3° alcohol)'], ['CCC#CC1CCCCC1=O', '2-alkynylcyclohexanone'], ['OC1CCCCC1.CCC#C', 'cyclohexanol + but-1-yne'], ['CCC#CC1=CCCCC1', 'enyne']],
+        'Addition to a ketone C=O gives a tertiary alcohol after acid work-up.', 'Alkoxide ion'),
+      ac('e', 'x', 'butanal (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CHO)', [['CCC#CC(O)CCC', 'oct-5-yn-4-ol (2° alcohol)'], ['CCC#CCCCC=O', 'oct-6-ynal'], ['CCC#CC(=O)CCC', 'oct-5-yn-4-one'], ['CCCCO.CCC#C', 'butanol + but-1-yne']],
+        'Addition to an aldehyde (other than formaldehyde) gives a secondary alcohol.', 'Alkoxide ion'),
+      ac('f', '', 'cyclohexanol', [['CCC#C.[O-]C1CCCCC1.[Na+]', 'but-1-yne + sodium cyclohexoxide'], ['CCC#CC1CCCCC1', 'alkylated cyclohexane'], ['CCC#COC1CCCCC1', 'ether'], ['C1=CCCCC1', 'cyclohexene']],
+        'Just an acid–base reaction: the alcohol O–H (pK<sub>a</sub> ≈ 16–18) is much more acidic than the alkyne C–H (≈ 25), so the acetylide is protonated.'),
+      ac('g', 'x', 'butan-2-one (CH<sub>3</sub>CH<sub>2</sub>COCH<sub>3</sub>)', [['CCC#CC(C)(O)CC', '3-methylhept-4-yn-3-ol (3° alcohol)'], ['CCC#CCC(C)=O', 'hept-5-yn-3-one'], ['CCC#CC(O)CC', 'hept-4-yn-3-ol'], ['CCC(C)O.CCC#C', 'butan-2-ol + but-1-yne']],
+        'Ketone + acetylide → tertiary alcohol after acid work-up.', 'Alkoxide ion')
+    ] });
+})();
