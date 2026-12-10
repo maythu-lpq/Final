@@ -11,6 +11,8 @@ for fn in sorted(glob.glob('tools/i18n/zh_*.txt')):
         if parts[0]=='W':
             if len(parts)!=3: bad.append((fn,ln)); continue
             word[norm(parts[1])]=parts[2]; continue
+        if parts[0]=='S':   # explicit segment (replaced inside a bigger block)
+            seg[norm(parts[1])]=parts[2]; continue
         if parts[0]=='F':   # explicit full key
             full[norm(parts[1])]=parts[2]; continue
         if len(parts)!=2 or parts[0] not in ids: bad.append((fn,ln[:80])); continue

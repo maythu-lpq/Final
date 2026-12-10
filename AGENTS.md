@@ -14,6 +14,7 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
   - `wiki/sn1.md`, `wiki/sn2.md`, `wiki/e1.md`, `wiki/e2.md`: Individual mechanism notes (filenames must be strictly lowercase).
   - `wiki/electrophilic-addition.md`, `wiki/syn-addition.md`, `wiki/anti-addition.md`, `wiki/oxidative-cleavage.md`, `wiki/polymerization-metathesis.md`: Chapter 8 alkene reaction notes (from `raw/ch 8.pdf`).
   - `wiki/alkynes.md` (from `raw/ch 9.pdf`) and `wiki/alcohols.md` (from `raw/ch 10.pdf`). `raw/ch 11.pdf` is not ingested yet.
+  - `wiki/nomenclature.md`: IUPAC naming rules from Sections 6-2, 7-4, 7-5 (ch 5-7), 9-2 and 10-3/10-12. Kinetics/leaving group/solvent are "Not applicable".
 - `index.html`: Main landing page displaying all mechanism cards and a comprehensive comparison table.
 - `pages/`: Contains individual HTML learning pages for each mechanism (`pages/sn1.html`, `pages/sn2.html`, `pages/e1.html`, `pages/e2.html`, plus one page per Chapter 8–10 wiki note with the same file name).
 - `slides/`: Contains teaching slide materials (`slides/outline.md`, `slides/content.json`, `slides/index.html`).
@@ -33,6 +34,11 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
   Sets so far: 8-46, 8-47, 8-50 (h skipped), 8-52, 8-55(b), 8-56; Ch 9: 9-33 (i skipped), 9-34, 9-36.
   Ch 9 parts cite wiki/alkynes.md. A part with source: null shows "Not in the wiki yet" (Section 3.3).
   Check every SMILES with RDKit before publishing. Same copyright rule: problem numbers + reactions only, own words.
+- `pages/nomenclature.html` + `assets/nomenclature.js` + `assets/nomenclature-data.js`: Nomenclature Practice. Three modes:
+  Name it (structure → 4 names; wrong names = typical mistakes), Pick the structure (name → 4 structures; wrong = isomers),
+  Type the name (accepts new/old number style, common names, any spacing/case). Items are written in
+  `tools/nomenclature/build_data.py`, which checks every SMILES with RDKit (valid, all 4 options different, E/Z label correct)
+  and writes the data file — never edit `nomenclature-data.js` by hand. Names follow Wade's new style (but-2-ene, butan-2-ol).
 - `tools/llm-proxy-worker.js`: optional server proxy for the AI Tutor (keeps the API key off the site).
 
 ## 3. LLM Wiki & Q&A Rules
@@ -157,7 +163,7 @@ which node it returned to, what rule was added to AGENTS.md.
 - Chinese style: Traditional Chinese (Taiwan) with the English term in brackets the first time it appears in a block,
   e.g. 碳陽離子 (carbocation). Chemical formulas, IUPAC names, rate laws and wiki file names stay in English.
 - Dictionary source: `tools/i18n/zh_*.txt` ("id<TAB>中文" by ID from `ids.json`, "W<TAB>English<TAB>中文" for labels/plain text,
-  "F<TAB>exact English HTML<TAB>中文 HTML" for whole blocks). Build with `python3 tools/i18n/i18n_build.py`.
+  "F<TAB>exact English HTML<TAB>中文 HTML" for whole blocks, "S<TAB>English HTML<TAB>中文" for text replaced inside a bigger block). Build with `python3 tools/i18n/i18n_build.py`.
 - After changing any English text (pages, quiz, problems, captions, mechanisms.json), run `tools/i18n/i18n_collect.py` to find new text,
   add translations, rebuild, then run `tools/i18n/i18n_check.py` (crawls every page in 中文 and lists leftover English).
 - Never put `<sub>`/`<sup>` inside an inline `<svg>` (it breaks the SVG); use `<tspan baseline-shift>` instead.

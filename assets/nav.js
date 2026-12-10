@@ -28,6 +28,7 @@
     { id: 'tools', icon: '🛠️', title: 'Study Tools', sub: 'practice & ask', items: [
       ['Reaction Predictor', 'SN1 / SN2 / E1 / E2', P('predictor.html')],
       ['Arrow-Pushing Game', 'draw the electron flow yourself', P('arrow-game.html')],
+      ['Nomenclature Practice', 'name it · pick it · type it', P('nomenclature.html')],
       ['Textbook Study Problems', 'Wade Ch 8 &amp; Ch 9 problems', P('problems.html')],
       ['Quiz', '57 questions', P('quiz.html')],
       ['Compare', 'two mechanisms side by side', P('compare.html')],

@@ -18,6 +18,7 @@
 | Oxidative Cleavage | Alkene Oxidation (C=C broken) | [Oxidative Cleavage — KMnO₄ and Ozonolysis](oxidative-cleavage.md) |
 | Polymerization & Olefin Metathesis | Chain Growth / Alkylidene Exchange | [Polymerization & Olefin Metathesis](polymerization-metathesis.md) |
 | Alkynes | Acetylides, Additions, Reductions, Hydration (Ch 9) | [Alkynes — Acidity, Acetylide Synthesis, Additions, Oxidation](alkynes.md) |
+| Nomenclature | IUPAC Naming of Halides, Alkenes, Alkynes, Alcohols (Ch 6, 7, 9, 10) | [Nomenclature — Naming Alkyl Halides, Alkenes, Alkynes, Alcohols and Thiols](nomenclature.md) |
 | Alcohols | Grignard Synthesis, Carbonyl Reduction, Thiols (Ch 10) | [Alcohols — Structure, Acidity, Grignard Synthesis, Carbonyl Reduction](alcohols.md) |
 
 ---

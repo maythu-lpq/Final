@@ -20,6 +20,7 @@
   - `wiki/sn2.md` (Full coverage: kinetics, backside attack, stereochemistry, factors)
   - `wiki/e1.md` (Full coverage: kinetics, mechanism, Zaitsev rule, factors)
   - `wiki/e2.md` (Full coverage: kinetics, anti-periplanar geometry, Hofmann vs. Zaitsev)
+  - `wiki/nomenclature.md` (6-2 Nomenclature of Alkyl Halides; 7-4, 7-5 Nomenclature of Alkenes, cis-trans and E-Z; 5-3 R/S)
   - `wiki/index.md` (Master comparison table, mechanism summaries, decision trees)
 
 ### 2. `raw/ch 8.pdf`
@@ -40,6 +41,7 @@
 - **Status:** Ingested (approved by the user on 2026-12-10).
 - **Wiki Pages Fed:**
   - `wiki/alkynes.md` (9-5 to 9-10)
+  - `wiki/nomenclature.md` (9-2 Nomenclature of Alkynes)
   - `wiki/index.md` (Chapters 9–10 summaries and table)
 
 ### 4. `raw/ch 10.pdf`
@@ -47,6 +49,7 @@
 - **Status:** Ingested (approved by the user on 2026-12-10).
 - **Wiki Pages Fed:**
   - `wiki/alcohols.md` (10-2 to 10-12)
+  - `wiki/nomenclature.md` (10-3 Nomenclature of Alcohols and Phenols, 10-12 thiol names)
   - `wiki/index.md` (Chapters 9–10 summaries and table)
 
 ### 5. `raw/ch 11.pdf`

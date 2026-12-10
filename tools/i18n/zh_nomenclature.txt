@@ -1,0 +1,86 @@
+S	Four-carbon chain = butane. Number from the end nearest Cl → Cl on C1.	四個碳的鏈 = 丁烷 (butane)。從離 Cl 最近的一端編號 → Cl 在 C1。
+S	Longest chain = 3 C (propane). Br is on the middle carbon → C2.	最長的鏈 = 3 個 C（丙烷）。Br 在中間的碳上 → C2。
+S	Longest chain = 3 C. Br and CH<sub>3</sub> are both on C2. Prefixes go in alphabetical order: <b>b</b>romo before <b>m</b>ethyl.	最長的鏈 = 3 個 C。Br 和 CH<sub>3</sub> 都在 C2 上。字首依英文字母順序排列：<b>b</b>romo 在 <b>m</b>ethyl 前面。
+S	Longest chain = 3 C. Number from the Br end: Br on C1, CH<sub>3</sub> on C2 (lower numbers than 3,2).	最長的鏈 = 3 個 C。從 Br 那端編號：Br 在 C1、CH<sub>3</sub> 在 C2（比 3,2 小）。
+S	Longest chain = 6 C (hexane). From the left the substituents get 2,4; from the right 3,5. First point of difference: 2 &lt; 3, so number from the left. Then list alphabetically: chloro before methyl.	最長的鏈 = 6 個 C（己烷）。從左邊編號，取代基是 2,4；從右邊是 3,5。第一個不同點：2 &lt; 3，所以從左邊編號。再依字母順序：chloro 在 methyl 前面。
+S	Five-carbon chain. Left numbering gives {2,3}, right gives {3,4} → number from the left. Alphabetical: bromo, then methyl.	五個碳的鏈。從左編號得到 {2,3}，從右得到 {3,4} → 從左邊編號。字母順序：先 bromo，再 methyl。
+S	Two Cl on <b>neighbouring</b> carbons (a <b>vicinal</b> dihalide). Use di- and give each Cl a number: 1,2-.	兩個 Cl 在<b>相鄰</b>的碳上（<b>鄰 (vicinal)</b> 二鹵化物）。用 di-，每個 Cl 都要有編號：1,2-。
+S	Both Cl on the <b>same</b> carbon (a <b>geminal</b> dihalide), the middle carbon of propane → 2,2-. Every Cl needs its own number.	兩個 Cl 在<b>同一個</b>碳上（<b>偕 (geminal)</b> 二鹵化物），也就是丙烷中間的碳 → 2,2-。每個 Cl 都要有自己的編號。
+S	CH<sub>2</sub>Cl<sub>2</sub>: one carbon (methane) with two Cl. No numbers are needed for methane.	CH<sub>2</sub>Cl<sub>2</sub>：一個碳（甲烷）帶兩個 Cl。甲烷不需要編號。
+S	CHCl<sub>3</sub> — a <b>haloform</b>. One carbon, three Cl.	CHCl<sub>3</sub> —— 一種<b>鹵仿 (haloform)</b>。一個碳、三個 Cl。
+S	A ring with only <b>one</b> substituent needs no number.	環上只有<b>一個</b>取代基時，不需要編號。
+S	Four-carbon chain; number from the end nearer I → C2.	四個碳的鏈；從離 I 較近的一端編號 → C2。
+S	Chain = 4 C → butene. Number from the end nearest the C=C; the double bond starts at C1.	鏈 = 4 個 C → 丁烯 (butene)。從離 C=C 最近的一端編號；雙鍵從 C1 開始。
+S	C=C between C2 and C3. Both CH<sub>3</sub> groups are on the <b>same side</b> → cis (also called Z).	C=C 在 C2 和 C3 之間。兩個 CH<sub>3</sub> 在<b>同一側</b> → cis（也叫 Z）。
+S	Both CH<sub>3</sub> groups are on <b>opposite sides</b> → trans (also called E).	兩個 CH<sub>3</sub> 在<b>相反兩側</b> → trans（也叫 E）。
+S	The longest chain that <b>contains the C=C</b> has 4 C. Number from the C=C end: C=C at 1, CH<sub>3</sub> at 2.	<b>含有 C=C</b> 的最長鏈有 4 個 C。從 C=C 那端編號：C=C 在 1、CH<sub>3</sub> 在 2。
+S	Both ends give the C=C number 2; then the CH<sub>3</sub> gets the lower number (2, not 3). One alkene carbon has two CH<sub>3</sub>, so there is no cis/trans.	兩端編號都讓 C=C 是 2；接著讓 CH<sub>3</sub> 得到較小的編號（2，不是 3）。有一個烯碳帶兩個 CH<sub>3</sub>，所以沒有 cis/trans。
+S	Six-membered ring with one C=C. In a ring the double bond is C1–C2, so no number is needed.	六員環上有一個 C=C。環上的雙鍵就是 C1–C2，所以不用編號。
+S	The C=C must be C1–C2. Start numbering at the carbon that carries CH<sub>3</sub> so it gets 1 (not 2 or 5).	C=C 必須是 C1–C2。從帶 CH<sub>3</sub> 的碳開始編號，讓它是 1（不是 2 或 5）。
+S	The C=C is C1–C2. Number through the double bond toward the CH<sub>3</sub> so it gets 3 (the other way gives 6).	C=C 是 C1–C2。穿過雙鍵往 CH<sub>3</sub> 的方向編號，讓它是 3（另一個方向會是 6）。
+S	Four carbons with <b>two</b> C=C → "buta-…-diene" (an "a" is added before -diene). Double bonds at 1 and 3.	四個碳上有<b>兩個</b> C=C →「buta-…-diene」（-diene 前要加一個「a」）。雙鍵在 1 和 3。
+S	C2 carries CH<sub>3</sub> &gt; H; C3 carries CH<sub>2</sub>CH<sub>3</sub> &gt; CH<sub>3</sub> (CIP). The two higher-priority groups are on <b>opposite sides</b> → E.	C2 上 CH<sub>3</sub> &gt; H；C3 上 CH<sub>2</sub>CH<sub>3</sub> &gt; CH<sub>3</sub>（CIP 規則）。兩個優先順序較高的基團在<b>相反兩側</b> → E。
+S	Higher priority on C2: CH<sub>3</sub>; on C3: ethyl. They are on the <b>same side</b> → Z. (cis/trans is unclear here — use E/Z.)	C2 上優先的是 CH<sub>3</sub>；C3 上是乙基。它們在<b>同一側</b> → Z。（這裡 cis/trans 不清楚 —— 要用 E/Z。）
+S	The C=C has priority over a halogen in numbering: C=C at 1, Br at 3.	編號時 C=C 比鹵素優先：C=C 在 1、Br 在 3。
+S	Two-carbon alkene = ethene with one Cl. No numbers needed.	兩個碳的烯類 = 乙烯 (ethene) 帶一個 Cl。不需要編號。
+S	Two carbons with a triple bond: eth- + -yne.	兩個碳加一個三鍵：eth- + -yne。
+S	Three carbons; the triple bond can only start at C1, so no number is needed.	三個碳；三鍵只能從 C1 開始，所以不需要編號。
+S	Number from the end nearest the triple bond → C1. A terminal alkyne.	從離三鍵最近的一端編號 → C1。這是末端炔。
+S	Triple bond between C2 and C3 — an internal alkyne.	三鍵在 C2 和 C3 之間 —— 這是內部炔。
+S	Chain containing the C≡C = 4 C. Number from the triple-bond end: C≡C at 1, CH<sub>3</sub> at 3.	含有 C≡C 的鏈 = 4 個 C。從三鍵那端編號：C≡C 在 1、CH<sub>3</sub> 在 3。
+S	Number from the end nearer the triple bond: C≡C gets 2 (from the other end it would be 3). CH<sub>3</sub> is then on C4.	從離三鍵較近的一端編號：C≡C 得到 2（從另一端會是 3）。CH<sub>3</sub> 因此在 C4。
+S	The <b>triple bond</b> (suffix -yne) gets the lowest number, not the halogen: C≡C at 2, so Cl is at 5.	要讓<b>三鍵</b>（字尾 -yne）得到最小編號，而不是鹵素：C≡C 在 2，所以 Cl 在 5。
+S	Both ends give the multiple bonds 1 and 3. On a tie the <b>double bond gets the lower number</b>; "-en" comes before "-yne".	兩端都讓多重鍵得到 1 和 3。平手時<b>雙鍵得到較小的編號</b>；「-en」寫在「-yne」前面。
+S	Multiple bonds at {1,4} from either end — a tie, so the C=C takes 1.	從任一端，多重鍵都是 {1,4} —— 平手，所以 C=C 取 1。
+S	The OH has priority: the name ends in -ol and the OH gets the lower number (2); the C≡C is then at 3.	OH 優先：名字以 -ol 結尾，OH 得到較小的編號 (2)；C≡C 則在 3。
+S	The ring is the parent; the –C≡CH group is an <b>ethynyl</b> substituent. One substituent on a ring needs no number.	環是母體；–C≡CH 基團是<b>乙炔基 (ethynyl)</b> 取代基。環上只有一個取代基不需要編號。
+S	Two carbons + OH: ethane → ethan<b>ol</b>.	兩個碳 + OH：ethane → ethan<b>ol</b>。
+S	Three carbons; OH on the middle carbon → C2. A secondary (2°) alcohol.	三個碳；OH 在中間的碳 → C2。這是二級 (2°) 醇。
+S	Longest chain with the C–OH = 3 C; OH and CH<sub>3</sub> both on C2. A tertiary (3°) alcohol.	含 C–OH 的最長鏈 = 3 個 C；OH 和 CH<sub>3</sub> 都在 C2。這是三級 (3°) 醇。
+S	Number from the OH end: OH on C1, CH<sub>3</sub> on C3.	從 OH 那端編號：OH 在 C1、CH<sub>3</sub> 在 C3。
+S	The OH must get the lower number: 2 (not 4). Then CH<sub>3</sub> is on C4.	OH 一定要得到較小的編號：2（不是 4）。CH<sub>3</sub> 因此在 C4。
+S	In a cyclic alcohol the OH carbon is C1 — no number needed.	環狀醇中，接 OH 的碳就是 C1 —— 不需要編號。
+S	OH carbon = C1. Go around the ring the way that gives CH<sub>3</sub> the lower number: 3 (not 5).	接 OH 的碳 = C1。沿著環往讓 CH<sub>3</sub> 編號較小的方向走：3（不是 5）。
+S	The OH (suffix -ol) outranks the C=C, so number from the OH end: OH on C1, C=C at 2.	OH（字尾 -ol）比 C=C 優先，所以從 OH 那端編號：OH 在 C1、C=C 在 2。
+S	OH carbon = C1 (OH outranks the C=C). The C=C then starts at C2.	接 OH 的碳 = C1（OH 比 C=C 優先）。C=C 接著從 C2 開始。
+S	Two OH → "-diol"; keep the "e" of ethane before a consonant: ethane-1,2-diol.	兩個 OH →「-diol」；在子音前保留 ethane 的「e」：ethane-1,2-diol。
+S	Number to give the OH groups the lowest numbers: 1,2 (not 2,3).	編號要讓 OH 得到最小的數字：1,2（不是 2,3）。
+S	OH directly on a benzene ring = <b>phenol</b> (parent name).	OH 直接接在苯環上 = <b>酚 (phenol)</b>（母體名稱）。
+S	The OH carbon is C1; CH<sub>3</sub> is across the ring at C4 (para).	接 OH 的碳是 C1；CH<sub>3</sub> 在環的對面 C4（對位, para）。
+S	OH carbon = C1; Cl next to it = C2 (ortho).	接 OH 的碳 = C1；旁邊的 Cl = C2（鄰位, ortho）。
+S	Thiols keep the full alkane name + "thiol": ethane + thiol.	硫醇保留完整的烷名再加「thiol」：ethane + thiol。
+S	Number from the SH end: SH at 1, CH<sub>3</sub> at 2. Keep the "e" of propane: propane-1-thiol.	從 SH 那端編號：SH 在 1、CH<sub>3</sub> 在 2。保留 propane 的「e」：propane-1-thiol。
+W	Naming	命名
+W	Nomenclature Practice	命名練習
+W	Nomenclature Practice — Name the Structure	命名練習 — 為結構命名
+F	🏷️ IUPAC naming (Wade Ch 6, 7, 9, 10) • rules from <code>wiki/nomenclature.md</code>	🏷️ IUPAC 命名（Wade 第 6、7、9、10 章）• 規則來自 <code>wiki/nomenclature.md</code>
+W	Name the structure, pick the structure from a name, or type the name yourself. Every answer explains the rule.	替結構命名、由名稱選出結構，或自己輸入名稱。每個答案都會說明命名規則。
+W	Organic Chemistry Reaction Mechanism Wiki • Nomenclature Practice	有機化學反應機構 Wiki • 命名練習
+W	🏷️ Name it	🏷️ 命名
+W	🔍 Pick the structure	🔍 選結構
+W	⌨️ Type the name	⌨️ 輸入名稱
+W	Structure → choose the name	結構 → 選出名稱
+W	Name → choose the structure	名稱 → 選出結構
+W	Structure → type the name	結構 → 輸入名稱
+W	All topics	全部主題
+W	Alkyl halides (Ch 6)	鹵烷（第 6 章）
+W	Alkenes (Ch 7)	烯類（第 7 章）
+W	Alkynes (Ch 9)	炔類（第 9 章）
+W	Alcohols, diols, phenols, thiols (Ch 10)	醇、二醇、酚、硫醇（第 10 章）
+W	Choose the correct IUPAC name:	選出正確的 IUPAC 名稱：
+W	Which structure is	哪一個結構是
+W	Type the IUPAC name (e.g.	輸入 IUPAC 名稱（例如
+W	or	或
+W	Check	檢查
+W	Show answer	看答案
+W	🔀 Random	🔀 隨機
+W	name…	名稱…
+W	IUPAC name:	IUPAC 名稱：
+W	Common name:	俗名：
+W	Also accepted:	也接受：
+W	❌ Not quite.	❌ 不太對。
+W	❌ Not quite — the green one is correct.	❌ 不太對 —— 綠色的才是正確答案。
+W	name it · pick it · type it	命名 · 選結構 · 輸入名稱
+F	🏷️ Nomenclature Practice →	🏷️ 命名練習 →
+W	Name the structure, pick the structure from a name, or type the name — 52 IUPAC naming questions (Ch 6, 7, 9, 10).	替結構命名、由名稱選結構，或輸入名稱 —— 52 題 IUPAC 命名練習（第 6、7、9、10 章）。
+W	Nomenclature	命名法
