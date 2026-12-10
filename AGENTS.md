@@ -24,6 +24,10 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
   curved arrows (drag or tap-tap); problems = every `mech2d` scene + extra practice problems. Add new mechanisms to its ORDER list.
   Textbook problems (Wade Ch 8, "propose a mechanism") cite only the problem number and the reaction, in our own words and drawings —
   never copy the textbook's problem text or figures (the repo is public).
+- `pages/problems.html` + `assets/problems.js` + `assets/problems-data.js`: Textbook Study Problems ("predict the product",
+  e.g. Wade 8-46 (a)–(q)). Structures are SMILES drawn by `assets/vendor/smiles-drawer.min.js` (MIT); stereo is a text tag
+  (cis/trans/racemic). Each part: start, reagents, 4 options, answer, intermediate, why, wiki source, optional arrow-game link.
+  Check every SMILES with RDKit before publishing. Same copyright rule: problem numbers + reactions only, own words.
 - `tools/llm-proxy-worker.js`: optional server proxy for the AI Tutor (keeps the API key off the site).
 
 ## 3. LLM Wiki & Q&A Rules

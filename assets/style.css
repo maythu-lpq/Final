@@ -1618,3 +1618,49 @@ body.side-menu-open .side-menu-backdrop { opacity: 1; pointer-events: auto; }
 @media (max-width: 760px) { .ag-wrap { grid-template-columns: 1fr; } .ag-list { flex-direction: row; overflow-x: auto; } .ag-group { min-width: 200px; } }
 
 .ag-ask { margin-bottom: 0.5rem; padding: 0.55rem 0.8rem; border-radius: 8px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; font-size: 0.9rem; }
+
+/* ==========================================================================
+   Textbook Study Problems (assets/problems.js)
+   ========================================================================== */
+.sp-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.sp-head h3 { margin: 0; color: var(--primary); margin-right: auto; }
+.sp-head small { font-weight: 500; color: var(--text-muted); font-size: 0.8rem; }
+.sp-score { font-weight: 800; color: #16A34A; }
+.sp-task { color: var(--text-muted); margin: 0.4rem 0 0.8rem; }
+.sp-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
+.sp-tab { font: inherit; font-size: 0.85rem; min-width: 2.6rem; padding: 0.3rem 0.5rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.sp-tab.ok { background: #DCFCE7; border-color: #86EFAC; color: #14532D; }
+.sp-tab.bad { background: #FEE2E2; border-color: #FCA5A5; color: #7F1D1D; }
+.sp-tab.on { outline: 2px solid var(--primary); outline-offset: 1px; font-weight: 800; }
+.sp-rxn { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; padding: 0.8rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.sp-part { font-weight: 800; color: var(--primary); font-size: 1.1rem; }
+.sp-mol { margin: 0; text-align: center; }
+.sp-mol figcaption { font-size: 0.78rem; color: var(--text-muted); }
+.sp-draw { width: 240px; max-width: 100%; height: 150px; display: grid; place-items: center; }
+.sp-draw svg { width: 100%; height: 100%; }
+.sp-arrow { display: flex; flex-direction: column; align-items: center; min-width: 150px; font-size: 0.9rem; text-align: center; }
+.sp-arrow i { display: block; width: 100%; height: 2px; background: var(--text); position: relative; margin: 0.25rem 0; }
+.sp-arrow i::after { content: ''; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left: 9px solid var(--text); border-right: 0; }
+.sp-q { font-size: 2.4rem; font-weight: 800; color: var(--text-muted); padding: 0 1rem; }
+.sp-pick { font-weight: 700; margin: 1rem 0 0.5rem; }
+.sp-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.7rem; }
+.sp-opt { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 0.5rem; border-radius: 12px; border: 2px solid var(--border);
+  background: var(--surface); color: var(--text); cursor: pointer; font: inherit; }
+.sp-opt:hover { border-color: var(--primary); }
+.sp-opt .sp-draw { width: 200px; height: 130px; }
+.sp-name { font-size: 0.8rem; color: var(--text-muted); text-align: center; }
+.sp-tag { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em; color: #FFFFFF; background: #0D9488; border-radius: 999px; padding: 0.1rem 0.55rem; }
+.sp-options.answered .sp-opt { cursor: default; opacity: 0.6; }
+.sp-options.answered .sp-opt.right { opacity: 1; border-color: #16A34A; background: #F0FDF4; }
+.sp-options.answered .sp-opt.wrong { opacity: 1; border-color: #DC2626; background: #FEF2F2; }
+.sp-result { margin-top: 1rem; padding: 0.8rem 1rem; border-radius: 10px; line-height: 1.55; }
+.sp-result.ok { background: #F0FDF4; border: 1px solid #86EFAC; }
+.sp-result.bad { background: #FEF2F2; border: 1px solid #FCA5A5; }
+.sp-result p { margin: 0 0 0.45rem; }
+.sp-verdict { font-weight: 800; }
+.sp-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.sp-nav { display: flex; justify-content: space-between; margin-top: 1rem; }
+.sp-nav button { font: inherit; padding: 0.45rem 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.sp-nav button:hover { border-color: var(--primary); color: var(--primary); }
+[data-theme="dark"] .sp-options.answered .sp-opt.right { background: rgba(22, 163, 74, 0.15); }
+[data-theme="dark"] .sp-options.answered .sp-opt.wrong { background: rgba(220, 38, 38, 0.15); }
