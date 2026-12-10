@@ -25,7 +25,7 @@
     { id: 'tools', icon: '🛠️', title: 'Study Tools', sub: 'practice & ask', items: [
       ['Reaction Predictor', 'SN1 / SN2 / E1 / E2', P('predictor.html')],
       ['Arrow-Pushing Game', 'draw the electron flow yourself', P('arrow-game.html')],
-      ['Textbook Study Problems', 'Wade 8-46 · predict the product', P('problems.html')],
+      ['Textbook Study Problems', 'Wade 8-46, 47, 50, 52, 55, 56', P('problems.html')],
       ['Quiz', '45 questions', P('quiz.html')],
       ['Compare', 'two mechanisms side by side', P('compare.html')],
       ['Q&amp;A Chat', 'answers from the wiki', P('chat.html')],

@@ -27,6 +27,9 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
 - `pages/problems.html` + `assets/problems.js` + `assets/problems-data.js`: Textbook Study Problems ("predict the product",
   e.g. Wade 8-46 (a)–(q)). Structures are SMILES drawn by `assets/vendor/smiles-drawer.min.js` (MIT); stereo is a text tag
   (cis/trans/racemic). Each part: start, reagents, 4 options, answer, intermediate, why, wiki source, optional arrow-game link.
+  Set modes: default "product" (structure choices), "reagent" (synthesis: show start → target, choose reagent text),
+  "mechanism" (show start → product, choose the mechanism description). Multistep problems = consecutive parts.
+  Sets so far: 8-46, 8-47, 8-50 (h skipped), 8-52, 8-55(b), 8-56.
   Check every SMILES with RDKit before publishing. Same copyright rule: problem numbers + reactions only, own words.
 - `tools/llm-proxy-worker.js`: optional server proxy for the AI Tutor (keeps the API key off the site).
 

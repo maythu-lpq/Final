@@ -218,3 +218,28 @@ Object.assign(window.ARROW_EXTRA, {
       bonds: [['Am1', 'Ca2'], ['Am2', 'Ca2'], ['Ca2', 'Ca3'], ['Ca3', 'Ca4'], ['Ca3', 'Hx'], ['Ca2', 'Cb3'], ['Cb4', 'Cb3'], ['Cb3', 'Cb2', 2], ['Cb2', 'Bm1'], ['Cb2', 'Bm2']] }
   ] }
 });
+
+Object.assign(window.ARROW_EXTRA, {
+  'wade-8-56b': { title: 'Problem 8-56(b)', level: 'Textbook', source: 'electrophilic-addition',
+    ask: 'Ethylidenecyclopentane + H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>O → 1-ethylcyclopentan-1-ol. Draw the arrows for each step.', frames: [
+    { caption: 'The π bond takes H<sup>+</sup> from H<sub>3</sub>O<sup>+</sup>. H goes to the CH carbon, so the 3° cation forms on the ring carbon.',
+      atoms: { R1: { x: 202, y: 150, t: '' }, R2: { x: 173, y: 110, t: '' }, R3: { x: 126, y: 125, t: '' }, R4: { x: 126, y: 175, t: '' }, R5: { x: 173, y: 190, t: '' },
+               Ca: { x: 257, y: 150, t: '' }, Cb: { x: 285, y: 110, t: '' }, Hx: { x: 350, y: 205, t: 'H' }, O: { x: 410, y: 205, t: 'OH2', c: '+' } },
+      bonds: [['R1', 'R2'], ['R2', 'R3'], ['R3', 'R4'], ['R4', 'R5'], ['R5', 'R1'], ['R1', 'Ca', 2], ['Ca', 'Cb'], ['Hx', 'O']],
+      arrows: [['R1-Ca', 'Hx', 1], ['Hx-O', 'O', 1]] },
+    { caption: '3° carbocation on the ring carbon. Water attacks it with a lone pair.',
+      atoms: { R1: { x: 202, y: 150, t: '', c: '+' }, R2: { x: 173, y: 110, t: '' }, R3: { x: 126, y: 125, t: '' }, R4: { x: 126, y: 175, t: '' }, R5: { x: 173, y: 190, t: '' },
+               Ca: { x: 257, y: 150, t: '' }, Cb: { x: 285, y: 110, t: '' }, Hx: { x: 265, y: 208, t: 'H' }, O: { x: 250, y: 45, t: 'H2O', lp: 1 } },
+      bonds: [['R1', 'R2'], ['R2', 'R3'], ['R3', 'R4'], ['R4', 'R5'], ['R5', 'R1'], ['R1', 'Ca'], ['Ca', 'Cb'], ['Ca', 'Hx']],
+      arrows: [['O', 'R1', -1]] },
+    { caption: 'A protonated alcohol. Another water removes the extra H.',
+      atoms: { R1: { x: 202, y: 150, t: '' }, R2: { x: 173, y: 110, t: '' }, R3: { x: 126, y: 125, t: '' }, R4: { x: 126, y: 175, t: '' }, R5: { x: 173, y: 190, t: '' },
+               Ca: { x: 257, y: 150, t: '' }, Cb: { x: 285, y: 110, t: '' }, Hx: { x: 265, y: 208, t: 'H' }, O: { x: 215, y: 88, t: 'O', c: '+', lp: 1 }, Ha: { x: 178, y: 62, t: 'H' }, Hb: { x: 262, y: 70, t: 'H' }, W: { x: 360, y: 45, t: 'H2O', lp: 1 } },
+      bonds: [['R1', 'R2'], ['R2', 'R3'], ['R3', 'R4'], ['R4', 'R5'], ['R5', 'R1'], ['R1', 'Ca'], ['Ca', 'Cb'], ['Ca', 'Hx'], ['R1', 'O'], ['O', 'Ha'], ['O', 'Hb']],
+      arrows: [['W', 'Hb', -1], ['Hb-O', 'O', 1]] },
+    { caption: '<b>1-Ethylcyclopentan-1-ol</b> — Markovnikov hydration through the 3° carbocation.',
+      atoms: { R1: { x: 202, y: 150, t: '' }, R2: { x: 173, y: 110, t: '' }, R3: { x: 126, y: 125, t: '' }, R4: { x: 126, y: 175, t: '' }, R5: { x: 173, y: 190, t: '' },
+               Ca: { x: 257, y: 150, t: '' }, Cb: { x: 285, y: 110, t: '' }, Hx: { x: 265, y: 208, t: 'H' }, O: { x: 215, y: 88, t: 'OH', lp: 2 }, W: { x: 370, y: 45, t: 'H3O', c: '+' } },
+      bonds: [['R1', 'R2'], ['R2', 'R3'], ['R3', 'R4'], ['R4', 'R5'], ['R5', 'R1'], ['R1', 'Ca'], ['Ca', 'Cb'], ['Ca', 'Hx'], ['R1', 'O']] }
+  ] }
+});

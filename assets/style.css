@@ -1664,3 +1664,10 @@ body.side-menu-open .side-menu-backdrop { opacity: 1; pointer-events: auto; }
 .sp-nav button:hover { border-color: var(--primary); color: var(--primary); }
 [data-theme="dark"] .sp-options.answered .sp-opt.right { background: rgba(22, 163, 74, 0.15); }
 [data-theme="dark"] .sp-options.answered .sp-opt.wrong { background: rgba(220, 38, 38, 0.15); }
+.sp-sets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+.sp-set { font: inherit; font-size: 0.88rem; font-weight: 600; padding: 0.4rem 0.8rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.sp-set:hover { border-color: var(--primary); color: var(--primary); }
+.sp-set.on { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+.sp-options.sp-text { grid-template-columns: 1fr; }
+.sp-opt-text { flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.7rem; text-align: left; padding: 0.7rem 0.9rem; font-size: 0.92rem; line-height: 1.45; }
+.sp-letter { flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--surface-alt); border: 1px solid var(--border); font-weight: 800; color: var(--primary); }

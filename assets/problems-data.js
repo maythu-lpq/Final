@@ -97,3 +97,141 @@ window.STUDY_PROBLEMS = [
         source: 'anti-addition', practice: 'wade-sp8-5' }
     ] }
 ];
+
+/* ---------- more Ch 8 study problems ---------- */
+(function () {
+  const LIM = 'CC1=CCC(CC1)C(C)=C';
+  const DMC = 'CC1=C(C)CCCC1';
+  const lim = (p, reag, opts, ans, inter, why, source, practice) => ({ p, start: LIM, startName: 'limonene (excess reagent)', reagents: reag, options: opts, answer: ans, intermediate: inter, why, source, practice });
+
+  window.STUDY_PROBLEMS.push(
+  { id: '8-47', title: 'Problem 8-47', chapter: 'Ch 8',
+    task: 'Limonene has TWO C=C bonds (one in the ring, one in the side chain). With an excess of reagent, both react. Predict the product.',
+    parts: [
+      lim('a', ['(1) BH<sub>3</sub>·THF', '(2) H<sub>2</sub>O<sub>2</sub>, <sup>−</sup>OH'],
+        [['CC1CCC(CC1O)C(C)CO', 'anti-Markovnikov diol (both C=C)', 'ring: OH trans to CH₃'], ['CC1(O)CCC(CC1)C(C)(C)O', 'Markovnikov diol'], ['CC1CCC(CC1O)C(C)=C', 'only the ring C=C reacted'], ['CC1(O)CCC(CC1O)C(C)(O)CO', 'tetraol']], 0,
+        'Trialkylborane on both alkenes', 'Hydroboration–oxidation is anti-Markovnikov and syn at BOTH double bonds: OH goes to the less substituted carbon each time.', 'syn-addition', 'syn-addition'),
+      lim('b', ['mCPBA (excess)'],
+        [['CC12CCC(CC1O2)C1(C)CO1', 'diepoxide'], ['CC12CCC(CC1O2)C(C)=C', 'monoepoxide (ring only)'], ['CC1(O)CCC(CC1O)C(C)(O)CO', 'tetraol'], ['CC(=O)CCC(CC=O)C(C)=O', 'keto-aldehyde (cleavage)']], 0,
+        'One-step epoxidation of each C=C', 'A peroxyacid adds one O to each double bond. No acid/water is present, so the epoxides stay closed.', 'anti-addition'),
+      lim('c', ['(1) O<sub>3</sub>', '(2) (CH<sub>3</sub>)<sub>2</sub>S'],
+        [['CC(=O)CCC(CC=O)C(C)=O.C=O', 'keto-aldehyde + formaldehyde'], ['CC(=O)CCC(CC(=O)O)C(C)=O.O=C=O', 'keto-acid + CO₂'], ['CC(=O)CCCCC=O', '6-oxoheptanal'], ['CC12CCC(CC1O2)C1(C)CO1', 'diepoxide']], 0,
+        'Molozonide → ozonide at each C=C', 'The ring C=C opens into a chain with a ketone and an aldehyde; the side-chain =CH<sub>2</sub> leaves as formaldehyde and leaves a methyl ketone.', 'oxidative-cleavage', 'oxidative-cleavage'),
+      lim('d', ['OsO<sub>4</sub> (osmic acid)', 'H<sub>2</sub>O<sub>2</sub>'],
+        [['CC1(O)CCC(CC1O)C(C)(O)CO', 'tetraol', 'ring diol cis'], ['CC1(O)CCC(CC1O)C(C)(O)CO', 'tetraol', 'ring diol trans'], ['CC1CCC(CC1O)C(C)CO', 'diol (hydroboration)'], ['CC(=O)CCC(CC=O)C(C)=O.C=O', 'cleavage products']], 0,
+        'Cyclic osmate esters', 'Syn dihydroxylation at both C=C → four OH groups; the two OH on the ring are cis.', 'syn-addition'),
+      lim('e', ['KMnO<sub>4</sub>', 'hot, concentrated'],
+        [['CC(=O)CCC(CC(=O)O)C(C)=O.O=C=O', 'keto-acid + CO₂'], ['CC(=O)CCC(CC=O)C(C)=O.C=O', 'keto-aldehyde + formaldehyde'], ['CC1(O)CCC(CC1O)C(C)(O)CO', 'tetraol', 'cis'], ['CC(=O)CCCCC(=O)O', '6-oxoheptanoic acid']], 0,
+        'Glycols that are cleaved further', 'Strong permanganate cleaves both C=C. The aldehyde end is oxidized to an acid, and the =CH<sub>2</sub> carbon goes all the way to CO<sub>2</sub>.', 'oxidative-cleavage'),
+      lim('f', ['CH<sub>3</sub>CO<sub>3</sub>H', 'H<sub>3</sub>O<sup>+</sup> (water)'],
+        [['CC1(O)CCC(CC1O)C(C)(O)CO', 'tetraol', 'ring diol trans'], ['CC1(O)CCC(CC1O)C(C)(O)CO', 'tetraol', 'ring diol cis'], ['CC12CCC(CC1O2)C1(C)CO1', 'diepoxide'], ['CC1CCC(CC1O)C(C)CO', 'diol']], 0,
+        'Protonated epoxides opened by water', 'Epoxidation then acid-catalyzed opening = anti dihydroxylation at both C=C; the ring diol is trans (compare part d).', 'anti-addition', 'wade-8-33'),
+      lim('g', ['H<sub>2</sub>, Pt'],
+        [['CC1CCC(CC1)C(C)C', 'p-menthane (both C=C reduced)'], ['CC1CCC(CC1)C(C)=C', 'only the ring C=C reduced'], ['CC1=CCC(CC1)C(C)C', 'only the side chain reduced'], ['Cc1ccc(cc1)C(C)C', 'p-cymene (aromatic)']], 0,
+        'Alkene on the catalyst surface', 'Excess H<sub>2</sub> adds syn to both double bonds; a cis/trans mixture forms at the ring.', 'syn-addition'),
+      lim('h', ['HBr (gas, excess)'],
+        [['CC1(Br)CCC(CC1)C(C)(C)Br', 'Markovnikov dibromide'], ['CC1CCC(CC1Br)C(C)CBr', 'anti-Markovnikov dibromide'], ['CC1(Br)CCC(CC1Br)C(C)(Br)CBr', 'tetrabromide'], ['CC1(Br)CCC(CC1)C(C)=C', 'monobromide']], 0,
+        'Two 3° carbocations', 'Ionic HBr addition is Markovnikov: H to the CH / CH<sub>2</sub> carbons, Br to the more substituted carbons.', 'electrophilic-addition', 'hcl-markovnikov'),
+      lim('i', ['HBr', 'CH<sub>3</sub>OOCH<sub>3</sub> (peroxide)'],
+        [['CC1CCC(CC1Br)C(C)CBr', 'anti-Markovnikov dibromide'], ['CC1(Br)CCC(CC1)C(C)(C)Br', 'Markovnikov dibromide'], ['CC1CCC(CC1O)C(C)CO', 'diol'], ['CC1(Br)CCC(CC1Br)C(C)(Br)CBr', 'tetrabromide']], 0,
+        'Br• adds first → 3° radicals', 'With a peroxide, HBr adds by the radical chain: Br goes to the LESS substituted carbon of each C=C.', 'electrophilic-addition'),
+      lim('j', ['Br<sub>2</sub>, H<sub>2</sub>O (bromine water)'],
+        [['CC1(O)CCC(CC1Br)C(C)(O)CBr', 'bis-bromohydrin (OH on the more substituted C)', 'ring: trans'], ['CC1(Br)CCC(CC1O)C(C)(Br)CO', 'bis-bromohydrin (reversed)', 'trans'], ['CC1(Br)CCC(CC1Br)C(C)(Br)CBr', 'tetrabromide'], ['CC1(O)CCC(CC1O)C(C)(O)CO', 'tetraol']], 0,
+        'Bromonium ions opened by water', 'Halohydrin rule at each C=C: Br to the less substituted carbon, OH to the more substituted one, anti.', 'anti-addition', 'wade-sp8-5'),
+      lim('k', ['Cl<sub>2</sub> (gas, excess)'],
+        [['CC1(Cl)CCC(CC1Cl)C(C)(Cl)CCl', 'tetrachloride', 'ring: trans'], ['CC1(Cl)CCC(CC1)C(C)(C)Cl', 'dichloride (HCl-type)'], ['CC1(O)CCC(CC1Cl)C(C)(O)CCl', 'bis-chlorohydrin'], ['CC1(Cl)CCC(CC1Cl)C(C)=C', 'only the ring C=C reacted']], 0,
+        'Chloronium ions opened by Cl<sup>−</sup>', 'No water, so Cl<sup>−</sup> opens each chloronium ion → anti addition of two Cl at both C=C.', 'anti-addition', 'anti-addition'),
+      lim('l', ['(1) Hg(OAc)<sub>2</sub>, CH<sub>3</sub>OH', '(2) NaBH<sub>4</sub>'],
+        [['CC1(OC)CCC(CC1)C(C)(C)OC', 'Markovnikov diether'], ['CC1CCC(CC1OC)C(C)COC', 'anti-Markovnikov diether'], ['CC1(O)CCC(CC1)C(C)(C)O', 'Markovnikov diol'], ['CC1(OC)CCC(CC1)C(C)=C', 'mono-ether']], 0,
+        'Mercurinium ions; methanol attacks the more substituted carbons', 'Alkoxymercuration–demercuration gives Markovnikov ethers (OCH<sub>3</sub>) with no rearrangement.', 'electrophilic-addition', 'wade-8-7a'),
+      lim('m', ['CHBr<sub>3</sub>, 50% NaOH'],
+        [['CC12CCC(CC1C2(Br)Br)C1(C)CC1(Br)Br', 'bis(dibromocyclopropane)'], ['CC1(Br)CCC(CC1Br)C(C)(Br)CBr', 'tetrabromide'], ['CC12CCC(CC1C2(Br)Br)C(C)=C', 'one cyclopropane only'], ['CC12CCC(CC1C2)C1(C)CC1', 'plain cyclopropanes (Simmons–Smith)']], 0,
+        ':CBr<sub>2</sub> (dibromocarbene) from α-elimination', 'Base removes H<sup>+</sup> then Br<sup>−</sup> from the same carbon of CHBr<sub>3</sub>; the carbene adds to each C=C in one step → two dibromocyclopropanes.', 'syn-addition')
+    ] },
+
+  { id: '8-50', title: 'Problem 8-50', chapter: 'Ch 8', mode: 'reagent',
+    task: 'Synthesis: starting from 1,2-dimethylcyclohexene, choose the reagent(s) that make each target. (You may use an earlier target as a starting material.)',
+    parts: [
+      { p: 'a', start: DMC, startName: '1,2-dimethylcyclohexene', target: 'CC1=C(C)C(Br)CCC1', targetName: '3-bromo-1,2-dimethylcyclohexene',
+        options: [['NBS, hν (allylic bromination)'], ['Br<sub>2</sub>, CCl<sub>4</sub>'], ['HBr, ROOR'], ['HBr (ionic)']], answer: 0,
+        why: 'The C=C must stay; only the allylic C–H is replaced. A very low Br<sub>2</sub> concentration (NBS + light) gives allylic substitution instead of addition (Section 6-6B).', source: 'anti-addition' },
+      { p: 'b', start: DMC, startName: '1,2-dimethylcyclohexene', target: 'CC1=C(C)C(O)CCC1', targetName: '2,3-dimethylcyclohex-2-en-1-ol',
+        options: [['make (a), then H<sub>2</sub>O / NaOH (substitution of the allylic Br)'], ['H<sub>3</sub>O<sup>+</sup> (hydration)'], ['(1) BH<sub>3</sub>·THF (2) H<sub>2</sub>O<sub>2</sub>, <sup>−</sup>OH'], ['OsO<sub>4</sub>, H<sub>2</sub>O<sub>2</sub>']], answer: 0,
+        why: 'Hydration or hydroboration would destroy the C=C. Put Br at the allylic position first (part a), then replace it with OH.', source: 'sn1' },
+      { p: 'c', start: DMC, startName: '1,2-dimethylcyclohexene', target: 'CC1(Br)CCCCC1(C)Br', targetName: 'trans-1,2-dibromo-1,2-dimethylcyclohexane', targetTag: 'trans',
+        options: [['Br<sub>2</sub>, CCl<sub>4</sub>'], ['Br<sub>2</sub>, H<sub>2</sub>O'], ['HBr (excess)'], ['NBS, hν']], answer: 0,
+        why: 'Bromine in an inert solvent adds anti through the bromonium ion → trans dibromide.', source: 'anti-addition', practice: 'anti-addition' },
+      { p: 'd', start: DMC, startName: '1,2-dimethylcyclohexene', target: 'CC1(O)CCCCC1(C)O', targetName: 'cis-1,2-dimethylcyclohexane-1,2-diol', targetTag: 'cis',
+        options: [['OsO<sub>4</sub>, H<sub>2</sub>O<sub>2</sub> (or cold, dilute KMnO<sub>4</sub>)'], ['(1) RCO<sub>3</sub>H (2) H<sub>3</sub>O<sup>+</sup>'], ['H<sub>3</sub>O<sup>+</sup>'], ['(1) O<sub>3</sub> (2) (CH<sub>3</sub>)<sub>2</sub>S']], answer: 0,
+        why: 'cis-Diol = syn dihydroxylation.', source: 'syn-addition' },
+      { p: 'e', start: DMC, startName: '1,2-dimethylcyclohexene', target: 'CC1(O)CCCCC1(C)O', targetName: 'trans-1,2-dimethylcyclohexane-1,2-diol', targetTag: 'trans',
+        options: [['(1) RCO<sub>3</sub>H (2) H<sub>3</sub>O<sup>+</sup>'], ['OsO<sub>4</sub>, H<sub>2</sub>O<sub>2</sub>'], ['cold, dilute KMnO<sub>4</sub>'], ['Br<sub>2</sub>, H<sub>2</sub>O']], answer: 0,
+        why: 'trans-Diol = anti dihydroxylation: epoxide, then back-side opening by water.', source: 'anti-addition', practice: 'wade-8-33' },
+      { p: 'f', start: DMC, startName: '1,2-dimethylcyclohexene', target: 'CC1=C(C)C=CCC1', targetName: '1,2-dimethylcyclohexa-1,3-diene',
+        options: [['make (a), then KO<i>t</i>-Bu, heat (E2)'], ['H<sub>2</sub>SO<sub>4</sub>, heat'], ['make (c), then H<sub>2</sub>O'], ['H<sub>2</sub>, Pt']], answer: 0,
+        why: 'A second C=C next to the first is made by elimination: the allylic bromide (a) loses HBr with a strong, bulky base.', source: 'e2' },
+      { p: 'g', start: DMC, startName: '1,2-dimethylcyclohexene', target: 'CC1(O)CCCCC1(C)Br', targetName: 'trans-2-bromo-1,2-dimethylcyclohexan-1-ol', targetTag: 'trans',
+        options: [['Br<sub>2</sub>, H<sub>2</sub>O'], ['Br<sub>2</sub>, CCl<sub>4</sub>'], ['HBr, then H<sub>2</sub>O'], ['NBS, hν, then H<sub>2</sub>O']], answer: 0,
+        why: 'Bromine water gives the bromohydrin (anti). Both alkene carbons are equally substituted, so there is only one regiochemistry here.', source: 'anti-addition', practice: 'halohydrin' },
+      { p: 'i', start: DMC, startName: '1,2-dimethylcyclohexene', target: 'CC(=O)CCCCC(C)=O', targetName: 'octane-2,7-dione',
+        options: [['(1) O<sub>3</sub> (2) (CH<sub>3</sub>)<sub>2</sub>S  (hot KMnO<sub>4</sub> also works here)'], ['OsO<sub>4</sub>, H<sub>2</sub>O<sub>2</sub>'], ['(1) BH<sub>3</sub>·THF (2) H<sub>2</sub>O<sub>2</sub>, <sup>−</sup>OH'], ['H<sub>2</sub>, Pt']], answer: 0,
+        why: 'Cleave the ring C=C. Both alkene carbons carry no H, so each becomes a ketone — with ozonolysis or with hot KMnO<sub>4</sub>.', source: 'oxidative-cleavage', practice: 'oxidative-cleavage' }
+    ] },
+
+  { id: '8-52', title: 'Problem 8-52', chapter: 'Ch 8',
+    task: 'Olefin metathesis with a Schrock or Grubbs catalyst. Predict the products.',
+    parts: [
+      { p: 'a', start: 'C=Cc1ccccc1OC=C', startName: '2-vinylphenyl vinyl ether', reagents: ['[M]=CHR'],
+        options: [['c1ccc2occc2c1.C=C', 'benzofuran + ethylene'], ['C1=COc2ccccc2C1', '2H-chromene (6-ring)'], ['C=Cc1ccccc1O', '2-vinylphenol'], ['C(=Cc1ccccc1OC=C)c1ccccc1OC=C', 'cross-metathesis dimer']], answer: 0,
+        intermediate: 'Metallacyclobutane', why: 'Ring-closing metathesis: the two vinyl groups join inside the molecule. Counting atoms, the new ring is 5-membered (C–C=C–O–C), and ethylene leaves.', source: 'polymerization-metathesis', practice: 'polymerization-metathesis' },
+      { p: 'b', start: 'C=CC(=O)OCOC(=O)C=C', startName: 'methylene diacrylate', reagents: ['[M]=CHR'],
+        options: [['O=C1C=CC(=O)OCO1.C=C', '7-membered cyclic diester + ethylene'], ['O=C1C=COCO1', '6-membered ring'], ['C=CC(=O)O.C=O', 'acrylic acid + formaldehyde'], ['C=CC(=O)OC', 'methyl acrylate']], answer: 0,
+        intermediate: 'Metallacyclobutane', why: 'Ring-closing metathesis joins the two CH=CH<sub>2</sub> ends; ring = C=C–C(=O)–O–CH<sub>2</sub>–O–C(=O) (7 atoms), ethylene is lost.', source: 'polymerization-metathesis' },
+      { p: 'c', start: 'COc1ccc(CC=C)cc1OC', startName: 'methyleugenol + cis-but-2-ene-1,4-diol', reagents: ['HOCH<sub>2</sub>CH=CHCH<sub>2</sub>OH', '[M]=CHR'],
+        options: [['COc1ccc(CC=CCO)cc1OC.C=CCO', 'ArCH₂CH=CHCH₂OH + allyl alcohol'], ['COc1ccc(CC=CCc2ccc(OC)c(OC)c2)cc1OC', 'homodimer of methyleugenol'], ['COc1ccc(C=C)cc1OC', 'styrene derivative'], ['COc1ccc(CCCCO)cc1OC', 'saturated alcohol']], answer: 0,
+        intermediate: 'Metallacyclobutane', why: 'Cross metathesis: the =CH<sub>2</sub> of methyleugenol swaps with one =CHCH<sub>2</sub>OH half of the diol, giving the allylic alcohol product and allyl alcohol.', source: 'polymerization-metathesis' }
+    ] },
+
+  { id: '8-55', title: 'Problem 8-55(b)', chapter: 'Ch 8',
+    task: 'Multistep synthesis: predict each product in order (C → D → E), with stereochemistry.',
+    parts: [
+      { p: 'b-C', start: 'CC1CCCC1=C', startName: '1-methyl-2-methylenecyclopentane', reagents: ['(1) Hg(OAc)<sub>2</sub>, H<sub>2</sub>O', '(2) NaBH<sub>4</sub>'],
+        options: [['CC1CCCC1(C)O', 'C = 1,2-dimethylcyclopentan-1-ol'], ['CC1CCCC1CO', '(2-methylcyclopentyl)methanol'], ['CC1(C)CCCC1O', '2,2-dimethylcyclopentanol (rearranged)'], ['CC1CCCC1(O)CO', 'diol']], answer: 0,
+        intermediate: 'Mercurinium ion', why: 'Oxymercuration–demercuration: Markovnikov OH on the ring carbon (more substituted), no rearrangement.', source: 'electrophilic-addition', practice: 'wade-8-7a' },
+      { p: 'b-D', start: 'CC1CCCC1(C)O', startName: 'C', reagents: ['H<sub>2</sub>SO<sub>4</sub> (heat)'],
+        options: [['CC1=C(C)CCC1', 'D = 1,2-dimethylcyclopentene'], ['C=C1CCCC1C', 'exocyclic alkene (less substituted)'], ['CC1CC=CC1C', 'disubstituted alkene'], ['CC1CCCC1(C)OS(=O)(=O)O', 'alkyl hydrogen sulfate']], answer: 0,
+        intermediate: '3° carbocation (E1 dehydration)', why: 'Acid dehydrates the 3° alcohol by E1; the most substituted (tetrasubstituted) alkene wins — Zaitsev.', source: 'e1', practice: 'e1' },
+      { p: 'b-E', start: 'CC1=C(C)CCC1', startName: 'D', reagents: ['OsO<sub>4</sub>', 'H<sub>2</sub>O<sub>2</sub>'],
+        options: [['CC1(O)CCCC1(C)O', 'E = cis-1,2-dimethylcyclopentane-1,2-diol', 'cis (meso)'], ['CC1(O)CCCC1(C)O', 'trans-diol', 'trans'], ['CC(=O)CCCC(C)=O', 'heptane-2,6-dione'], ['CC12CCCC1(C)O2', 'epoxide']], answer: 0,
+        intermediate: 'Cyclic osmate ester', why: 'Syn dihydroxylation → cis-diol. With two identical CH<sub>3</sub>-carbons this cis-diol is a meso compound.', source: 'syn-addition' }
+    ] },
+
+  { id: '8-56', title: 'Problem 8-56', chapter: 'Ch 8', mode: 'mechanism',
+    task: 'Propose a mechanism: pick the description that explains the product, then practise drawing the arrows.',
+    parts: [
+      { p: 'a', start: 'CC=C(C)C', startName: '2-methylbut-2-ene', reagents: ['HBr', 'ROOR'], target: 'CC(Br)C(C)C', targetName: '2-bromo-3-methylbutane',
+        options: [['Radical chain: Br• adds to the CH carbon → 3° radical → takes H from HBr'], ['Ionic: H<sup>+</sup> adds first → 3° carbocation → Br<sup>−</sup>'], ['Ionic with a hydride shift'], ['One concerted step (four-centered)']], answer: 0,
+        why: 'Peroxides start a radical chain. Br• adds first to give the more stable radical, so Br ends up on the LESS substituted carbon (anti-Markovnikov).', source: 'electrophilic-addition' },
+      { p: 'b', start: 'CC=C1CCCC1', startName: 'ethylidenecyclopentane', reagents: ['H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>O'], target: 'CCC1(O)CCCC1', targetName: '1-ethylcyclopentan-1-ol',
+        options: [['H<sup>+</sup> adds to the CH carbon → 3° cation on the ring carbon → H<sub>2</sub>O attacks → loses H<sup>+</sup>'], ['H<sup>+</sup> adds to the ring carbon → 2° cation → H<sub>2</sub>O attacks'], ['Water adds first, then H<sup>+</sup>'], ['Concerted syn addition of H and OH']], answer: 0,
+        why: 'Acid-catalyzed hydration: protonation gives the most stable (3°) carbocation, water traps it, deprotonation gives the alcohol.', source: 'electrophilic-addition', practice: 'wade-8-56b' },
+      { p: 'c', start: 'CC(C)C=C', startName: '3-methylbut-1-ene', reagents: ['HBr'], target: 'CC(Br)C(C)C.CCC(C)(C)Br', targetName: '2-bromo-3-methylbutane + 2-bromo-2-methylbutane',
+        options: [['2° cation forms; Br<sup>−</sup> traps some of it, the rest does a 1,2-hydride shift to a 3° cation first'], ['Two different alkenes form first'], ['Radical chain with Br•'], ['Bromonium ion opened at either carbon']], answer: 0,
+        why: 'The first cation is 2°; a hydride shift makes it 3°. Trapping before and after the shift gives the two products.', source: 'electrophilic-addition', practice: 'hydride-shift' },
+      { p: 'd', start: 'C=Cc1ccccc1', startName: 'styrene', reagents: ['CHBr<sub>3</sub>', 'NaOH'], target: 'BrC1(Br)CC1c1ccccc1', targetName: '1,1-dibromo-2-phenylcyclopropane',
+        options: [['Base removes H<sup>+</sup> from CHBr<sub>3</sub>; CBr<sub>3</sub><sup>−</sup> loses Br<sup>−</sup> → :CBr<sub>2</sub>, which adds to C=C in one step'], ['Br<sub>2</sub> adds, then ring closure'], ['Radical chain with •CBr<sub>3</sub>'], ['Carbocation from styrene + CBr<sub>3</sub><sup>−</sup>']], answer: 0,
+        why: 'Alpha elimination makes dibromocarbene; carbenes add to alkenes in one concerted step (syn).', source: 'syn-addition' },
+      { p: 'e', start: 'BrC1=CCCC1', startName: '1-bromocyclopentene', reagents: ['HCl', 'CH<sub>3</sub>CH<sub>2</sub>OH'], target: 'ClC1(Br)CCCC1.CCOC1(Br)CCCC1', targetName: '1-bromo-1-chloro- + 1-bromo-1-ethoxycyclopentane',
+        options: [['H<sup>+</sup> adds to the CH carbon; the cation on C–Br is stabilized by a Br lone pair; Cl<sup>−</sup> or EtOH attacks it'], ['H<sup>+</sup> adds to the C–Br carbon; Cl<sup>−</sup> attacks the CH carbon'], ['Bromonium ion opened by Cl<sup>−</sup> or EtOH'], ['S<sub>N</sub>2 on the vinyl bromide']], answer: 0,
+        why: 'Same idea as Problem 8-2(b): the halogen lone pair stabilizes the cation on its own carbon (resonance). Both nucleophiles present (Cl<sup>−</sup>, ethanol) trap it.', source: 'electrophilic-addition', practice: 'wade-8-2b' },
+      { p: 'f', start: 'CCC1OC1CC', startName: 'trans-3,4-epoxyhexane', reagents: ['H<sup>+</sup>, H<sub>2</sub>O'], target: 'CCC(O)C(O)CC', targetName: 'meso-hexane-3,4-diol', targetTag: 'meso',
+        options: [['Protonate the epoxide O; water attacks one carbon from the back side (inversion); lose H<sup>+</sup> → anti opening'], ['Water attacks the neutral epoxide from the front side (retention)'], ['Ring opens to a free carbocation first, then water adds to either face'], ['Syn addition of two OH (like OsO<sub>4</sub>)']], answer: 0,
+        why: 'Back-side attack inverts one carbon. Inverting one center of a trans epoxide gives the meso diol (H and OH on the same side in the Fischer projection).', source: 'anti-addition', practice: 'wade-8-33' },
+      { p: 'g', start: 'C1CCC2OC2C1', startName: 'cyclohexene oxide', reagents: ['H<sup>+</sup>', 'CH<sub>3</sub>OH'], target: 'COC1CCCCC1O', targetName: 'trans-2-methoxycyclohexanol', targetTag: 'trans',
+        options: [['Protonate the epoxide; CH<sub>3</sub>OH attacks from the back side; lose H<sup>+</sup>'], ['CH<sub>3</sub>O<sup>−</sup> attacks the neutral epoxide from the front'], ['Carbocation, then methanol from the same face as OH'], ['Radical opening of the epoxide']], answer: 0,
+        why: 'Acid-catalyzed opening is a back-side (S<sub>N</sub>2-like) attack → OH and OCH<sub>3</sub> end up trans.', source: 'anti-addition', practice: 'wade-8-33' },
+      { p: 'h', start: 'C=Cc1ccccc1', startName: 'styrene', reagents: ['H<sup>+</sup> (catalyst)'], target: 'CC(C=Cc1ccccc1)c1ccccc1', targetName: '1,3-diphenylbut-1-ene (dimer)',
+        options: [['H<sup>+</sup> → benzylic cation; a second styrene π bond attacks it → new benzylic cation → loses H<sup>+</sup>'], ['Two styrenes join by a radical chain'], ['A carbene inserts into C–H'], ['Concerted [2+2] then ring opening']], answer: 0,
+        why: 'This is the first step of cationic polymerization: the cation adds to another alkene, then loses H<sup>+</sup> to give the alkene product.', source: 'polymerization-metathesis', practice: 'wade-8-38a' }
+    ] });
+})();
