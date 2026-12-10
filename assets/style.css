@@ -1616,3 +1616,5 @@ body.side-menu-open .side-menu-backdrop { opacity: 1; pointer-events: auto; }
 .ag-controls .ag-next:hover { color: #FFFFFF; filter: brightness(1.1); }
 .ag-help { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.8rem; }
 @media (max-width: 760px) { .ag-wrap { grid-template-columns: 1fr; } .ag-list { flex-direction: row; overflow-x: auto; } .ag-group { min-width: 200px; } }
+
+.ag-ask { margin-bottom: 0.5rem; padding: 0.55rem 0.8rem; border-radius: 8px; background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; font-size: 0.9rem; }

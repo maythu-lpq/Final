@@ -10,11 +10,13 @@
   const ORDER = [
     ['Ch 6–7 · Substitution & Elimination', ['sn2', 'sn1', 'e2', 'e1']],
     ['Ch 8 · Reactions of Alkenes', ['electrophilic-addition', 'hcl-markovnikov', 'syn-addition', 'anti-addition', 'halohydrin', 'oxidative-cleavage', 'polymerization-metathesis']],
+    ['📘 Textbook Problems (Wade Ch 8)', ['wade-8-2b', 'wade-8-5', 'wade-8-7a', 'wade-sp8-5', 'wade-8-33', 'wade-8-38a']],
     ['Challenge', ['hydride-shift']]
   ];
   const NAMES = { sn2: 'S<sub>N</sub>2', sn1: 'S<sub>N</sub>1', e2: 'E2', e1: 'E1', 'electrophilic-addition': 'HBr + propene', 'syn-addition': 'Hydroboration',
     'anti-addition': 'Br<sub>2</sub> + cyclopentene', 'oxidative-cleavage': 'Ozonolysis', 'polymerization-metathesis': 'Olefin metathesis',
-    'hcl-markovnikov': 'HCl + 2-methylpropene', halohydrin: 'Halohydrin (Br<sub>2</sub>, H<sub>2</sub>O)', 'hydride-shift': 'HBr + 3-methylbut-1-ene (hydride shift)' };
+    'hcl-markovnikov': 'HCl + 2-methylpropene', halohydrin: 'Halohydrin (Br<sub>2</sub>, H<sub>2</sub>O)', 'hydride-shift': 'HBr + 3-methylbut-1-ene (hydride shift)',
+    'wade-8-2b': 'Problem 8-2(b)', 'wade-8-5': 'Problem 8-5', 'wade-8-7a': 'Problem 8-7(a)', 'wade-sp8-5': 'Solved Problem 8-5', 'wade-8-33': 'Problem 8-33', 'wade-8-38a': 'Problem 8-38(a)' };
   const SAVE = 'ochem_arrow_game';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const SUB = s => esc(s).replace(/([A-Za-z\)])(\d+)/g, (m, a, d) => `${a}<tspan baseline-shift="sub" font-size="70%">${d}</tspan>`);
@@ -122,7 +124,8 @@
       $('.ag-feedback').className = 'ag-feedback ok'; $('.ag-feedback').innerHTML = f.caption;
       $('.ag-next').hidden = false; $('.ag-next').textContent = 'Next step ▶'; $('.ag-hint').disabled = true; $('.ag-show').disabled = true;
     } else {
-      $('.ag-task').innerHTML = `✏️ Draw <b>${n}</b> curved arrow${n > 1 ? 's' : ''} for this step. Start where the electrons are (lone pair or bond), end where they go.`;
+      $('.ag-task').innerHTML = (P.scene.ask ? `<div class="ag-ask">📘 <b>${P.scene.title}</b> (Wade, Ch 8): ${P.scene.ask}</div>` : '') +
+        `✏️ Draw <b>${n}</b> curved arrow${n > 1 ? 's' : ''} for this step. Start where the electrons are (lone pair or bond), end where they go.`;
       $('.ag-feedback').className = 'ag-feedback'; $('.ag-feedback').innerHTML = '';
       $('.ag-next').hidden = true; $('.ag-hint').disabled = false; $('.ag-show').disabled = false;
     }

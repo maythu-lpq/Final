@@ -22,6 +22,8 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
   glows yellow, the attacked atom gets a red ring, curved arrows draw one by one, then bonds break/form. Every new mechanism page needs a scene.
 - `pages/arrow-game.html` + `assets/arrow-game.js` + `assets/arrow-game-data.js`: Arrow-Pushing Game. Students draw each step's
   curved arrows (drag or tap-tap); problems = every `mech2d` scene + extra practice problems. Add new mechanisms to its ORDER list.
+  Textbook problems (Wade Ch 8, "propose a mechanism") cite only the problem number and the reaction, in our own words and drawings —
+  never copy the textbook's problem text or figures (the repo is public).
 - `tools/llm-proxy-worker.js`: optional server proxy for the AI Tutor (keeps the API key off the site).
 
 ## 3. LLM Wiki & Q&A Rules
