@@ -150,7 +150,76 @@
           subs: { H1a: ['C1', 0, 0.93, -0.55], H1b: ['C1', 0, -0.93, -0.55], H2a: ['C2', 0, 0.93, -0.55], H2b: ['C2', 0, -0.93, -0.55], Ha: ['Ca', 0, 0.93, 0.55], R: ['Ca', 0, -1.15, 0.65] },
           bonds: [['M', 'C1', 2], ['Ca', 'C2', 2], ['Ca', 'Ha'], ['Ca', 'R'], ['C1', 'H1a'], ['C1', 'H1b'], ['C2', 'H2a'], ['C2', 'H2b']] }
       ]
-    }
+    },
+
+    /* 6. Ch 9 — acetylide formation + SN2 alkylation (propyne → but-2-yne) */
+    'alkynes': {
+      title: 'Propyne → acetylide → but-2-yne', size: 10.5,
+      el: { Cm: 'C', C1: 'C', C2: 'C', Ht: 'H', Hm1: 'H', Hm2: 'H', Hm3: 'H', N: 'N', Hn1: 'H', Hn2: 'H',
+            Cx: 'C', Hx1: 'H', Hx2: 'H', Hx3: 'H', Br: 'Br' },
+      legend: [['C', 'carbon'], ['H', 'hydrogen'], ['N', 'nitrogen (⁻NH₂)'], ['Br', 'bromine']],
+      frames: [
+        { caption: 'Propyne (CH<sub>3</sub>–C≡C–H) is <b>linear</b> at the sp carbons. The amide ion <b>⁻NH<sub>2</sub></b> takes the acidic H (pKa 25); the C–H electrons stay on carbon.',
+          atoms: { Cm: [-2.66, 0, 0], C1: [-1.2, 0, 0], C2: [0, 0, 0], Ht: [1.06, 0, 0], N: [2.7, 0, 0],
+                   Cx: [3.4, 0.2, 2.6], Br: [5.3, 0.2, 2.6] },
+          subs: { Hm1: ['Cm', -0.36, 0.95, 0], Hm2: ['Cm', -0.36, -0.48, 0.82], Hm3: ['Cm', -0.36, -0.48, -0.82],
+                  Hn1: ['N', 0.4, 0.93, 0], Hn2: ['N', 0.4, -0.47, 0.81],
+                  Hx1: ['Cx', -0.36, 0.95, 0], Hx2: ['Cx', -0.36, -0.48, 0.82], Hx3: ['Cx', -0.36, -0.48, -0.82] },
+          bonds: [['Cm', 'C1'], ['C1', 'C2', 3], ['C2', 'Ht'], ['Cm', 'Hm1'], ['Cm', 'Hm2'], ['Cm', 'Hm3'], ['N', 'Hn1'], ['N', 'Hn2'],
+                  ['Cx', 'Br'], ['Cx', 'Hx1'], ['Cx', 'Hx2'], ['Cx', 'Hx3']],
+          labels: { N: '−' }, hide: ['Cx', 'Hx1', 'Hx2', 'Hx3', 'Br'],
+          arrows: [['N', 'Ht'], ['C2-Ht', 'C2']] },
+        { caption: '<b>Acetylide ion</b>: the lone pair sits in an sp orbital (50% s), so it is fairly stable. NH<sub>3</sub> drifts away. CH<sub>3</sub>Br comes in on the axis; the acetylide attacks C from the <b>back side</b> (S<sub>N</sub>2) as Br leaves.',
+          atoms: { Cm: [-2.66, 0, 0], C1: [-1.2, 0, 0], C2: [0, 0, 0], N: [2.6, -1.6, -2.4], Ht: [1.85, -1.1, -2.0],
+                   Cx: [2.3, 0, 0], Br: [4.25, 0, 0] },
+          subs: { Hm1: ['Cm', -0.36, 0.95, 0], Hm2: ['Cm', -0.36, -0.48, 0.82], Hm3: ['Cm', -0.36, -0.48, -0.82],
+                  Hn1: ['N', 0.4, 0.93, 0], Hn2: ['N', 0.4, -0.47, 0.81],
+                  Hx1: ['Cx', -0.36, 0.95, 0], Hx2: ['Cx', -0.36, -0.48, 0.82], Hx3: ['Cx', -0.36, -0.48, -0.82] },
+          bonds: [['Cm', 'C1'], ['C1', 'C2', 3], ['Cm', 'Hm1'], ['Cm', 'Hm2'], ['Cm', 'Hm3'], ['N', 'Ht'], ['N', 'Hn1'], ['N', 'Hn2'],
+                  ['Cx', 'Br'], ['Cx', 'Hx1'], ['Cx', 'Hx2'], ['Cx', 'Hx3']],
+          labels: { C2: '−' },
+          arrows: [['C2', 'Cx'], ['Cx-Br', 'Br']] },
+        { caption: '<b>But-2-yne</b>: a new C–C bond. The CH<sub>3</sub> group flipped like an umbrella (inversion), and Br<sup>−</sup> left. Only methyl and 1° halides work — 2°/3° halides give E2.',
+          atoms: { Cm: [-2.66, 0, 0], C1: [-1.2, 0, 0], C2: [0, 0, 0], N: [2.6, -1.8, -2.6], Ht: [1.85, -1.3, -2.2],
+                   Cx: [1.46, 0, 0], Br: [4.6, 0.3, 0.6] },
+          subs: { Hm1: ['Cm', -0.36, 0.95, 0], Hm2: ['Cm', -0.36, -0.48, 0.82], Hm3: ['Cm', -0.36, -0.48, -0.82],
+                  Hn1: ['N', 0.4, 0.93, 0], Hn2: ['N', 0.4, -0.47, 0.81],
+                  Hx1: ['Cx', 0.36, 0.95, 0], Hx2: ['Cx', 0.36, -0.48, 0.82], Hx3: ['Cx', 0.36, -0.48, -0.82] },
+          bonds: [['Cm', 'C1'], ['C1', 'C2', 3], ['C2', 'Cx'], ['Cm', 'Hm1'], ['Cm', 'Hm2'], ['Cm', 'Hm3'], ['N', 'Ht'], ['N', 'Hn1'], ['N', 'Hn2'],
+                  ['Cx', 'Hx1'], ['Cx', 'Hx2'], ['Cx', 'Hx3']],
+          labels: { Br: '−' } }
+      ]
+    },
+
+    /* 7. Ch 10 — Grignard + acetone → tert-butyl alcohol */
+    'alcohols': {
+      title: 'CH₃MgBr + acetone → tert-butyl alcohol', size: 10,
+      el: { Cc: 'C', O: 'O', Ma: 'Me', Mb: 'Me', Cg: 'Me', Mg: 'Mg', Br: 'Br', Hp: 'H', Ow: 'O', Hw1: 'H', Hw2: 'H' },
+      tags: { Ma: 'CH₃', Mb: 'CH₃', Cg: 'CH₃' },
+      legend: [['C', 'carbonyl carbon'], ['Me', 'CH₃ group'], ['O', 'oxygen'], ['Mg', 'magnesium'], ['Br', 'bromine'], ['H', 'hydrogen']],
+      frames: [
+        { caption: 'Acetone is <b>flat</b> at the C=O (sp<sup>2</sup>); the carbonyl C is δ+. In CH<sub>3</sub>–MgBr the carbon is δ− (Mg is more electropositive), so it acts like a carbanion. It attacks the C=O carbon from one face of the flat carbonyl.',
+          atoms: { Cc: [0, 0, 0], O: [0, 0, 1.22], Ma: [-0.9, -0.95, -0.75], Mb: [0.9, 0.95, -0.75], Cg: [1.85, -1.85, 0.2], Mg: [3.2, -3.2, 0.5], Br: [4.3, -4.3, 1.1],
+                   Ow: [0.9, -0.2, 3.7], Hp: [0.4, 0, 2.9] },
+          subs: { Hw1: ['Ow', -0.9, 0.2, 0.3], Hw2: ['Ow', 0.2, 0.9, 0.3] },
+          bonds: [['Cc', 'O', 2], ['Cc', 'Ma'], ['Cc', 'Mb'], ['Cg', 'Mg'], ['Mg', 'Br'], ['Ow', 'Hp'], ['Ow', 'Hw1'], ['Ow', 'Hw2']],
+          hide: ['Ow', 'Hp', 'Hw1', 'Hw2'],
+          arrows: [['Cg-Mg', 'Cc'], ['Cc-O', 'O']] },
+        { caption: '<b>Magnesium alkoxide</b>: the new C–C bond makes the carbon tetrahedral (sp<sup>3</sup>); O carries the − charge, held by <sup>+</sup>MgBr. Now acid work-up (H<sub>3</sub>O<sup>+</sup>) is added — a <b>separate step</b>.',
+          atoms: { Cc: [0, 0, 0], O: [-0.35, 0.35, 1.3], Ma: [-1.25, -0.6, -0.6], Mb: [0.55, 1.3, -0.6], Cg: [1.08, -1.08, 0.1], Mg: [-1.6, 0.4, 2.7], Br: [-3.0, 0.2, 3.4],
+                   Ow: [0.9, -0.2, 3.7], Hp: [0.4, 0, 2.9] },
+          subs: { Hw1: ['Ow', -0.85, 0.3, 0.4], Hw2: ['Ow', 0.85, 0.3, 0.4] },
+          bonds: [['Cc', 'O'], ['Cc', 'Ma'], ['Cc', 'Mb'], ['Cc', 'Cg'], ['O', 'Mg', 1, 'partial'], ['Mg', 'Br'], ['Ow', 'Hp'], ['Ow', 'Hw1'], ['Ow', 'Hw2']],
+          labels: { O: '−', Mg: '+', Ow: '+' },
+          arrows: [['O', 'Hp'], ['Hp-Ow', 'Ow']] },
+        { caption: '<b>tert-Butyl alcohol</b> (2-methylpropan-2-ol), a 3° alcohol: three CH<sub>3</sub> groups on the carbinol carbon — two from acetone, one from the Grignard reagent.',
+          atoms: { Cc: [0, 0, 0], O: [-0.35, 0.35, 1.3], Ma: [-1.25, -0.6, -0.6], Mb: [0.55, 1.3, -0.6], Cg: [1.08, -1.08, 0.1], Mg: [-2.5, 0.5, 2.4], Br: [-3.7, 0.4, 3.3],
+                   Ow: [1.5, -0.4, 3.5], Hp: [0.15, 0.15, 2.15] },
+          subs: { Hw1: ['Ow', -0.85, 0.3, 0.4], Hw2: ['Ow', 0.85, 0.3, 0.4] },
+          bonds: [['Cc', 'O'], ['Cc', 'Ma'], ['Cc', 'Mb'], ['Cc', 'Cg'], ['O', 'Hp'], ['Ow', 'Hw1'], ['Ow', 'Hw2']],
+          labels: { Mg: '+', Br: '−' } }
+      ]
+    },
   };
   void down;
 })();

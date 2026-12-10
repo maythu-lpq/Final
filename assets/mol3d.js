@@ -15,6 +15,8 @@
     M:  { r: 0.66, c: '#0D9488', e: '#134E4A' },
     R:  { r: 0.48, c: '#8B5CF6', e: '#4C1D95' },
     S:  { r: 0.50, c: '#FACC15', e: '#A16207' },
+    N:  { r: 0.40, c: '#3B82F6', e: '#1E3A8A' },
+    Mg: { r: 0.60, c: '#22C55E', e: '#166534' },
     Me: { r: 0.50, c: '#94A3B8', e: '#334155' },
     Et: { r: 0.54, c: '#A78BFA', e: '#5B21B6' },
     Pr: { r: 0.54, c: '#34D399', e: '#065F46' }
@@ -252,7 +254,7 @@
       ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = w * 0.4; ctx.stroke();
     };
     if (dashed) ctx.setLineDash([5, 6]);
-    if (order === 2) { line(-w * 0.75); line(w * 0.75); } else line(0);
+    if (order === 2) { line(-w * 0.75); line(w * 0.75); } else if (order === 3) { line(-w * 1.3); line(0); line(w * 1.3); } else line(0);
     ctx.setLineDash([]); ctx.globalAlpha = 1;
   };
 

@@ -1,7 +1,7 @@
 # Project Name: Organic Chemistry Reaction Mechanism LLM Wiki & Learning Hub
 
 ## 1. Project Purpose
-This project aims to build a personalized **LLM Wiki Knowledge Base** and **Interactive Web Guide** covering the four core Organic Chemistry reaction mechanisms (**SN1, SN2, E1, and E2**; Wade Ch 5–7) and the **Reactions of Alkenes** (Wade Ch 8: electrophilic addition, syn addition, anti addition, oxidative cleavage, polymerization & metathesis). 
+This project aims to build a personalized **LLM Wiki Knowledge Base** and **Interactive Web Guide** covering the four core Organic Chemistry reaction mechanisms (**SN1, SN2, E1, and E2**; Wade Ch 5–7) and the **Reactions of Alkenes** (Wade Ch 8: electrophilic addition, syn addition, anti addition, oxidative cleavage, polymerization & metathesis), plus **Alkynes** (Wade Ch 9) and **Structure & Synthesis of Alcohols** (Wade Ch 10). 
 The AI agent must extract knowledge from raw textbook PDFs (including both text and visual reaction diagrams), organize it into structured Markdown notes, and generate consistent, well-formatted web pages for studying and Q&A.
 
 ## 2. Directory Structure & Naming Rules
@@ -13,8 +13,9 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
   - `wiki/sources.md`: Source log (file name, topic, which wiki pages it feeds).
   - `wiki/sn1.md`, `wiki/sn2.md`, `wiki/e1.md`, `wiki/e2.md`: Individual mechanism notes (filenames must be strictly lowercase).
   - `wiki/electrophilic-addition.md`, `wiki/syn-addition.md`, `wiki/anti-addition.md`, `wiki/oxidative-cleavage.md`, `wiki/polymerization-metathesis.md`: Chapter 8 alkene reaction notes (from `raw/ch 8.pdf`).
+  - `wiki/alkynes.md` (from `raw/ch 9.pdf`) and `wiki/alcohols.md` (from `raw/ch 10.pdf`). `raw/ch 11.pdf` is not ingested yet.
 - `index.html`: Main landing page displaying all mechanism cards and a comprehensive comparison table.
-- `pages/`: Contains individual HTML learning pages for each mechanism (`pages/sn1.html`, `pages/sn2.html`, `pages/e1.html`, `pages/e2.html`, plus one page per Chapter 8 wiki note with the same file name).
+- `pages/`: Contains individual HTML learning pages for each mechanism (`pages/sn1.html`, `pages/sn2.html`, `pages/e1.html`, `pages/e2.html`, plus one page per Chapter 8–10 wiki note with the same file name).
 - `slides/`: Contains teaching slide materials (`slides/outline.md`, `slides/content.json`, `slides/index.html`).
 - `logs/`: Contains execution and run logs (`logs/slides-run-log.md`).
 - `assets/mol3d.js` + `assets/mol3d-data.js`: 3D animated ball-and-stick models (keyframes + moving electron pairs) on every mechanism page.
@@ -30,7 +31,7 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
   Set modes: default "product" (structure choices), "reagent" (synthesis: show start → target, choose reagent text),
   "mechanism" (show start → product, choose the mechanism description). Multistep problems = consecutive parts.
   Sets so far: 8-46, 8-47, 8-50 (h skipped), 8-52, 8-55(b), 8-56; Ch 9: 9-33 (i skipped), 9-34, 9-36.
-  Ch 9 is not ingested into wiki/ yet, so its parts use source: null and show "Not in the wiki yet" (Section 3.3).
+  Ch 9 parts cite wiki/alkynes.md. A part with source: null shows "Not in the wiki yet" (Section 3.3).
   Check every SMILES with RDKit before publishing. Same copyright rule: problem numbers + reactions only, own words.
 - `tools/llm-proxy-worker.js`: optional server proxy for the AI Tutor (keeps the API key off the site).
 
@@ -52,7 +53,7 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
    - Every mechanism page (`pages/*.html`) must include clean **Inline SVG** diagrams illustrating the reaction mechanism (with curved arrows) and a reaction coordinate energy diagram (labeling Transition States and Intermediates).
 3. **Consistent Navigation**: Every page in `pages/*.html` must feature a top navigation bar linking back to `../index.html` and switching between all mechanisms.
    `assets/nav.js` turns that bar into one ☰ Menu button with a side menu grouped by topic (Substitution & Elimination,
-   Reactions of Alkenes, Study Tools); a group opens on click. Add every new page to the GROUPS list in `assets/nav.js`.
+   Reactions of Alkenes, Alkynes & Alcohols, Study Tools); a group opens on click. Add every new page to the GROUPS list in `assets/nav.js`.
 
 ## 5. Workflow for Adding New Content
 Whenever new textbook chapters or reaction mechanisms (e.g., Addition Reactions) are added to `raw/`, the AI must automatically execute:
@@ -76,6 +77,7 @@ Whenever new textbook chapters or reaction mechanisms (e.g., Addition Reactions)
 ## 8. Chatbot Rules
 - Chatbot page: `pages/chat.html`, using `assets/chat.js`.
 - Mode A (default): Load all `wiki/*.md` files via fetch, split by `##` headings into chunks, rank chunks by keyword match with the user's question, and display the best 1-3 chunks as the answer.
+- Search tokens turn subscript digits into normal digits (NaBH₄ = nabh4), and a mechanism the student names (SN1/SN2/E1/E2) wins ties.
 - Every answer must cite its source file (e.g. "Source: wiki/sn2.md › Stereochemistry"). Link the citation to the matching `pages/*.html`.
 - Answer ONLY what was asked: chunks are `##` sections split further into `###` sub-sections; show the single best passage
   (two for a comparison), trim mixed sections to the lines about the topic, and fold other mentions under "More about this in the wiki".

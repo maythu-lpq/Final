@@ -236,11 +236,11 @@ window.STUDY_PROBLEMS = [
     ] });
 })();
 
-/* ---------- Ch 9 (Alkynes) study problems — not in the wiki yet (source: null) ---------- */
+/* ---------- Ch 9 (Alkynes) study problems — source: wiki/alkynes.md ---------- */
 (function () {
   const BY = 'CCC#C';
-  const b = (p, reag, opts, why, inter) => ({ p, start: BY, startName: 'but-1-yne', reagents: reag, options: opts, answer: 0, intermediate: inter || '', why, source: null });
-  const ac = (p, partner, partnerName, opts, why, inter) => ({ p, start: 'CCC#[C-].[Na+]', startName: 'sodium but-1-ynide + ' + partnerName, reagents: [partnerName, partner === '' ? '' : 'then H<sub>3</sub>O<sup>+</sup> work-up'].filter(Boolean), options: opts, answer: 0, intermediate: inter || '', why, source: null });
+  const b = (p, reag, opts, why, inter) => ({ p, start: BY, startName: 'but-1-yne', reagents: reag, options: opts, answer: 0, intermediate: inter || '', why, source: 'alkynes' });
+  const ac = (p, partner, partnerName, opts, why, inter) => ({ p, start: 'CCC#[C-].[Na+]', startName: 'sodium but-1-ynide + ' + partnerName, reagents: [partnerName, partner === '' ? '' : 'then H<sub>3</sub>O<sup>+</sup> work-up'].filter(Boolean), options: opts, answer: 0, intermediate: inter || '', why, source: 'alkynes' });
 
   window.STUDY_PROBLEMS.push(
   { id: '9-33', title: 'Problem 9-33', chapter: 'Ch 9',
@@ -275,34 +275,34 @@ window.STUDY_PROBLEMS = [
     parts: [
       { p: 'a', start: 'CCC(C)(Br)Br', startName: '2,2-dibromobutane', target: 'CCC#C', targetName: 'but-1-yne',
         options: [['NaNH<sub>2</sub> (excess), 150 °C; then H<sub>2</sub>O'], ['KOH, 200 °C'], ['H<sub>2</sub>, Lindlar'], ['Na, NH<sub>3</sub>(l)']], answer: 0,
-        why: 'Double dehydrohalogenation. With NaNH<sub>2</sub> the terminal alkyne is trapped as its acetylide salt (it is acidic), so the terminal isomer wins; water then reprotonates it.', source: null },
+        why: 'Double dehydrohalogenation. With NaNH<sub>2</sub> the terminal alkyne is trapped as its acetylide salt (it is acidic), so the terminal isomer wins; water then reprotonates it.', source: 'alkynes' },
       { p: 'b', start: 'CCC(C)(Br)Br', startName: '2,2-dibromobutane', target: 'CC#CC', targetName: 'but-2-yne',
         options: [['KOH (fused or alcoholic), 200 °C'], ['NaNH<sub>2</sub> (excess), 150 °C; then H<sub>2</sub>O'], ['H<sub>2</sub>SO<sub>4</sub>, HgSO<sub>4</sub>'], ['Br<sub>2</sub>']], answer: 0,
-        why: 'Hot KOH removes 2 HBr and lets the triple bond move to the more stable INTERNAL position.', source: null },
+        why: 'Hot KOH removes 2 HBr and lets the triple bond move to the more stable INTERNAL position.', source: 'alkynes' },
       { p: 'c', start: 'CCC#C', startName: 'but-1-yne', target: 'CCC#CCCCC', targetName: 'oct-3-yne',
         options: [['(1) NaNH<sub>2</sub> (2) CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>Br'], ['(1) NaNH<sub>2</sub> (2) (CH<sub>3</sub>)<sub>3</sub>CBr'], ['CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>Br, AlCl<sub>3</sub>'], ['(1) NaNH<sub>2</sub> (2) butanal']], answer: 0,
-        why: 'Make the acetylide, then alkylate it by S<sub>N</sub>2 with a PRIMARY halide (a 3° halide would give E2 instead).', source: null },
+        why: 'Make the acetylide, then alkylate it by S<sub>N</sub>2 with a PRIMARY halide (a 3° halide would give E2 instead).', source: 'alkynes' },
       { p: 'd', start: 'CC=CCCC', startName: 'trans-hex-2-ene', target: 'CC#CCCC', targetName: 'hex-2-yne',
         options: [['(1) Br<sub>2</sub> (2) KOH, 200 °C'], ['(1) Br<sub>2</sub> (2) H<sub>2</sub>O'], ['NaNH<sub>2</sub>'], ['(1) HBr (2) KOH']], answer: 0,
-        why: 'Add Br<sub>2</sub> to get the vicinal dibromide, then remove 2 HBr with hot KOH (internal alkyne stays internal).', source: null },
+        why: 'Add Br<sub>2</sub> to get the vicinal dibromide, then remove 2 HBr with hot KOH (internal alkyne stays internal).', source: 'alkynes' },
       { p: 'e', start: 'CCCCC(C)(Br)Br', startName: '2,2-dibromohexane', target: 'CCCCC#C', targetName: 'hex-1-yne',
         options: [['NaNH<sub>2</sub> (excess), 150 °C; then H<sub>2</sub>O'], ['KOH, 200 °C'], ['Zn, CH<sub>3</sub>COOH'], ['H<sub>2</sub>O, heat']], answer: 0,
-        why: 'Same as part (a): NaNH<sub>2</sub> gives the terminal alkyne via its acetylide salt.', source: null },
+        why: 'Same as part (a): NaNH<sub>2</sub> gives the terminal alkyne via its acetylide salt.', source: 'alkynes' },
       { p: 'f', start: 'C1CCCCC#CCCC1', startName: 'cyclodecyne', target: 'C1CCCCC=CCCC1', targetName: 'cis-cyclodecene', targetTag: 'cis',
         options: [['H<sub>2</sub>, Pd/BaSO<sub>4</sub>, quinoline (Lindlar)'], ['Na, NH<sub>3</sub>(l)'], ['H<sub>2</sub> (excess), Pt'], ['Sia<sub>2</sub>BH, then H<sub>2</sub>O<sub>2</sub>']], answer: 0,
-        why: 'Lindlar hydrogenation adds one H<sub>2</sub> syn → cis alkene.', source: null },
+        why: 'Lindlar hydrogenation adds one H<sub>2</sub> syn → cis alkene.', source: 'alkynes' },
       { p: 'g', start: 'C1CCCCC#CCCC1', startName: 'cyclodecyne', target: 'C1CCCCC=CCCC1', targetName: 'trans-cyclodecene', targetTag: 'trans',
         options: [['Na, NH<sub>3</sub>(l)'], ['H<sub>2</sub>, Lindlar catalyst'], ['H<sub>2</sub>, Pt'], ['HBr, ROOR']], answer: 0,
-        why: 'Dissolving-metal reduction adds the two H atoms anti (through a radical anion) → trans alkene.', source: null },
+        why: 'Dissolving-metal reduction adds the two H atoms anti (through a radical anion) → trans alkene.', source: 'alkynes' },
       { p: 'h', start: 'CCCCC#C', startName: 'hex-1-yne', target: 'CCCCC(C)=O', targetName: 'hexan-2-one',
         options: [['H<sub>2</sub>SO<sub>4</sub>, HgSO<sub>4</sub>, H<sub>2</sub>O'], ['(1) Sia<sub>2</sub>BH (2) H<sub>2</sub>O<sub>2</sub>, <sup>−</sup>OH'], ['KMnO<sub>4</sub>, warm'], ['O<sub>3</sub>, then H<sub>2</sub>O']], answer: 0,
-        why: 'Markovnikov hydration (Hg<sup>2+</sup>) → enol → methyl ketone.', source: null },
+        why: 'Markovnikov hydration (Hg<sup>2+</sup>) → enol → methyl ketone.', source: 'alkynes' },
       { p: 'i', start: 'CCCCC#C', startName: 'hex-1-yne', target: 'CCCCCC=O', targetName: 'hexanal',
         options: [['(1) Sia<sub>2</sub>BH (2) H<sub>2</sub>O<sub>2</sub>, <sup>−</sup>OH'], ['H<sub>2</sub>SO<sub>4</sub>, HgSO<sub>4</sub>, H<sub>2</sub>O'], ['(1) BH<sub>3</sub>·THF (excess) (2) H<sub>2</sub>O<sub>2</sub>'], ['O<sub>3</sub>, then (CH<sub>3</sub>)<sub>2</sub>S']], answer: 0,
-        why: 'Anti-Markovnikov hydration with the bulky Sia<sub>2</sub>BH (adds only once) → enol → aldehyde.', source: null },
+        why: 'Anti-Markovnikov hydration with the bulky Sia<sub>2</sub>BH (adds only once) → enol → aldehyde.', source: 'alkynes' },
       { p: 'j', start: 'CC=CCCC', startName: 'trans-hex-2-ene', target: 'CC=CCCC', targetName: 'cis-hex-2-ene', targetTag: 'cis',
         options: [['(1) Br<sub>2</sub> (2) KOH, 200 °C (3) H<sub>2</sub>, Lindlar'], ['(1) Br<sub>2</sub> (2) KOH, 200 °C (3) Na, NH<sub>3</sub>(l)'], ['H<sub>2</sub>, Lindlar'], ['hν (light) only']], answer: 0,
-        why: 'Go through the alkyne: dibromide → hex-2-yne (part d) → Lindlar gives the cis alkene. (Na/NH<sub>3</sub> would give trans again.)', source: null }
+        why: 'Go through the alkyne: dibromide → hex-2-yne (part d) → Lindlar gives the cis alkene. (Na/NH<sub>3</sub> would give trans again.)', source: 'alkynes' }
     ] },
 
   { id: '9-36', title: 'Problem 9-36', chapter: 'Ch 9',

@@ -17,6 +17,8 @@
 | Anti Addition | Alkene Addition (opposite faces) | [Anti Addition — Halogens, Halohydrins, Epoxides](anti-addition.md) |
 | Oxidative Cleavage | Alkene Oxidation (C=C broken) | [Oxidative Cleavage — KMnO₄ and Ozonolysis](oxidative-cleavage.md) |
 | Polymerization & Olefin Metathesis | Chain Growth / Alkylidene Exchange | [Polymerization & Olefin Metathesis](polymerization-metathesis.md) |
+| Alkynes | Acetylides, Additions, Reductions, Hydration (Ch 9) | [Alkynes — Acidity, Acetylide Synthesis, Additions, Oxidation](alkynes.md) |
+| Alcohols | Grignard Synthesis, Carbonyl Reduction, Thiols (Ch 10) | [Alcohols — Structure, Acidity, Grignard Synthesis, Carbonyl Reduction](alcohols.md) |
 
 ---
 
@@ -84,6 +86,31 @@ Alkenes form **addition polymers** by cationic, radical, or anionic chain reacti
 | KMnO₄ cleavage | warm/acidic KMnO₄ | — | — | No | [oxidative-cleavage](oxidative-cleavage.md) |
 | Polymerization | H⁺, ROOR, or base | — | — | — | [polymerization-metathesis](polymerization-metathesis.md) |
 | Olefin metathesis | Schrock / Grubbs | — | cis + trans | — | [polymerization-metathesis](polymerization-metathesis.md) |
+
+---
+
+## Alkynes and Alcohols (Chapters 9–10)
+
+### Alkynes — Acidity, Acetylide Synthesis, Additions, Oxidation
+Terminal alkynes (pKa ≈ 25) are deprotonated by NaNH₂ to acetylide ions, which make new C–C bonds with 1° halides (S<sub>N</sub>2) or C=O groups. Alkynes add H₂ (Lindlar → cis, Na/NH₃ → trans, Pt → alkane), X₂ and HX (once or twice), and water (HgSO₄ → ketone, Sia₂BH → aldehyde). KMnO₄ and O₃ oxidize or cleave the triple bond. → [alkynes.md](alkynes.md)
+
+### Alcohols — Structure, Acidity, Grignard Synthesis, Carbonyl Reduction
+Alcohols are classified 1°/2°/3°; acidity falls with substitution and rises with electron-withdrawing groups (phenol pKa 10). Grignard (R–MgX) and organolithium reagents add to formaldehyde (1°), aldehydes (2°), ketones (3°), esters (3°, two identical groups) and ethylene oxide (1°, +2 C). NaBH₄ reduces aldehydes/ketones; LiAlH₄ also reduces esters and acids. Thiols (R–SH) are more acidic and oxidize to disulfides. → [alcohols.md](alcohols.md)
+
+### Alkyne & Alcohol Reaction Summary Table
+
+| Reaction | Reagent(s) | Product | Stereo / Orientation | Wiki |
+|---|---|---|---|---|
+| Acetylide formation | NaNH₂ | R–C≡C⁻ | terminal only | [alkynes](alkynes.md) |
+| Acetylide alkylation | R–C≡C⁻ + 1° R′X | internal alkyne | S<sub>N</sub>2 | [alkynes](alkynes.md) |
+| Lindlar reduction | H₂, Pd/BaSO₄, quinoline | cis alkene | syn | [alkynes](alkynes.md) |
+| Dissolving-metal reduction | Na, NH₃(l) | trans alkene | anti | [alkynes](alkynes.md) |
+| Hg²⁺ hydration | H₂SO₄, HgSO₄, H₂O | ketone | Markovnikov | [alkynes](alkynes.md) |
+| Hydroboration of alkyne | Sia₂BH; H₂O₂, ⁻OH | aldehyde | anti-Markovnikov | [alkynes](alkynes.md) |
+| Grignard + aldehyde/ketone | R–MgX; H₃O⁺ | 2° / 3° alcohol | racemic if new stereocenter | [alcohols](alcohols.md) |
+| Grignard + ester | 2 R–MgX; H₃O⁺ | 3° alcohol | two identical R | [alcohols](alcohols.md) |
+| Grignard + ethylene oxide | R–MgX; H₃O⁺ | 1° alcohol (+2 C) | back-side attack | [alcohols](alcohols.md) |
+| Hydride reduction | NaBH₄ or LiAlH₄ | 1° / 2° alcohol | racemic if new stereocenter | [alcohols](alcohols.md) |
 
 ---
 

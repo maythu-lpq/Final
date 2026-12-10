@@ -10,11 +10,12 @@
   const ORDER = [
     ['Ch 6–7 · Substitution & Elimination', ['sn2', 'sn1', 'e2', 'e1']],
     ['Ch 8 · Reactions of Alkenes', ['electrophilic-addition', 'hcl-markovnikov', 'syn-addition', 'anti-addition', 'halohydrin', 'oxidative-cleavage', 'polymerization-metathesis']],
+    ['Ch 9–10 · Alkynes & Alcohols', ['alkynes', 'alcohols']],
     ['📘 Textbook Problems (Wade Ch 8)', ['wade-8-2b', 'wade-8-5', 'wade-8-7a', 'wade-sp8-5', 'wade-8-33', 'wade-8-38a', 'wade-8-56b']],
     ['Challenge', ['hydride-shift']]
   ];
   const NAMES = { sn2: 'S<sub>N</sub>2', sn1: 'S<sub>N</sub>1', e2: 'E2', e1: 'E1', 'electrophilic-addition': 'HBr + propene', 'syn-addition': 'Hydroboration',
-    'anti-addition': 'Br<sub>2</sub> + cyclopentene', 'oxidative-cleavage': 'Ozonolysis', 'polymerization-metathesis': 'Olefin metathesis',
+    'anti-addition': 'Br<sub>2</sub> + cyclopentene', 'oxidative-cleavage': 'Ozonolysis', 'polymerization-metathesis': 'Olefin metathesis', alkynes: 'Acetylide alkylation', alcohols: 'Grignard + acetone',
     'hcl-markovnikov': 'HCl + 2-methylpropene', halohydrin: 'Halohydrin (Br<sub>2</sub>, H<sub>2</sub>O)', 'hydride-shift': 'HBr + 3-methylbut-1-ene (hydride shift)',
     'wade-8-2b': 'Problem 8-2(b)', 'wade-8-5': 'Problem 8-5', 'wade-8-7a': 'Problem 8-7(a)', 'wade-sp8-5': 'Solved Problem 8-5', 'wade-8-33': 'Problem 8-33', 'wade-8-38a': 'Problem 8-38(a)', 'wade-8-56b': 'Problem 8-56(b)' };
   const SAVE = 'ochem_arrow_game';

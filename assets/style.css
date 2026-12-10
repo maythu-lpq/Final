@@ -1672,3 +1672,9 @@ body.side-menu-open .side-menu-backdrop { opacity: 1; pointer-events: auto; }
 .sp-opt-text { flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.7rem; text-align: left; padding: 0.7rem 0.9rem; font-size: 0.92rem; line-height: 1.45; }
 .sp-letter { flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--surface-alt); border: 1px solid var(--border); font-weight: 800; color: var(--primary); }
 .sp-nowiki { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+
+/* Chapter 9–10 cards */
+.mechanism-card.alkyne::before { background: #0F766E; }
+.mechanism-card.alcohol::before { background: #B45309; }
+.mechanism-card.alkyne .card-code { color: #0F766E; }
+.mechanism-card.alcohol .card-code { color: #B45309; }

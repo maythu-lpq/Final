@@ -42,7 +42,7 @@ async function loadWikiKnowledgeBase() {
     }
 
     // Always ensure core mechanisms and index are included
-    ['sn1.md', 'sn2.md', 'e1.md', 'e2.md', 'electrophilic-addition.md', 'syn-addition.md', 'anti-addition.md', 'oxidative-cleavage.md', 'polymerization-metathesis.md', 'index.md'].forEach(f => fileSet.add(f));
+    ['sn1.md', 'sn2.md', 'e1.md', 'e2.md', 'electrophilic-addition.md', 'syn-addition.md', 'anti-addition.md', 'oxidative-cleavage.md', 'polymerization-metathesis.md', 'alkynes.md', 'alcohols.md', 'index.md'].forEach(f => fileSet.add(f));
 
     wikiChunks = [];
 
@@ -133,7 +133,7 @@ const STOPWORDS = new Set([
 ]);
 
 function tokenize(text) {
-  const words = text
+  const words = String(text).replace(/[\u2080-\u2089]/g, d => String.fromCharCode(d.charCodeAt(0) - 0x2050))
     .replace(/[^\w\s\u00C0-\u017F°⁺⁻¹²³–—\-\/]/g, ' ')
     .toLowerCase()
     .split(/\s+/);
@@ -162,10 +162,11 @@ const GENERIC = new Set(['explain', 'explanation', 'describe', 'tell', 'show', '
   'define', 'definition', 'example', 'examples', 'step', 'steps', 'detail', 'details', 'briefly', 'simple',
   'simply', 'want', 'know', 'learn', 'understand', 'question', 'help', 'need', 'use', 'used', 'get', 'only',
   'ok', 'okay', 'thanks', 'thank', 'like']);
-const ALIASES = { 'markovnikov': ['markovnikov'], 'bromination': ['halogen', 'bromonium', 'br₂'],
+const ALIASES = { 'markovnikov': ['markovnikov'], 'bromination': ['halogen', 'bromonium', 'br2'],
   'hydrogenation': ['hydrogenation'], 'ozonolysis': ['ozonolysis', 'ozone', 'ozonide'],
   'epoxide': ['epoxid'], 'epoxidation': ['epoxid'], 'diol': ['dihydroxylation', 'diol'], 'glycol': ['dihydroxylation', 'diol'],
-  'metathesis': ['metathesis'], 'simmons': ['carbene', 'simmons'], 'bromonium': ['bromonium', 'halogen'], 'halonium': ['halonium', 'halogen'], 'mercurinium': ['mercurinium', 'oxymercuration'], 'polymer': ['polymer'], 'carbene': ['carbene', 'simmons'], 'cyclopropane': ['carbene', 'simmons', 'cyclopropan'] };
+  'metathesis': ['metathesis'], 'simmons': ['carbene', 'simmons'], 'bromonium': ['bromonium', 'halogen'], 'halonium': ['halonium', 'halogen'], 'mercurinium': ['mercurinium', 'oxymercuration'], 'polymer': ['polymer'], 'carbene': ['carbene', 'simmons'], 'cyclopropane': ['carbene', 'simmons', 'cyclopropan'],
+  'acidic': ['acidity'], 'acid': ['acidity'], 'grignard': ['grignard', 'organometallic'], 'acetylide': ['acetylide'], 'hydride': ['hydride', 'reduction'] };
 
 function topicWords(query) {
   const words = tokenize(query).filter(w => !GENERIC.has(w));
@@ -194,7 +195,8 @@ function rankChunks(query) {
   const scored = [];
   for (const chunk of wikiChunks) {
     let score = 0;
-    Object.entries(mechs).forEach(([id, re]) => { if (re.test(qLower) && chunk.mechId === id) score += 12; });
+    let named = false;
+    Object.entries(mechs).forEach(([id, re]) => { if (re.test(qLower) && chunk.mechId === id) { score += 12; named = true; } });
     for (const w of topics) {
       const wt = idf(w);
       if (hit(chunk.headTokens, w)) score += (chunk.level === 3 ? 12 : 8) * wt;  // topic named in the passage heading
@@ -210,6 +212,7 @@ function rankChunks(query) {
     const tot = topics.reduce((a, w) => a + idf(w), 0);
     const cov = topics.reduce((a, w) => a + (hit(chunk.tokens, w) ? idf(w) : 0), 0) / (tot || 1);
     score *= cov * cov;
+    if (named) score *= 1.6;                                                  // the mechanism the student named wins ties
     if (chunk.mechId === 'index') score *= 0.5;                               // prefer the detailed notes
     if (score > 0) scored.push({ chunk, score });
   }
@@ -329,7 +332,9 @@ async function answerQuestion(query) {
       // Suggest fallback file based on query context
       const qLower = trimmed.toLowerCase();
       let suggestedFile = 'index.md';
-      if (/alkene|addition|markovnikov|hydrat|borat|ozon|epox|polymer|metathesis|halohydrin/.test(qLower)) suggestedFile = 'electrophilic-addition.md';
+      if (/alkyne|acetylide|lindlar|triple bond|tautomer|enol/.test(qLower)) suggestedFile = 'alkynes.md';
+      else if (/alcohol|grignard|organolithium|cuprate|nabh4|lialh4|hydride|thiol|phenol|alkoxide/.test(qLower)) suggestedFile = 'alcohols.md';
+      else if (/alkene|addition|markovnikov|hydrat|borat|ozon|epox|polymer|metathesis|halohydrin/.test(qLower)) suggestedFile = 'electrophilic-addition.md';
       else if (qLower.includes('sn1')) suggestedFile = 'sn1.md';
       else if (qLower.includes('sn2')) suggestedFile = 'sn2.md';
       else if (qLower.includes('e1')) suggestedFile = 'e1.md';

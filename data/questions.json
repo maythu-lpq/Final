@@ -583,5 +583,161 @@
     "answer": 2,
     "explanation": "Metathesis is an equilibrium; removing a gaseous product pushes it forward.",
     "source": "wiki/polymerization-metathesis.md"
+  },
+  {
+    "mechanism": "alkynes",
+    "question": "Which base can turn a terminal alkyne into an acetylide ion?",
+    "options": [
+      "NaOCH₃",
+      "NaOH",
+      "NaNH₂",
+      "H₂O"
+    ],
+    "answer": 2,
+    "explanation": "The amide ion's conjugate acid NH₃ (pKa ≈ 36) is weaker than the alkyne (pKa ≈ 25); hydroxide and alkoxides are too weak.",
+    "source": "wiki/alkynes.md"
+  },
+  {
+    "mechanism": "alkynes",
+    "question": "Which reagent reduces an alkyne to a cis alkene?",
+    "options": [
+      "Sia₂BH, then H₂O₂",
+      "Na in liquid NH₃",
+      "H₂ with Lindlar's catalyst",
+      "H₂ (excess) with Pt"
+    ],
+    "answer": 2,
+    "explanation": "Lindlar's poisoned Pd catalyst adds one H₂ with syn stereochemistry and stops at the cis alkene.",
+    "source": "wiki/alkynes.md"
+  },
+  {
+    "mechanism": "alkynes",
+    "question": "Na in liquid ammonia reduces oct-2-yne to which product?",
+    "options": [
+      "cis-oct-2-ene",
+      "octane",
+      "trans-oct-2-ene",
+      "oct-1-yne"
+    ],
+    "answer": 2,
+    "explanation": "Dissolving-metal reduction adds the two H atoms anti, giving the trans alkene.",
+    "source": "wiki/alkynes.md"
+  },
+  {
+    "mechanism": "alkynes",
+    "question": "What does hex-1-yne give with H₂SO₄, HgSO₄ and H₂O?",
+    "options": [
+      "Hexanoic acid",
+      "Hexan-1-ol",
+      "Hexanal",
+      "Hexan-2-one"
+    ],
+    "answer": 3,
+    "explanation": "Markovnikov hydration gives an enol with OH on C2, which tautomerizes to the methyl ketone.",
+    "source": "wiki/alkynes.md"
+  },
+  {
+    "mechanism": "alkynes",
+    "question": "Why does an acetylide ion react with tert-butyl bromide by E2 instead of S<sub>N</sub>2?",
+    "options": [
+      "The triple bond blocks the reaction",
+      "Tertiary halides are too hindered for back-side attack, and the acetylide is a strong base",
+      "The acetylide is a weak base",
+      "Bromide is a poor leaving group"
+    ],
+    "answer": 1,
+    "explanation": "Acetylides need methyl or 1° halides; with 2°/3° halides they remove a β-H instead.",
+    "source": "wiki/alkynes.md"
+  },
+  {
+    "mechanism": "alkynes",
+    "question": "Adding two equivalents of HBr to propyne gives mainly:",
+    "options": [
+      "2-bromopropene",
+      "1,1-dibromopropane",
+      "1,2-dibromopropane",
+      "2,2-dibromopropane"
+    ],
+    "answer": 3,
+    "explanation": "Both HBr add Markovnikov; the Br already on C2 stabilizes the next carbocation there, giving the geminal dibromide.",
+    "source": "wiki/alkynes.md"
+  },
+  {
+    "mechanism": "alcohols",
+    "question": "Which carbonyl compound gives a PRIMARY alcohol with a Grignard reagent?",
+    "options": [
+      "Ethyl acetate",
+      "Formaldehyde",
+      "Acetaldehyde",
+      "Acetone"
+    ],
+    "answer": 1,
+    "explanation": "Formaldehyde (H₂C=O) has two H atoms on the carbonyl carbon, so the product carbinol carbon has only one alkyl group.",
+    "source": "wiki/alcohols.md"
+  },
+  {
+    "mechanism": "alcohols",
+    "question": "How many equivalents of Grignard reagent react with an ester?",
+    "options": [
+      "Two",
+      "One",
+      "Three",
+      "None"
+    ],
+    "answer": 0,
+    "explanation": "After the first addition the ester loses ⁻OR to form a ketone, which is more reactive and adds a second R–MgX → 3° alcohol.",
+    "source": "wiki/alcohols.md"
+  },
+  {
+    "mechanism": "alcohols",
+    "question": "Which reagent reduces an ester to a primary alcohol?",
+    "options": [
+      "CH₃MgBr",
+      "H₂O",
+      "LiAlH₄, then H₃O⁺",
+      "NaBH₄ in ethanol"
+    ],
+    "answer": 2,
+    "explanation": "LiAlH₄ is strong enough to reduce esters and acids; NaBH₄ reduces only aldehydes and ketones.",
+    "source": "wiki/alcohols.md"
+  },
+  {
+    "mechanism": "alcohols",
+    "question": "Why must Grignard reactions be run in dry solvent?",
+    "options": [
+      "Water makes the solvent too polar",
+      "Water oxidizes Mg",
+      "Water adds to the C=O first",
+      "Water protonates R–MgX to give R–H"
+    ],
+    "answer": 3,
+    "explanation": "R–MgX is a very strong base (alkane pKa ≈ 50); water (15.7) protonates it instantly and destroys the reagent.",
+    "source": "wiki/alcohols.md"
+  },
+  {
+    "mechanism": "alcohols",
+    "question": "Which compound is the most acidic?",
+    "options": [
+      "tert-Butyl alcohol",
+      "Ethanol",
+      "Methanol",
+      "Phenol"
+    ],
+    "answer": 3,
+    "explanation": "Phenol (pKa 10) is far more acidic because the phenoxide charge is delocalized by resonance.",
+    "source": "wiki/alcohols.md"
+  },
+  {
+    "mechanism": "alcohols",
+    "question": "CH₃CH₂MgBr + ethylene oxide, then H₃O⁺, gives:",
+    "options": [
+      "Butan-1-ol",
+      "Propan-1-ol",
+      "Butan-2-ol",
+      "Ethanol"
+    ],
+    "answer": 0,
+    "explanation": "The Grignard opens the strained epoxide ring, adding two carbons: CH₃CH₂–CH₂CH₂–OH.",
+    "source": "wiki/alcohols.md"
   }
 ]

@@ -169,3 +169,45 @@ window.MECH2D_SCENES = {
       bonds: [['M', 'C1', 2], ['Ca', 'C2', 2], ['Ca', 'R']] }
   ] }
 };
+
+/* ---------- Ch 9 & Ch 10 (wiki/alkynes.md, wiki/alcohols.md) ---------- */
+Object.assign(window.MECH2D_SCENES, {
+  alkynes: { title: 'Acetylide alkylation: propyne → pent-2-yne (zigzag)', frames: [
+    { caption: 'Propyne is linear at the triple bond. <b>⁻NH<sub>2</sub> attacks the acidic H</b> (pKa 25); the <b>C–H bond electrons stay on carbon</b>.',
+      atoms: { Me: { x: 90, y: 135, t: '' }, C1: { x: 150, y: 135, t: '' }, C2: { x: 215, y: 135, t: '' }, H: { x: 270, y: 135, t: 'H' },
+               N: { x: 380, y: 135, t: 'NH2', c: '−', lp: 2 } },
+      bonds: [['Me', 'C1'], ['C1', 'C2', 3], ['C2', 'H']],
+      arrows: [['N', 'H', -1], ['C2-H', 'C2', 1]] },
+    { caption: '<b>Acetylide ion</b> (lone pair on the sp carbon) + NH<sub>3</sub>. Ethyl bromide is added: the <b>acetylide attacks the CH<sub>2</sub> carbon from the back side</b> and <b>Br leaves</b> (S<sub>N</sub>2).',
+      atoms: { Me: { x: 90, y: 135, t: '' }, C1: { x: 150, y: 135, t: '' }, C2: { x: 215, y: 135, t: '', c: '−', lp: 1 },
+               Ca: { x: 320, y: 135, t: '' }, Cb: { x: 350, y: 92, t: '' }, Br: { x: 420, y: 135, t: 'Br', lp: 3 },
+               H: { x: 520, y: 225, t: 'H' }, N: { x: 575, y: 225, t: 'NH2' } },
+      bonds: [['Me', 'C1'], ['C1', 'C2', 3], ['Ca', 'Cb'], ['Ca', 'Br'], ['H', 'N']],
+      arrows: [['C2', 'Ca', -1], ['Ca-Br', 'Br', 1]] },
+    { caption: '<b>Pent-2-yne</b>: a new C–C bond. Br<sup>−</sup> has left. (A 2° or 3° halide would be attacked at H instead → E2.)',
+      atoms: { Me: { x: 90, y: 135, t: '' }, C1: { x: 150, y: 135, t: '' }, C2: { x: 215, y: 135, t: '' },
+               Ca: { x: 275, y: 135, t: '' }, Cb: { x: 305, y: 180, t: '' }, Br: { x: 440, y: 135, t: 'Br', c: '−', lp: 4 },
+               H: { x: 520, y: 225, t: 'H' }, N: { x: 575, y: 225, t: 'NH2' } },
+      bonds: [['Me', 'C1'], ['C1', 'C2', 3], ['C2', 'Ca'], ['Ca', 'Cb'], ['H', 'N']],
+      texts: [{ x: 200, y: 235, t: 'pent-2-yne', size: 13 }] }
+  ] },
+
+  alcohols: { title: 'Grignard + acetone → tert-butyl alcohol (zigzag)', frames: [
+    { caption: 'The <b>C–Mg bond electrons attack the carbonyl carbon</b> (δ+); at the same time the <b>C=O π electrons move onto O</b>.',
+      atoms: { Cc: { x: 220, y: 150, t: '' }, O: { x: 220, y: 88, t: 'O', lp: 2 }, Ma: { x: 168, y: 180, t: '' }, Mb: { x: 272, y: 180, t: '' },
+               Cg: { x: 390, y: 170, t: 'H3C' }, Mg: { x: 470, y: 170, t: 'MgBr' } },
+      bonds: [['Cc', 'O', 2], ['Cc', 'Ma'], ['Cc', 'Mb'], ['Cg', 'Mg']],
+      arrows: [['Cg-Mg', 'Cc', 1], ['Cc-O', 'O', -1]] },
+    { caption: '<b>Magnesium alkoxide</b> (O<sup>−</sup> <sup>+</sup>MgBr). Work-up with H<sub>3</sub>O<sup>+</sup> (a separate step): the <b>O<sup>−</sup> lone pair takes H</b>, and the H–O bond electrons go to water.',
+      atoms: { Cc: { x: 220, y: 150, t: '' }, O: { x: 220, y: 88, t: 'O', c: '−', lp: 3 }, Ma: { x: 168, y: 180, t: '' }, Mb: { x: 272, y: 180, t: '' },
+               Cg: { x: 220, y: 212, t: '' }, Mg: { x: 480, y: 220, t: 'MgBr', c: '+' },
+               Hp: { x: 330, y: 70, t: 'H' }, Ow: { x: 400, y: 70, t: 'OH2', c: '+', lp: 1 } },
+      bonds: [['Cc', 'O'], ['Cc', 'Ma'], ['Cc', 'Mb'], ['Cc', 'Cg'], ['Hp', 'Ow']],
+      arrows: [['O', 'Hp', 1], ['Hp-Ow', 'Ow', 1]] },
+    { caption: '<b>tert-Butyl alcohol</b> (2-methylpropan-2-ol), a 3° alcohol. Two CH<sub>3</sub> came from acetone, one from the Grignard reagent.',
+      atoms: { Cc: { x: 220, y: 150, t: '' }, O: { x: 220, y: 88, t: 'OH', lp: 2 }, Ma: { x: 168, y: 180, t: '' }, Mb: { x: 272, y: 180, t: '' },
+               Cg: { x: 220, y: 212, t: '' }, Mg: { x: 480, y: 220, t: 'MgBr', c: '+' }, Ow: { x: 420, y: 70, t: 'H2O', lp: 2 } },
+      bonds: [['Cc', 'O'], ['Cc', 'Ma'], ['Cc', 'Mb'], ['Cc', 'Cg']],
+      texts: [{ x: 220, y: 255, t: 'tert-butyl alcohol', size: 13 }] }
+  ] }
+});

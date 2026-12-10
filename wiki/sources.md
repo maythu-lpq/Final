@@ -35,7 +35,21 @@
   - `wiki/polymerization-metathesis.md` (8-16, 8-17)
   - `wiki/index.md` (Chapter 8 summaries and alkene reaction table)
 
-### 3–5. `raw/ch 9.pdf`, `raw/ch 10.pdf`, `raw/ch 11.pdf`
+### 3. `raw/ch 9.pdf`
+- **Topic:** Wade, *Organic Chemistry*, Chapter 9 — Alkynes (structure, acidity, acetylide synthesis, eliminations, additions, hydration, oxidation).
+- **Status:** Ingested (approved by the user on 2026-12-10).
+- **Wiki Pages Fed:**
+  - `wiki/alkynes.md` (9-5 to 9-10)
+  - `wiki/index.md` (Chapters 9–10 summaries and table)
+
+### 4. `raw/ch 10.pdf`
+- **Topic:** Wade, *Organic Chemistry*, Chapter 10 — Structure and Synthesis of Alcohols (acidity, Grignard/organolithium reagents, cuprates, hydride reductions, thiols).
+- **Status:** Ingested (approved by the user on 2026-12-10).
+- **Wiki Pages Fed:**
+  - `wiki/alcohols.md` (10-2 to 10-12)
+  - `wiki/index.md` (Chapters 9–10 summaries and table)
+
+### 5. `raw/ch 11.pdf`
 - **Status:** Present in `raw/` but **not yet ingested** (to be discussed with the user first, per Section 9).
 
 ---
@@ -43,7 +57,7 @@
 ## Source Count & Status
 
 - **Current Distinct Files in `raw/`:** **5** (ch 5-7, ch 8, ch 9, ch 10, ch 11)
-- **Ingested into wiki:** **2** (ch 5-7, ch 8)
+- **Ingested into wiki:** **4** (ch 5-7, ch 8, ch 9, ch 10)
 - **Target Minimum Sources:** **5** — met by files in `raw/`
 
 ---
