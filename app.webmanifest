@@ -1,0 +1,49 @@
+{
+  "name": "O-Chem Mechanism Hub",
+  "short_name": "O-Chem Hub",
+  "description": "Organic reaction mechanisms (Wade Ch 5–10): animations, arrow-pushing game, textbook problems, quiz, naming practice and Q&A chat. Works offline.",
+  "id": "./index.html?app=hub",
+  "start_url": "./index.html?app=hub",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1E3A8A",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "assets/icons/hub-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/hub-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/hub-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Naming practice",
+      "url": "./pages/nomenclature.html"
+    },
+    {
+      "name": "Arrow-pushing game",
+      "url": "./pages/arrow-game.html"
+    },
+    {
+      "name": "Textbook problems",
+      "url": "./pages/problems.html"
+    },
+    {
+      "name": "Q&A chat",
+      "url": "./pages/chat.html"
+    }
+  ]
+}

@@ -29,12 +29,13 @@ self.addEventListener('activate', e => e.waitUntil(cleanOld().then(() => self.cl
 
 /* ---------------- Offline app (PWA) ----------------
  * Every page, script and wiki note is cached on install, so the site — and the installed
- * "O-Chem Naming" app (naming.webmanifest) — works without internet (e.g. on the bus).
+ installed apps "O-Chem Hub" (app.webmanifest) and "O-Chem Naming" (naming.webmanifest) — work without internet (e.g. on the bus).
  * Network first (3 s timeout) so updates arrive when online; the cache is the fallback.
  * The list is written by tools/pwa/make_offline_list.py — rerun it after adding files. */
-const OFFLINE = 'ochem-offline-v1';
+const OFFLINE = 'ochem-offline-v2';
 const OFFLINE_FILES = /*FILES*/[
  "./",
+ "app.webmanifest",
  "assets/app.js",
  "assets/arrow-game-data.js",
  "assets/arrow-game.js",
@@ -43,6 +44,10 @@ const OFFLINE_FILES = /*FILES*/[
  "assets/i18n-zh.js",
  "assets/i18n.js",
  "assets/icons/apple-touch-icon.png",
+ "assets/icons/hub-192.png",
+ "assets/icons/hub-512.png",
+ "assets/icons/hub-apple-touch-icon.png",
+ "assets/icons/hub-maskable-512.png",
  "assets/icons/naming-192.png",
  "assets/icons/naming-512.png",
  "assets/icons/naming-maskable-512.png",
@@ -116,7 +121,7 @@ async function networkFirst(req) {
   } catch (e) {
     const hit = await c.match(req, { ignoreSearch: true });
     if (hit) return hit;
-    if (req.mode === 'navigate') { const page = await c.match(new URL('pages/nomenclature.html', self.registration.scope).href); if (page) return page; }
+    if (req.mode === 'navigate') { const page = await c.match(new URL('index.html', self.registration.scope).href); if (page) return page; }
     throw e;
   }
 }

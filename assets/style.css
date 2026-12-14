@@ -1724,18 +1724,23 @@ html[data-lang="zh"] body { font-family: "Inter", "Noto Sans TC", "PingFang TC",
 .nm-also { font-size: 0.9rem; color: var(--text-muted); }
 
 /* ==========================================================================
-   Phone app (PWA) — assets/pwa.js, naming.webmanifest
+   Phone app (PWA) — assets/pwa.js, app.webmanifest (whole site), naming.webmanifest
    ========================================================================== */
 .pwa-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-muted); }
 .pwa-bar.ready .pwa-status { color: #16A34A; font-weight: 600; }
 .pwa-net { color: #B45309; font-weight: 600; }
 .pwa-install { padding: 0.5rem 0.9rem; border-radius: 999px; border: none; background: #1E3A8A; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 .pwa-ios { background: var(--surface-alt); border-radius: 8px; padding: 0.3rem 0.6rem; }
-html.app-mode .breadcrumb, html.app-mode .header-box .source-cite, html.app-mode .header-box .lead, html.app-mode footer { display: none; }
-html.app-mode .header-box { padding-top: 0.4rem; padding-bottom: 0.2rem; }
-html.app-mode .header-box h1 { font-size: 1.35rem; margin: 0; }
+html.naming-app .breadcrumb, html.naming-app .header-box .source-cite, html.naming-app .header-box .lead, html.naming-app footer { display: none; }
+html.naming-app .header-box { padding-top: 0.4rem; padding-bottom: 0.2rem; }
+html.naming-app .header-box h1 { font-size: 1.35rem; margin: 0; }
 html.app-mode .pwa-bar { margin-top: 0.3rem; }
-html.app-mode .page-container { padding-top: 0.6rem; }
+html.naming-app .page-container { padding-top: 0.6rem; }
+.hero-content .pwa-bar { justify-content: center; }
+.pwa-chip { position: fixed; left: 50%; transform: translateX(-50%); top: 72px; margin: 0; z-index: 60; white-space: nowrap; font-size: 0.8rem; }
+.pwa-chip .pwa-net { background: #FEF3C7; border-radius: 999px; padding: 0.35rem 0.8rem; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.pwa-chip .pwa-install { box-shadow: 0 4px 14px rgba(30,58,138,.35); }
+.pwa-chip:not(:has(> :not([hidden]))) { display: none; }
 @media (max-width: 640px) {
   #nomenclature { padding: 0; }
   .nm-modes { flex-wrap: nowrap; overflow-x: auto; }
@@ -1754,7 +1759,7 @@ html.app-mode .page-container { padding-top: 0.6rem; }
   .nm-mol-opt { padding: 0.35rem; gap: 0.1rem; }
   .nm-grid .nm-draw { height: 92px; }
   .sp-head { flex-wrap: wrap; gap: 0.3rem; }
-  html.app-mode #tw-fab { display: none; }
+  html.naming-app #tw-fab { display: none; }
   html.app-mode .nav-container { gap: 0.4rem; }
   html.app-mode .brand { font-size: 0.95rem; line-height: 1.2; }
   html.app-mode .brand-badge { display: none; }

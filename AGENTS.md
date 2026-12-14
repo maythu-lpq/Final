@@ -39,10 +39,15 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
   Type the name (accepts new/old number style, common names, any spacing/case). Items are written in
   `tools/nomenclature/build_data.py`, which checks every SMILES with RDKit (valid, all 4 options different, E/Z label correct)
   and writes the data file — never edit `nomenclature-data.js` by hand. Names follow Wade's new style (but-2-ene, butan-2-ol).
-- Phone app (PWA) "O-Chem Naming": `naming.webmanifest` (start_url = Nomenclature Practice, icons in `assets/icons/`),
-  `assets/pwa.js` (install button / iPhone "Add to Home Screen" tip, app-mode layout, offline status), loaded on `pages/nomenclature.html`.
-  `tutor-sw.js` also caches every site file for offline use (network first, 3 s timeout, cache fallback). After adding or
-  renaming files run `python3 tools/pwa/make_offline_list.py`; bump `OFFLINE = 'ochem-offline-vN'` to force phones to refresh.
+- Phone apps (PWA): two installable apps share one offline cache.
+  "O-Chem Hub" (whole site): `app.webmanifest` (start_url = index.html?app=hub, icons `assets/icons/hub-*`); every page
+  except Nomenclature links it in <head> (manifest, theme-color, apple meta, apple-touch-icon) and loads `assets/pwa.js`.
+  "O-Chem Naming": `naming.webmanifest` (start_url = Nomenclature Practice, icons `assets/icons/naming-*`), linked only from
+  `pages/nomenclature.html`. New pages must get the same <head> tags + pwa.js. `assets/pwa.js`: install button / iPhone
+  "Add to Home Screen" tip + offline status on Home and Nomenclature; a small floating chip elsewhere; `naming-app`
+  class for the compact naming layout. `tutor-sw.js` caches every site file (network first, 3 s timeout, cache fallback;
+  offline navigation falls back to index.html). Everything works offline except the AI Tutor (needs internet).
+  After adding or renaming files run `python3 tools/pwa/make_offline_list.py`; bump `OFFLINE = 'ochem-offline-vN'`.
 - `tools/llm-proxy-worker.js`: optional server proxy for the AI Tutor (keeps the API key off the site).
 
 ## 3. LLM Wiki & Q&A Rules
