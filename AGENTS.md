@@ -42,8 +42,9 @@ The project root directory (`o chem LLM Wiki`) must maintain the following struc
 - `pages/nomenclature.html` + `assets/nomenclature.js` + `assets/nomenclature-data.js`: Nomenclature Practice. Three modes:
   Name it (structure → 4 names; wrong names = typical mistakes), Pick the structure (name → 4 structures; wrong = isomers),
   Type the name (accepts new/old number style, common names, any spacing/case). Items are written in
-  `tools/nomenclature/build_data.py`, which checks every SMILES with RDKit (valid, all 4 options different, E/Z label correct)
+  `tools/nomenclature/build_data.py`, which checks every SMILES with RDKit (valid, all 4 options different, E/Z and R/S labels correct, ring cis/trans from a 3D model)
   and writes the data file — never edit `nomenclature-data.js` by hand. Names follow Wade's new style (but-2-ene, butan-2-ol).
+  Every item has a level: easy / medium / hard (hard = several groups + stereo descriptors, exam level); the page filters by topic and level.
 - Phone apps (PWA): two installable apps share one offline cache.
   "O-Chem Hub" (whole site): `app.webmanifest` (start_url = index.html?app=hub, icons `assets/icons/hub-*`); every page
   except Nomenclature links it in <head> (manifest, theme-color, apple meta, apple-touch-icon) and loads `assets/pwa.js`.

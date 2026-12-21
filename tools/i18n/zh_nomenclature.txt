@@ -82,7 +82,7 @@ W	❌ Not quite.	❌ 不太對。
 W	❌ Not quite — the green one is correct.	❌ 不太對 —— 綠色的才是正確答案。
 W	name it · pick it · type it	命名 · 選結構 · 輸入名稱
 F	🏷️ Nomenclature Practice →	🏷️ 命名練習 →
-W	Name the structure, pick the structure from a name, or type the name — 52 IUPAC naming questions (Ch 6, 7, 9, 10).	替結構命名、由名稱選結構，或輸入名稱 —— 52 題 IUPAC 命名練習（第 6、7、9、10 章）。
+W	Name the structure, pick the structure from a name, or type the name — 86 IUPAC naming questions (Ch 6, 7, 9, 10), easy to exam-level hard.	替結構命名、由名稱選結構，或輸入名稱 —— 86 題 IUPAC 命名題（第 6、7、9、10 章），從簡單到考試等級的難題。
 W	Nomenclature	命名法
 W	⏳ Preparing offline mode…	⏳ 正在準備離線模式…
 W	📴 No internet — still working	📴 沒有網路 —— 仍可使用
@@ -97,3 +97,9 @@ W	⏳ Preparing offline mode…	⏳ 正在準備離線模式…
 W	📴 No internet — still working	📴 沒有網路 —— 仍可使用
 W	⏳ Offline mode is loading — keep the page open for a moment.	⏳ 離線模式載入中 —— 請讓頁面保持開啟一下。
 W	⚠️ Offline mode needs the https:// site (GitHub Pages).	⚠️ 離線模式需要 https:// 網站（GitHub Pages）。
+
+W	All levels	所有難度
+W	🟢 Easy	🟢 簡單
+W	🟡 Medium	🟡 中等
+W	🔴 Hard	🔴 困難
+W	Mixed groups + stereo (exam level)	多官能基 + 立體化學（考試等級）

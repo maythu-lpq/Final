@@ -6,11 +6,12 @@ import json, sys
 from rdkit import Chem
 from rdkit.Chem import rdCIPLabeler
 
-T = {'halide': 'Alkyl halides (Ch 6)', 'alkene': 'Alkenes (Ch 7)', 'alkyne': 'Alkynes (Ch 9)', 'alcohol': 'Alcohols, diols, phenols, thiols (Ch 10)'}
+T = {'halide': 'Alkyl halides (Ch 6)', 'alkene': 'Alkenes (Ch 7)', 'alkyne': 'Alkynes (Ch 9)', 'alcohol': 'Alcohols, diols, phenols, thiols (Ch 10)', 'mixed': 'Mixed groups + stereo (exam level)'}
+LEVELS = {'easy': 'Easy', 'medium': 'Medium', 'hard': 'Hard'}
 I = []
-def q(topic, smiles, name, wrong, wrongSmiles, why, accept=(), common=None, ez=None):
-    I.append(dict(id=f"{topic[:2]}{len(I)+1}", topic=topic, smiles=smiles, name=name, accept=list(accept), common=common,
-                  wrong=list(wrong), wrongSmiles=list(wrongSmiles), why=why, ez=ez))
+def q(topic, smiles, name, wrong, wrongSmiles, why, accept=(), common=None, ez=None, level='easy', rs=None, ct=None, ezs=None):
+    I.append(dict(id=f"{topic[:2]}{len(I)+1}", topic=topic, level=level, smiles=smiles, name=name, accept=list(accept), common=common,
+                  wrong=list(wrong), wrongSmiles=list(wrongSmiles), why=why, ez=ez, rs=rs, ct=ct, ezs=ezs))
 
 # ---------- Alkyl halides ----------
 q('halide','CCCCCl','1-chlorobutane',['4-chlorobutane','2-chlorobutane','1-chloropropane'],['CCC(C)Cl','CC(C)CCl','CCCCCCl'],
@@ -124,7 +125,92 @@ q('alcohol','CCS','ethanethiol',['ethanthiol','ethanol','methanethiol'],['CCO','
 q('alcohol','CC(C)CS','2-methylpropane-1-thiol',['2-methylpropan-1-thiol','1-methylpropane-2-thiol','2-methylpropane-1-ol'],['CC(C)(C)S','CCC(C)S','CC(C)CO'],
   'Number from the SH end: SH at 1, CH<sub>3</sub> at 2. Keep the "e" of propane: propane-1-thiol.',accept=['isobutyl mercaptan'],common='isobutyl mercaptan')
 
+# ================= MEDIUM =================
+M='medium'; H='hard'
+q('halide','CC(C)C(Cl)C(C)Br','2-bromo-3-chloro-4-methylpentane',['4-bromo-3-chloro-2-methylpentane','3-chloro-2-bromo-4-methylpentane','2-bromo-3-chloro-4-methylhexane'],['CC(C)C(Br)C(C)Cl','CC(Br)C(C)C(C)Cl','CCC(C)C(Cl)C(C)Br'],
+  'Both directions give the set {2,3,4} — a tie. Then the group that comes <b>first in the alphabet</b> (bromo) gets the lower number: Br at 2.',level=M)
+q('halide','BrCC(C)C(CC)CC','1-bromo-3-ethyl-2-methylpentane',['1-bromo-2-methyl-3-ethylpentane','5-bromo-3-ethyl-4-methylpentane','3-(bromomethyl)-4-methylhexane'],['BrCCC(C)C(C)C','CC(Br)C(C)C(C)CC','BrCC(CC)C(C)CC'],
+  'Two 5-C chains are possible; choose the one with <b>more substituents</b> (Br, methyl, ethyl). Number from the Br end {1,2,3}. Write prefixes alphabetically: bromo, ethyl, methyl.',level=M)
+q('alkene','ClC/C=C/C','(E)-1-chlorobut-2-ene',['(Z)-1-chlorobut-2-ene','(E)-4-chlorobut-2-ene','(E)-1-chlorobut-1-ene'],[r'ClC/C=C\C','C=CC(C)Cl','ClCCCC'],
+  'The C=C gets the lowest number (2 from either end), then Cl gets 1. CH<sub>2</sub>Cl and CH<sub>3</sub> are on opposite sides → E (trans).',accept=['trans-1-chlorobut-2-ene','(e)-1-chloro-2-butene','trans-1-chloro-2-butene'],ez='E',level=M)
+q('alkene',r'CC/C(Cl)=C(\C)CC','(Z)-3-chloro-4-methylhex-3-ene',['(E)-3-chloro-4-methylhex-3-ene','(Z)-4-chloro-3-methylhex-3-ene','cis-3-chloro-4-methylhex-3-ene'],[r'CC/C(Cl)=C(/C)CC','CCC(Cl)=CC(C)C','CC=C(Cl)C(C)CC'],
+  'C=C is at 3 from both ends; substituents {3,4} both ways → alphabetical: chloro gets 3. C3: Cl &gt; ethyl; C4: ethyl &gt; methyl. Cl and the C4 ethyl are on the same side → Z. With four different groups cis/trans does not work — use E/Z.',ez='Z',level=M)
+q('alkene','CC1=CC(Br)CCC1','3-bromo-1-methylcyclohex-1-ene',['3-bromo-2-methylcyclohexene','6-bromo-1-methylcyclohexene','1-methyl-3-bromocyclohexene'],['CC1=CCCC(Br)C1','CC1CC(Br)CC=C1','BrC1=CC(C)CCC1'],
+  'The C=C must be C1–C2. Starting at the CH<sub>3</sub> carbon gives {1,3}; the other way gives {2,6}. Alphabetical: bromo before methyl.',accept=['3-bromo-1-methylcyclohexene'],level=M)
+q('alkene','BrC/C=C/CCl','(E)-1-bromo-4-chlorobut-2-ene',['(E)-4-bromo-1-chlorobut-2-ene','(Z)-1-bromo-4-chlorobut-2-ene','(E)-1-chloro-4-bromobut-2-ene'],[r'BrC/C=C\CCl','BrCC=C(Cl)C','ClC/C=C/CCl'],
+  'C=C at 2 either way; halogens at {1,4} either way → tie broken alphabetically: <b>b</b>romo gets 1. The two CH<sub>2</sub>X groups are trans → E.',accept=['trans-1-bromo-4-chlorobut-2-ene'],ez='E',level=M)
+q('alkyne','CC#CC(C)(C)Cl','4-chloro-4-methylpent-2-yne',['2-chloro-2-methylpent-3-yne','4-chloro-4-methylpent-3-yne','4-chloro-4-methylhex-2-yne'],['CC(C)(Cl)CC#C','CC#CC(C)CCl','ClC(C)(C)C#CC(C)C'],
+  'The triple bond decides the numbering: from the left it is at 2 (from the right 3). Cl and CH<sub>3</sub> are then both on C4.',accept=['4-chloro-4-methyl-2-pentyne'],level=M)
+q('alkyne','C#CC(C)C=C','3-methylpent-1-en-4-yne',['3-methylpent-4-en-1-yne','3-methylpent-1-yn-4-ene','3-ethenylbut-1-yne'],['C=CC(C)CC#C','C#CC(C)(C)C=C','CC(C=C)C=C'],
+  'Multiple bonds are at {1,4} from both ends — a tie, so the <b>double bond</b> gets 1. Write "-en" before "-yne".',accept=['3-methyl-1-penten-4-yne'],level=M)
+q('alcohol','CC(O)C(C)(C)Cl','3-chloro-3-methylbutan-2-ol',['2-chloro-2-methylbutan-3-ol','3-chloro-2-methylbutan-2-ol','3-chloro-3-methylbutan-2-one'],['CC(Cl)C(C)(C)O','CC(C)(Cl)CCO','CC(=O)C(C)(C)Cl'],
+  'The OH (suffix -ol) gets the lowest number, 2. Cl and CH<sub>3</sub> are both on C3; alphabetical order chloro, methyl.',accept=['3-chloro-3-methyl-2-butanol'],level=M)
+q('alcohol','OC1CCC(Br)CC1','4-bromocyclohexan-1-ol',['1-bromocyclohexan-4-ol','4-bromocyclohexanone','3-bromocyclohexan-1-ol'],['OC1CCCC(Br)C1','O=C1CCC(Br)CC1','OC1(Br)CCCCC1'],
+  'The OH carbon is C1 in a cyclic alcohol; Br is across the ring at C4. (No cis/trans given, so no prefix.)',accept=['4-bromocyclohexanol'],level=M)
+q('alcohol','CC(O)CC(C)(C)O','2-methylpentane-2,4-diol',['4-methylpentane-2,4-diol','2-methylpentan-2,4-ol','2-methylhexane-2,4-diol'],['CC(O)C(C)(C)CO','CC(C)(O)CCO','OCC(O)CC(C)C'],
+  'Both OH get {2,4} from either end; then the methyl decides: 2 is lower than 4. Two OH → "-diol" and keep the "e" of pentane.',accept=['2-methyl-2,4-pentanediol'],level=M)
+q('alcohol','CC(S)CC(C)C','4-methylpentane-2-thiol',['2-methylpentane-4-thiol','4-methylpentan-2-ol','4-methylpentan-2-thiol'],['CC(C)CC(C)O','CCC(S)C(C)C','CC(C)(S)CCC'],
+  'The SH (suffix -thiol) gets the lowest number, 2. Keep the full alkane name: pentane-2-thiol.',level=M)
+q('alcohol','Oc1ccc(Br)cc1Cl','4-bromo-2-chlorophenol',['4-bromo-6-chlorophenol','2-chloro-4-bromophenol','1-bromo-3-chloro-4-hydroxybenzene'],['Oc1ccc(Cl)cc1Br','Oc1cc(Br)ccc1Cl','Oc1cccc(Br)c1Cl'],
+  'OH carbon = C1. Going towards Cl gives {2,4}; the other way gives {4,6}. Alphabetical order: bromo, chloro.',level=M)
+q('alcohol','C=CC(C)(O)CC','3-methylpent-1-en-3-ol',['3-methylpent-4-en-3-ol','3-ethylbut-1-en-3-ol','3-methylpent-1-en-3-one'],['CC=C(C)C(C)O','C=CC(C)C(C)O','C=CCC(C)(C)O'],
+  'OH is at 3 from either end (tie). Next rule: the C=C gets the lower number → 1.',accept=['3-methyl-1-penten-3-ol'],level=M)
+
+# ================= HARD (mixed groups + stereo) =================
+q('mixed','C[C@@H](O)CC','(R)-butan-2-ol',['(S)-butan-2-ol','(R)-butan-3-ol','(R)-2-butanone'],['C[C@H](O)CC','CCCCO','CC(C)CO'],
+  'Priorities on C2: OH &gt; CH<sub>2</sub>CH<sub>3</sub> &gt; CH<sub>3</sub> &gt; H. With H at the back the path 1→2→3 is clockwise → R.',accept=['(r)-2-butanol','(2r)-butan-2-ol'],level=H,rs=[(1,'R')])
+q('mixed','C[C@H](Cl)CC','(S)-2-chlorobutane',['(R)-2-chlorobutane','(S)-3-chlorobutane','(S)-1-chloro-1-methylpropane'],['C[C@@H](Cl)CC','ClCCCC','CC(C)(C)Cl'],
+  'Priorities: Cl &gt; ethyl &gt; methyl &gt; H. Counter-clockwise with H at the back → S.',accept=['(2s)-2-chlorobutane'],level=H,rs=[(1,'S')])
+q('mixed','C[C@@H](Cl)C#C','(R)-3-chlorobut-1-yne',['(S)-3-chlorobut-1-yne','(R)-2-chlorobut-3-yne','(R)-3-chlorobut-1-ene'],['C[C@H](Cl)C#C','CC(Cl)=C=C','ClCCC#C'],
+  'Number from the C≡C end: Cl on C3. CIP: Cl &gt; C≡CH (counted as C,C,C) &gt; CH<sub>3</sub> &gt; H → R.',accept=['(3r)-3-chlorobut-1-yne','(r)-3-chloro-1-butyne'],level=H,rs=[(1,'R')])
+q('mixed','C[C@H](Br)/C=C/C','(2E,4S)-4-bromopent-2-ene',['(2E,4R)-4-bromopent-2-ene','(2Z,4S)-4-bromopent-2-ene','(3E,2S)-2-bromopent-3-ene'],[r'C[C@@H](Br)/C=C/C',r'C[C@H](Br)/C=C\C','CC(Br)CC=C'],
+  'The C=C gets the lower number (2), so Br is on C4. C=C: the two CH groups carry CH<sub>3</sub> and CHBr on opposite sides → E. C4: Br &gt; CH=CH &gt; CH<sub>3</sub> &gt; H → S. Write both descriptors in front with their locants.',accept=['(e,s)-4-bromopent-2-ene','(4s,2e)-4-bromopent-2-ene'],level=H,rs=[(1,'S')],ezs=['E'])
+q('mixed','C=C[C@H](O)C#C','(S)-pent-1-en-4-yn-3-ol',['(R)-pent-1-en-4-yn-3-ol','(S)-pent-4-en-1-yn-3-ol','(S)-pent-1-yn-4-en-3-ol'],['C=C[C@@H](O)C#C','C=CC(O)CC#C','CC(O)C#CC=C'],
+  'OH is at 3 from both ends; then multiple bonds {1,4} tie → the C=C gets 1. CIP on C3: OH &gt; C≡CH (C,C,C) &gt; CH=CH<sub>2</sub> (C,C,H) &gt; H → S.',accept=['(3s)-pent-1-en-4-yn-3-ol','(s)-1-penten-4-yn-3-ol'],level=H,rs=[(2,'S')])
+q('mixed','C=CC[C@@H](C)O','(R)-pent-4-en-2-ol',['(S)-pent-4-en-2-ol','(R)-pent-1-en-4-ol','(R)-pent-4-en-2-one'],['C=CC[C@H](C)O','C=CCC(C)(C)O','CC=CC(C)O'],
+  'The OH outranks the C=C: number from the OH end → OH 2, C=C 4. CIP on C2: OH &gt; CH<sub>2</sub>CH=CH<sub>2</sub> &gt; CH<sub>3</sub> &gt; H → R.',accept=['(2r)-pent-4-en-2-ol','(r)-4-penten-2-ol'],level=H,rs=[(3,'R')])
+q('mixed','CC/C=C/C(C)O','(E)-hex-3-en-2-ol',['(E)-hex-3-en-5-ol','(Z)-hex-3-en-2-ol','(E)-hex-4-en-2-ol'],[r'CC/C=C\C(C)O','CC/C=C/CCO','C/C=C/CC(C)O'],
+  'Number from the OH end (OH outranks C=C): OH 2, C=C 3. The ethyl and the CH(OH) group are on opposite sides → E.',accept=['(3e)-hex-3-en-2-ol','trans-hex-3-en-2-ol','(e)-3-hexen-2-ol'],ez='E',level=H)
+q('mixed','C[C@@H](O)[C@H](C)O','(2R,3S)-butane-2,3-diol',['(2R,3R)-butane-2,3-diol','(2S,3S)-butane-2,3-diol','(2R,3S)-butan-2,3-ol'],['C[C@@H](O)[C@@H](C)O','C[C@H](O)[C@H](C)O','CC(O)CCO'],
+  'C2 is R and C3 is S. The molecule has a mirror plane, so (2R,3S) is the <b>meso</b> form — optically inactive even with two stereocentres.',accept=['meso-butane-2,3-diol','(2s,3r)-butane-2,3-diol','meso-2,3-butanediol'],level=H,rs=[(1,'R'),(3,'S')])
+q('mixed',r'OC/C=C\CO','(Z)-but-2-ene-1,4-diol',['(E)-but-2-ene-1,4-diol','(Z)-but-2-ene-1,4-ol','(Z)-butane-1,4-diol'],[r'OC/C=C/CO','OCCCCO','OCC=C(C)O'],
+  'Main chain has both OH: OH at 1 and 4, C=C at 2. Keep "e" of butene before "-diol". The CH<sub>2</sub>OH groups are on the same side → Z (cis).',accept=['cis-but-2-ene-1,4-diol','(z)-2-butene-1,4-diol'],ez='Z',level=H)
+q('mixed',r'CC/C=C(/Br)C[C@H](C)O','(2S,4E)-4-bromohept-4-en-2-ol',['(2S,4Z)-4-bromohept-4-en-2-ol','(2R,4E)-4-bromohept-4-en-2-ol','(4E,6S)-4-bromohept-3-en-6-ol'],[r'CC/C=C(\Br)C[C@H](C)O',r'CC/C=C(/Br)C[C@@H](C)O','CCCC(Br)CC(C)O'],
+  'OH gets the lowest number → 2; then C=C at 4 and Br at 4. E/Z at C4=C5: on C4 Br &gt; CH<sub>2</sub>; on C5 ethyl &gt; H; Br and ethyl opposite → E. C2: OH &gt; CH<sub>2</sub> &gt; CH<sub>3</sub> &gt; H → S.',level=H,rs=[(6,'S')],ezs=['E'])
+q('mixed','CC#CC(O)(C)C=C','3-methylhex-1-en-4-yn-3-ol',['3-methylhex-5-en-2-yn-4-ol','4-methylhex-5-en-2-yn-4-ol','3-methylhex-4-en-1-yn-3-ol'],['CC#CC(C)(O)CC=C','C=CC(C)(O)CC#C','CC=CC(C)(O)C#C'],
+  'The chain must hold the C–OH, the C=C and the C≡C (6 C). OH at 3 from the vinyl end (4 from the other) → number from the vinyl end: C=C 1, C≡C 4.',accept=['3-methyl-1-hexen-4-yn-3-ol'],level=H)
+q('mixed','CC(C)(C)C#CC(C)O','5,5-dimethylhex-3-yn-2-ol',['2,2-dimethylhex-3-yn-5-ol','5,5-dimethylhex-3-yn-2-one','2,2-dimethylhex-4-yn-3-ol'],['CC(C)(C)C#CCCO','CC(C)(C)CC#CCO','CC(C)C#CC(C)(C)O'],
+  'Number from the OH end: OH 2, C≡C 3, both CH<sub>3</sub> on C5.',accept=['5,5-dimethyl-3-hexyn-2-ol'],level=H)
+q('mixed','ClCC#CC(C)Br','4-bromo-1-chloropent-2-yne',['2-bromo-5-chloropent-3-yne','1-chloro-4-bromopent-2-yne','4-bromo-1-chloropent-2-ene'],['BrCC#CC(C)Cl','ClCC#CCCBr','ClC/C=C/C(C)Br'],
+  'The C≡C decides the direction: from the CH<sub>2</sub>Cl end it is at 2 (from the other end 3). Then Cl 1, Br 4; alphabetical: bromo first in the name.',accept=['4-bromo-1-chloro-2-pentyne'],level=H)
+q('mixed','C=Cc1ccc(O)cc1','4-ethenylphenol',['1-ethenyl-4-hydroxybenzene','4-vinylbenzyl alcohol','2-ethenylphenol'],['C=Cc1ccccc1O','OCc1ccc(C=C)cc1','CCc1ccc(O)cc1'],
+  'Phenol is the parent (OH carbon = C1). The –CH=CH<sub>2</sub> substituent is ethenyl (common name vinyl) at C4 (para).',accept=['4-vinylphenol','p-vinylphenol'],common='4-vinylphenol',level=H)
+q('mixed','OC1CC=CC1','cyclopent-3-en-1-ol',['cyclopent-1-en-4-ol','cyclopent-2-en-1-ol','cyclopent-3-enone'],['OC1C=CCC1','OC1=CCCC1','O=C1CC=CC1'],
+  'The OH carbon is C1 (OH outranks the C=C). Either direction puts the C=C at 3–4.',accept=['3-cyclopenten-1-ol'],level=H)
+q('mixed','O[C@@H](C1CCCCC1)C','(R)-1-cyclohexylethan-1-ol',['(S)-1-cyclohexylethan-1-ol','(R)-2-cyclohexylethan-1-ol','(R)-1-cyclohexylethanone'],['O[C@H](C1CCCCC1)C','OCCC1CCCCC1','CC(=O)C1CCCCC1'],
+  'The parent is the chain that carries the OH (ethanol); the ring is a cyclohexyl substituent on C1. CIP: OH &gt; cyclohexyl &gt; CH<sub>3</sub> &gt; H → R.',accept=['(r)-1-cyclohexylethanol'],level=H,rs=[(1,'R')])
+q('mixed','C[C@H]1CCCC[C@@H]1O','trans-2-methylcyclohexan-1-ol',['cis-2-methylcyclohexan-1-ol','trans-6-methylcyclohexan-1-ol','trans-1-methylcyclohexan-2-ol'],['C[C@@H]1CCCC[C@@H]1O','CC1(O)CCCCC1','C[C@H]1CCC[C@@H](O)C1'],
+  'OH carbon = C1, CH<sub>3</sub> on C2 (lower than 6). CH<sub>3</sub> and OH are on <b>opposite faces</b> of the ring → trans.',accept=['trans-2-methylcyclohexanol'],level=H,ct=((1,0),(6,7),'trans'))
+q('mixed','O[C@@H]1CCCC[C@H]1O','trans-cyclohexane-1,2-diol',['cis-cyclohexane-1,2-diol','trans-cyclohexane-1,3-diol','trans-cyclohexan-1,2-ol'],['O[C@@H]1CCCC[C@@H]1O','O[C@@H]1CCC[C@H](O)C1','OC1CCCCC1'],
+  'Two OH on neighbouring ring carbons (1,2) on opposite faces → trans. (OsO<sub>4</sub> gives the cis diol; epoxide opening gives the trans diol.)',accept=['trans-1,2-cyclohexanediol'],level=H,ct=((1,0),(6,7),'trans'))
+q('mixed','O[C@@H]1CC[C@H](C)CC1','cis-4-methylcyclohexan-1-ol',['trans-4-methylcyclohexan-1-ol','cis-1-methylcyclohexan-4-ol','cis-4-methylcyclohexanone'],['O[C@@H]1CC[C@@H](C)CC1','CC1(O)CCCCC1','O=C1CCC(C)CC1'],
+  'OH carbon = C1, CH<sub>3</sub> at C4. Both groups on the same face → cis. These carbons are not stereocentres (no R/S), but cis/trans still matters.',accept=['cis-4-methylcyclohexanol'],level=H,ct=((1,0),(4,5),'cis'))
+q('mixed','Br[C@@H]1CCC[C@H](Cl)C1','cis-1-bromo-3-chlorocyclohexane',['trans-1-bromo-3-chlorocyclohexane','cis-1-chloro-3-bromocyclohexane','cis-3-bromo-1-chlorocyclohexane'],['Br[C@@H]1CCC[C@@H](Cl)C1','Br[C@@H]1CCCC[C@H]1Cl','BrC1CCC(Cl)CC1'],
+  'Both directions give {1,3}; the tie goes to the first in the alphabet → bromo on C1. Br and Cl on the same face → cis.',level=H,ct=((1,0),(5,6),'cis'))
+
 # ---------- checks ----------
+import numpy as np
+from rdkit.Chem import AllChem
+def face(smi, pairs):
+    """cis/trans of two ring substituents from a 3D model: compare each substituent with the H on the same ring carbon."""
+    m = Chem.AddHs(Chem.MolFromSmiles(smi)); AllChem.EmbedMolecule(m, randomSeed=1); AllChem.MMFFOptimizeMolecule(m)
+    P = m.GetConformer().GetPositions(); ring = list([r for r in m.GetRingInfo().AtomRings() if len(r) >= 5][0])
+    c = P[ring].mean(0); n = np.linalg.svd(P[ring] - c)[2][2]; sg = []
+    for ra, sub in pairs:
+        h = [nb.GetIdx() for nb in m.GetAtomWithIdx(ra).GetNeighbors() if nb.GetSymbol() == 'H'][0]
+        sg.append(np.sign(np.dot(P[sub] - P[h], n)))
+    return 'cis' if sg[0] == sg[1] else 'trans'
+
 bad = 0
 for it in I:
     m = Chem.MolFromSmiles(it['smiles']); can = Chem.MolToSmiles(m)
@@ -137,9 +223,19 @@ for it in I:
         rdCIPLabeler.AssignCIPLabels(m)
         labs = [b.GetProp('_CIPCode') for b in m.GetBonds() if b.HasProp('_CIPCode')]
         if labs != [it['ez']]: print('E/Z mismatch', it['id'], it['name'], labs); bad += 1
+    rdCIPLabeler.AssignCIPLabels(m)
+    if it['ezs'] is not None:
+        labs = [b.GetProp('_CIPCode') for b in m.GetBonds() if b.HasProp('_CIPCode')]
+        if labs != it['ezs']: print('E/Z mismatch', it['id'], it['name'], labs); bad += 1
+    if it['rs'] is not None:
+        labs = [(a.GetIdx(), a.GetProp('_CIPCode')) for a in m.GetAtoms() if a.HasProp('_CIPCode')]
+        if labs != [tuple(x) for x in it['rs']]: print('R/S mismatch', it['id'], it['name'], labs); bad += 1
+    if it['ct'] is not None and face(it['smiles'], it['ct'][:2]) != it['ct'][2]: print('cis/trans mismatch', it['id'], it['name']); bad += 1
+    for w, wn in zip(ws, it['wrongSmiles']):
+        if Chem.MolToSmiles(w) == can: print('wrong structure equals answer', it['id'])
 print(len(I), 'items;', bad, 'problems')
 if bad: sys.exit(1)
-out = 'window.NOMENCLATURE_TOPICS = ' + json.dumps(T, ensure_ascii=False) + ';\n'
+out = 'window.NOMENCLATURE_TOPICS = ' + json.dumps(T, ensure_ascii=False) + ';\nwindow.NOMENCLATURE_LEVELS = ' + json.dumps(LEVELS) + ';\n'
 out += '/* Built by tools/nomenclature/build_data.py (RDKit-checked). Names follow Wade\'s new IUPAC style (but-2-ene, butan-2-ol). */\n'
-out += 'window.NOMENCLATURE_ITEMS = ' + json.dumps([{k: v for k, v in it.items() if v not in (None, [])} for it in I], ensure_ascii=False, indent=1) + ';\n'
+out += 'window.NOMENCLATURE_ITEMS = ' + json.dumps([{k: v for k, v in it.items() if v not in (None, []) and k not in ('rs', 'ct', 'ezs')} for it in I], ensure_ascii=False, indent=1) + ';\n'
 open('assets/nomenclature-data.js', 'w').write(out)

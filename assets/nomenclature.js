@@ -14,7 +14,7 @@
   const store = () => { try { return JSON.parse(localStorage.getItem(SAVE) || '{}'); } catch (e) { return {}; } };
   const save = s => { try { localStorage.setItem(SAVE, JSON.stringify(s)); } catch (e) { /* ignore */ } };
   const MODES = [['name', '🏷️ Name it', 'Structure → choose the name'], ['structure', '🔍 Pick the structure', 'Name → choose the structure'], ['type', '⌨️ Type the name', 'Structure → type the name']];
-  let drawer = null, root = null, items = [], list = [], idx = 0, mode = 'name', topic = 'all', answered = false;
+  let drawer = null, root = null, items = [], list = [], idx = 0, mode = 'name', topic = 'all', level = 'all', answered = false;
 
   // stable, well-mixed option order per item + mode (answer is not always first)
   function shuffle(n, seed) {
@@ -37,7 +37,10 @@
     .replace(/[‐‑‒–—−]/g, '-').replace(/[′’']/g, "'").replace(/\s+/g, '').replace(/[()]/g, '').replace(/,+/g, ',');
   const accepted = it => [it.name, ...(it.accept || []), ...(it.common ? [it.common] : [])].map(normName);
 
-  function filtered() { return topic === 'all' ? items : items.filter(i => i.topic === topic); }
+  function filtered() {
+    const l = items.filter(i => (topic === 'all' || i.topic === topic) && (level === 'all' || (i.level || 'easy') === level));
+    return l.length ? l : items.filter(i => topic === 'all' || i.topic === topic);
+  }
   function scoreKey(it) { return `${mode}:${it.id}`; }
 
   function render() {
@@ -46,6 +49,9 @@
     answered = false;
     const right = list.filter(x => done[scoreKey(x)] === true).length;
     const topics = [['all', 'All topics']].concat(Object.entries(window.NOMENCLATURE_TOPICS || {}));
+    const LV = { easy: '🟢 Easy', medium: '🟡 Medium', hard: '🔴 Hard' };
+    const levels = [['all', 'All levels']].concat(Object.keys(window.NOMENCLATURE_LEVELS || LV).map(k => [k, LV[k] || k]));
+    const cnt = k => items.filter(i => (topic === 'all' || i.topic === topic) && (k === 'all' || (i.level || 'easy') === k)).length;
     let body = '';
     if (mode === 'structure') {
       const ord = shuffle(4, it.id + mode), smis = [it.smiles, ...it.wrongSmiles];
@@ -66,13 +72,15 @@
     root.innerHTML = `
       <div class="nm-modes">${MODES.map(([m, t, d]) => `<button type="button" class="nm-mode${m === mode ? ' on' : ''}" data-m="${m}" title="${esc(d)}">${t}</button>`).join('')}</div>
       <div class="sp-sets nm-topics">${topics.map(([k, t]) => `<button type="button" class="sp-set${k === topic ? ' on' : ''}" data-t="${k}">${esc(t)}</button>`).join('')}</div>
-      <div class="sp-head"><h3>${esc((window.NOMENCLATURE_TOPICS || {})[it.topic] || '')} <small>· <span class="nm-count">Question ${idx + 1} of ${list.length}</span></small></h3><span class="sp-score">✅ ${right} / ${list.length}</span></div>
+      <div class="sp-sets nm-levels">${levels.map(([k, t]) => `<button type="button" class="sp-set${k === level ? ' on' : ''}" data-l="${k}"${cnt(k) ? '' : ' disabled'}>${esc(t)} <small>(${cnt(k)})</small></button>`).join('')}</div>
+      <div class="sp-head"><h3>${esc((window.NOMENCLATURE_TOPICS || {})[it.topic] || '')} <span class="nm-lv nm-lv-${it.level || 'easy'}">${esc(LV[it.level || 'easy'])}</span> <small>· <span class="nm-count">Question ${idx + 1} of ${list.length}</span></small></h3><span class="sp-score">✅ ${right} / ${list.length}</span></div>
       <div class="nm-card">${body}</div>
       <div class="sp-result" hidden></div>
       <div class="sp-nav"><button type="button" class="sp-prev">◀ Previous</button><button type="button" class="nm-random">🔀 Random</button><button type="button" class="sp-next">Next ▶</button></div>`;
     root.querySelectorAll('.nm-draw').forEach(el => draw(el, el.dataset.smiles));
     root.querySelector('.nm-modes').onclick = e => { const b = e.target.closest('.nm-mode'); if (b) { mode = b.dataset.m; render(); } };
     root.querySelector('.nm-topics').onclick = e => { const b = e.target.closest('.sp-set'); if (b) { topic = b.dataset.t; idx = 0; render(); } };
+    root.querySelector('.nm-levels').onclick = e => { const b = e.target.closest('.sp-set'); if (b && !b.disabled) { level = b.dataset.l; idx = 0; render(); } };
     root.querySelector('.sp-prev').onclick = () => { idx = (idx - 1 + list.length) % list.length; render(); };
     root.querySelector('.sp-next').onclick = () => { idx = (idx + 1) % list.length; render(); };
     root.querySelector('.nm-random').onclick = () => { idx = Math.floor(Math.random() * list.length); render(); };
