@@ -9,6 +9,8 @@ Object.assign(window.I18N_ZH.word, {
  "Play all": "自動播放",
  "Pause": "暫停",
  "Hide arrows": "隱藏箭頭",
+ "Arrow by arrow": "一次一個箭頭",
+ "Next arrow": "下一個箭頭",
  "Full mechanism": "完整機構（一頁）",
  "Hide full mechanism": "收起完整機構",
  "Pen": "筆",
