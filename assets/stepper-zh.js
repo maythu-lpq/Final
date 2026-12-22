@@ -16,7 +16,7 @@ Object.assign(window.I18N_ZH.word, {
  "Learned. Undo": "已學會（取消）",
  "Learned": "已學會",
  "Reagent tables": "試劑總表",
- "36 reactions, one curved-arrow step at a time. Hide the arrows, draw them on paper, then check.": "36 個反應，一步一步看彎箭頭。先隱藏箭頭，在紙上畫，再對答案。",
+ "43 reactions, one curved-arrow step at a time. Hide the arrows, draw them on paper, then check.": "43 個反應，一步一步看彎箭頭。先隱藏箭頭，在紙上畫，再對答案。",
  "curved arrows, one step at a time": "一步一步看彎箭頭",
  "Chapter 8: alkenes": "第 8 章：烯烴",
  "Chapter 9: alkynes": "第 9 章：炔烴",
