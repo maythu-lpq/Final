@@ -36,7 +36,7 @@ function geo(w,A){const pt=r=>{if(r.includes(".")){const [a,b]=r.split(".");retu
  const s=pt(w.s),e=pt(w.e),dx=e.x-s.x,dy=e.y-s.y,L=Math.hypot(dx,dy)||1,cx=(s.x+e.x)/2-dy/L*w.k*1.35,cy=(s.y+e.y)/2+dx/L*w.k*1.35;
  const off=(p,d)=>{const X=cx-p.x,Y=cy-p.y,l=Math.hypot(X,Y)||1;return[p.x+X/l*d,p.y+Y/l*d,Math.atan2(Y,X)]};
  const S=off(s,s.bond?7:s.fl.match(/[:*]/)?(s.lab?23:16):15),E=off(e,e.bond?3:e.lab?15:9);return{S,E,cx,cy}}
-function draw(A,B,f,old,full){let o="";
+function draw(A,B,f,old,full,ret){let o="";
  if(f.s==1)o+=`<rect x="60" y="184" width="240" height="34" rx="6" fill="#a9a3b5"/><rect x="60" y="184" width="240" height="7" rx="3" fill="#dcd8e4"/><text x="180" y="204" text-anchor="middle" style="fill:#2b0a32;font-size:15px">Metal surface</text>`;
  const W=arrows(f),show=full&&(!hide||peek);
  for(const b of B){const p=A[b.a],q=A[b.b],k=[b.a,b.b].sort().join();o+=bondSVG(p,q,b.k,old&&f.s!=2&&old.$[b.a]&&old.$[b.b]&&b.k!="~"&&(!(k in old)||old[k]<order[b.k])&&order[b.k]>(old[k]||0),Math.min(p.op,q.op))}
@@ -54,7 +54,7 @@ function draw(A,B,f,old,full){let o="";
  if(show)W.forEach((w,i)=>{const{S,E,cx,cy}=geo(w,A),l=Math.hypot(E[0]-cx,E[1]-cy)||1,ux=(E[0]-cx)/l,uy=(E[1]-cy)/l,bx=E[0]-ux*10,by=E[1]-uy*10,side=w.k>0?-1:1;
   const h=w.half?`${n1(E[0])},${n1(E[1])} ${n1(bx-uy*6.5*side)},${n1(by+ux*6.5*side)} ${n1(bx)},${n1(by)}`:`${n1(E[0])},${n1(E[1])} ${n1(bx-uy*5.5)},${n1(by+ux*5.5)} ${n1(bx+uy*5.5)},${n1(by-ux*5.5)}`;
   o+=`<g class="aw" style="--d:${(i*.35).toFixed(2)}s"><path class="ar" pathLength="1" d="M${n1(S[0])} ${n1(S[1])}Q${n1(cx)} ${n1(cy)} ${n1(bx+ux*3)} ${n1(by+uy*3)}"/><polygon class="ah" points="${h}"/></g>`});
- $("svg").innerHTML=o;marks()}
+ if(ret)return o;$("svg").innerHTML=o;marks()}
 const ordMap=f=>{const o=Object.fromEntries(bonds(f).map(b=>[[b.a,b.b].sort().join(),order[b.k]]));o.$=atoms(f);return o};
 function box(r){let x0=999,x1=0,y0=999,y1=0;const add=(x,y,l=0,q=0)=>{x0=Math.min(x0,x-l);x1=Math.max(x1,x+q);y0=Math.min(y0,y);y1=Math.max(y1,y)};
  for(const f of r.steps){const A=atoms(f);for(const p of Object.values(A))add(p.x,p.y,(p.L||0)+6,(p.Rr||0)+(/[+-]/.test(p.fl)?18:4)+(p.fl.includes("++")?16:0));for(const w of arrows(f)){const{S,E,cx,cy}=geo(w,A);add((S[0]+2*cx+E[0])/4,(S[1]+2*cy+E[1])/4)}if(f.s==1){add(60,218);add(300,218)}if(f.n.includes("|"))for(const s of f.n.split("|")){const m=s.match(/^(\d+) (\d+) (.+)$/);add(+m[1],+m[2],m[3].length*4,m[3].length*4)}}
@@ -90,7 +90,7 @@ function ui(){const f=cur.steps[st],n=cur.steps.length;const zh=isZh(),x=txt(cur
 function go(i){const o=st;st=i;peek=false;scene(Math.abs(o-i)==1?o:null);ui();beep(420,640);speak()}
 function stop(){if(timer>0)clearInterval(timer);timer=0;VO.stop()}
 function learn(){const d=done.has(cur.id);$("learn").textContent=d?"Learned. Undo":"Mark as learned"}
-function open(id,hash=true){const r=RX.find(x=>x.id==id);if(!r)return;stop();cur=r;st=0;peek=false;$("name").textContent=r.name;$("rgt").textContent=r.rgt;$("svg").setAttribute("viewBox",box(r));const [pg,sec]=SRC[r.id];$("src").innerHTML=`📖 Source: <a href="${pg}.html">wiki/${pg}.md</a> (Section ${sec})`;$("tags").innerHTML=r.tags.map(t=>`<span>${t}</span>`).join("");scene(null);ui();learn();list();speak();$("pick").value=id;if(hash)try{history.replaceState(null,"","#"+id)}catch(e){}}
+function open(id,hash=true){const r=RX.find(x=>x.id==id);if(!r)return;stop();cur=r;st=0;peek=false;$("name").textContent=r.name;$("rgt").textContent=r.rgt;$("svg").setAttribute("viewBox",box(r));const [pg,sec]=SRC[r.id];$("src").innerHTML=`📖 Source: <a href="${pg}.html">wiki/${pg}.md</a> (Section ${sec})`;$("tags").innerHTML=r.tags.map(t=>`<span>${t}</span>`).join("");scene(null);ui();learn();list();speak();fullView();$("pick").value=id;if(hash)try{history.replaceState(null,"","#"+id)}catch(e){}}
 const flat=s=>s.toLowerCase().replace(/[₀-₉]/g,c=>c.charCodeAt(0)-8320).replace(/[⁺⁻]/g,"");
 function list(){const q=flat($("q").value.trim()),hit=RX.filter(r=>flat(r.name+" "+r.rgt+" "+r.tags.join(" ")).includes(q));
  $("list").innerHTML=hit.length?PARTS.map(c=>{const x=hit.filter(r=>part(r)==c);return x.length?`<h3>${c}</h3>`+x.map(r=>`<button data-id="${r.id}" aria-current="${r==cur}">${r.name}${done.has(r.id)?"<i>Learned</i>":""}</button>`).join(""):""}).join(""):"<p>No reaction matches. Try a reagent such as HBr.</p>"}
@@ -99,12 +99,23 @@ $("pick").onchange=e=>open(e.target.value);$("q").oninput=list;$("list").onclick
 const next=()=>{if(hide&&!peek&&cur.steps[st].w){peek=true;scene(null);ui();speak();return}if(st<cur.steps.length-1)go(st+1);else open(ORDER[(ORDER.indexOf(cur)+1)%ORDER.length].id)};
 $("next").onclick=()=>{stop();next()};$("prev").onclick=()=>{stop();if(st)go(st-1)};
 $("play").onclick=()=>{if(timer){stop();shown=new Set(arrows(cur.steps[st]).keys());marks();ui();return}stop();hide=false;if(voice!=="off"){timer=-1;if(st==cur.steps.length-1)go(0);else{scene(null);speak()}ui();return}if(st==cur.steps.length-1)go(0);else scene(null);timer=setInterval(()=>{if(st<cur.steps.length-1)go(st+1);if(st==cur.steps.length-1)stop();ui()},5000);ui()};
-$("hide").onclick=()=>{stop();hide=!hide;peek=false;scene(null);ui();speak()};
+$("hide").onclick=()=>{stop();hide=!hide;peek=false;scene(null);ui();speak();fullView()};
 ["off","en","zh","both"].forEach(k=>$("v-"+k).onclick=()=>setVoice(k));$("again").onclick=()=>{if(voice==="off")setVoice(isZh()?"zh":"en");else{stop();ui();speak()}};
-new MutationObserver(()=>ui()).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]});addEventListener("pagehide",()=>VO.stop());
+new MutationObserver(()=>{ui();fullView()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]});addEventListener("pagehide",()=>VO.stop());
 $("snd").onclick=()=>{snd=!snd;$("snd").setAttribute("aria-pressed",snd);beep(500,800)};
 $("learn").onclick=()=>{done.has(cur.id)?done.delete(cur.id):done.add(cur.id);store.set("ochem_stepper_done",[...done]);learn();list()};
 addEventListener("keydown",e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight"){stop();next()}if(e.key=="ArrowLeft"&&st){stop();go(st-1)}});
+
+/* ---- full mechanism on one screen ---- */
+let full=false;
+function fullView(){const P=$("all");if(!P)return;P.hidden=!full;$("full").setAttribute("aria-pressed",full);$("full").textContent=full?(isZh()?"收起完整機構":"Hide full mechanism"):(isZh()?"完整機構（一頁）":"Full mechanism");if(!full){P.innerHTML="";return}
+ const zh=isZh(),vb=box(cur),n=cur.steps.length,keep=hide;hide=false;
+ const cards=cur.steps.map((f,i)=>{const svg=draw(atoms(f),bonds(f),f,i?ordMap(cur.steps[i-1]):null,true,true),x=txt(cur,i,zh),c=capOf(cur,i);
+  return `<figure class="stp-fc"><figcaption><b>${zh?`第 ${i+1} 步`:`Step ${i+1}`}</b> ${x.t}</figcaption><svg class="stp-mini${keep?" hid":""}" viewBox="${vb}" role="img" aria-label="${x.t}">${svg}</svg>${c?`<p class="stp-fcap">${c}</p>`:""}</figure>`});
+ hide=keep;
+ P.innerHTML=`<div class="stp-allhd"><b>${cur.name}</b> <span class="notranslate">${cur.rgt}</span>${keep?`<button type="button" class="stp-reveal">${zh?"顯示所有箭頭":"Show all arrows"}</button>`:""}</div><div class="stp-row">${cards.join('<span class="stp-to" aria-hidden="true">→</span>')}</div><p class="stp-allnote">${zh?`${n} 個步驟同時顯示。黃色＝電子移動，綠色＝新形成的鍵。`:`All ${n} steps at once. Yellow = electrons moving, green = new bond.`}</p>`;
+ const rv=P.querySelector(".stp-reveal");if(rv)rv.onclick=()=>{P.querySelectorAll(".stp-mini").forEach(e=>e.classList.remove("hid"));rv.remove()}}
+$("full").onclick=()=>{full=!full;fullView();if(full)$("all").scrollIntoView({behavior:still?"auto":"smooth",block:"start"})};
 
 /* ---- compare ---- */
 $("cmp").innerHTML=CMP.map(([t,h,r])=>`<h3>${t}</h3><table class="stp-table"><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r.map(x=>`<tr>${x.map((c,i)=>`<td data-l="${h[i]}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`).join("");
