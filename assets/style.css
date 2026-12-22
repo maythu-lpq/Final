@@ -1889,3 +1889,17 @@ html.naming-app .page-container { padding-top: 0.6rem; }
 .stp-mini.hid .aw { display: none; }
 @media (max-width: 700px) { .stp-row { flex-direction: column; align-items: stretch; } .stp-fc { flex: none; max-width: none; } .stp-to { transform: rotate(90deg); align-self: center; line-height: 1; } }
 @media print { .stp-all { background: #16265C !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* Reaction Stepper — draw with a pen */
+.stp-stage { position: relative; }
+#stp-ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.stp-stage.drawing #stp-ink { pointer-events: auto; touch-action: none; cursor: crosshair; }
+.stp-stage.drawing { outline: 2px dashed #FF8FC7; outline-offset: 2px; border-radius: 10px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.stp-penbtn { background: #FF8FC7 !important; color: #2b0a32 !important; font-weight: 700; }
+.stp-drawbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -4px 0 12px; padding: 8px 10px; background: #23397F; border-radius: 10px; }
+.stp-drawbar .stp-dlab { color: #D5DDF7; font-size: .9rem; }
+.stp-drawbar .sw { width: 30px; height: 30px; border-radius: 50%; background: var(--c); border: 3px solid transparent; padding: 0; cursor: pointer; }
+.stp-drawbar .sw.on { border-color: #FFD43B; box-shadow: 0 0 0 2px #16265C inset; }
+.stp-drawbar button:not(.sw) { min-height: 36px; }
+.stp-drawbar [aria-pressed="true"] { background: #FFD43B !important; color: #16265C !important; }
+.stp-checkbtn { background: #7FF0BD !important; color: #0B3B2A !important; font-weight: 700; }

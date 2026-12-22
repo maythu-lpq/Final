@@ -86,7 +86,7 @@ const beep=(a,b)=>{if(!snd)return;try{AC=AC||new(window.AudioContext||webkitAudi
 function ui(){const f=cur.steps[st],n=cur.steps.length;const zh=isZh(),x=txt(cur,st,zh);$("cap").textContent=capOf(cur,st);$("tipt").textContent=zh?ZH[cur.id][0]:cur.tip;$("stt").textContent=zh?`第 ${st+1} 步，共 ${n} 步：${x.t}`:`Step ${st+1} of ${n}: ${f.t}`;
  const cover=hide&&!peek&&f.w;$("std").textContent=cover?(zh?"電子要往哪裡移動？先在紙上畫箭頭，再按「顯示箭頭」。":"Where do the electrons go? Draw the arrows on paper first, then press Show arrows."):x.d;
  $("dots").innerHTML=cur.steps.map((_,i)=>`<i class="${i<=st?"on":""}"></i>`).join("");$("prev").disabled=st==0;
- $("next").textContent=cover?"Show arrows":st<n-1?"Next step":"Next reaction";$("play").textContent=timer?"Pause":"Play all";$("hide").setAttribute("aria-pressed",hide)}
+ $("next").textContent=cover?"Show arrows":st<n-1?"Next step":"Next reaction";$("play").textContent=timer?"Pause":"Play all";$("hide").setAttribute("aria-pressed",hide);inkRedraw()}
 function go(i){const o=st;st=i;peek=false;scene(Math.abs(o-i)==1?o:null);ui();beep(420,640);speak()}
 function stop(){if(timer>0)clearInterval(timer);timer=0;VO.stop()}
 function learn(){const d=done.has(cur.id);$("learn").textContent=d?"Learned. Undo":"Mark as learned"}
@@ -101,10 +101,39 @@ $("next").onclick=()=>{stop();next()};$("prev").onclick=()=>{stop();if(st)go(st-
 $("play").onclick=()=>{if(timer){stop();shown=new Set(arrows(cur.steps[st]).keys());marks();ui();return}stop();hide=false;if(voice!=="off"){timer=-1;if(st==cur.steps.length-1)go(0);else{scene(null);speak()}ui();return}if(st==cur.steps.length-1)go(0);else scene(null);timer=setInterval(()=>{if(st<cur.steps.length-1)go(st+1);if(st==cur.steps.length-1)stop();ui()},5000);ui()};
 $("hide").onclick=()=>{stop();hide=!hide;peek=false;scene(null);ui();speak();fullView()};
 ["off","en","zh","both"].forEach(k=>$("v-"+k).onclick=()=>setVoice(k));$("again").onclick=()=>{if(voice==="off")setVoice(isZh()?"zh":"en");else{stop();ui();speak()}};
-new MutationObserver(()=>{ui();fullView()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]});addEventListener("pagehide",()=>VO.stop());
+new MutationObserver(()=>{ui();fullView();if(cv)$("pen").textContent=ink.on?(isZh()?"✏️ 結束畫圖":"✏️ Stop drawing"):(isZh()?"✏️ 用筆畫":"✏️ Draw with pen")}).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]});addEventListener("pagehide",()=>VO.stop());
 $("snd").onclick=()=>{snd=!snd;$("snd").setAttribute("aria-pressed",snd);beep(500,800)};
 $("learn").onclick=()=>{done.has(cur.id)?done.delete(cur.id):done.add(cur.id);store.set("ochem_stepper_done",[...done]);learn();list()};
 addEventListener("keydown",e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight"){stop();next()}if(e.key=="ArrowLeft"&&st){stop();go(st-1)}});
+
+/* ---- draw with a pen (iPad / Apple Pencil, touch screens, mouse) ---- */
+const ink={on:false,color:"#FF8FC7",erase:false,pen:false,strokes:{},cur:null};
+const cv=$("ink"),stage=cv&&cv.parentElement,cx2=cv&&cv.getContext("2d");
+const key=()=>cur.id+":"+st,list2=()=>ink.strokes[key()]||(ink.strokes[key()]=[]);
+function inkSize(){if(!cv)return;const r=stage.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);inkRedraw()}
+function stroke(s){const W=cv.width,H=cv.height,d=devicePixelRatio||1,p=s.p;if(!p.length)return;
+ cx2.globalCompositeOperation=s.e?"destination-out":"source-over";cx2.strokeStyle=s.c;cx2.fillStyle=s.c;cx2.lineCap="round";cx2.lineJoin="round";
+ if(p.length==1){cx2.beginPath();cx2.arc(p[0][0]*W,p[0][1]*H,(s.e?12:1.6+p[0][2]*2.4)*d,0,7);cx2.fill();return}
+ for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],m=i>1?p[i-2]:a;cx2.lineWidth=(s.e?24:1.6+(a[2]+b[2])*1.4)*d;cx2.beginPath();cx2.moveTo((m[0]+a[0])/2*W,(m[1]+a[1])/2*H);cx2.quadraticCurveTo(a[0]*W,a[1]*H,(a[0]+b[0])/2*W,(a[1]+b[1])/2*H);cx2.stroke()}
+ cx2.globalCompositeOperation="source-over"}
+function inkRedraw(){if(!cv||!cv.width)return;cx2.clearRect(0,0,cv.width,cv.height);if(!ink.on)return;for(const s of list2())stroke(s)}
+function inkMode(on){if(!cv)return;ink.on=on;stage.classList.toggle("drawing",on);$("drawbar").hidden=!on;$("pen").setAttribute("aria-pressed",on);
+ $("pen").textContent=on?(isZh()?"✏️ 結束畫圖":"✏️ Stop drawing"):(isZh()?"✏️ 用筆畫":"✏️ Draw with pen");
+ if(on){stop();if(!hide){hide=true;peek=false;scene(null)}}inkSize();ui()}
+if(cv){
+ const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,e.pressure>0&&e.pointerType!=="mouse"?e.pressure:.5]};
+ cv.addEventListener("pointerdown",e=>{if(!ink.on)return;if(e.pointerType==="pen")ink.pen=true;if(ink.pen&&e.pointerType==="touch")return;   // palm rejection once a pen is used
+  e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}ink.cur={c:ink.color,e:ink.erase||e.button==5||(e.buttons&32)>0,p:[pt(e)],id:e.pointerId};list2().push(ink.cur);inkRedraw()});
+ cv.addEventListener("pointermove",e=>{if(!ink.cur||e.pointerId!==ink.cur.id)return;e.preventDefault();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const x of (ev.length?ev:[e]))ink.cur.p.push(pt(x));inkRedraw()});
+ const end=e=>{if(ink.cur&&e.pointerId===ink.cur.id)ink.cur=null};cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+ cv.addEventListener("touchmove",e=>{if(ink.on)e.preventDefault()},{passive:false});
+ new ResizeObserver(inkSize).observe(stage);
+ $("pen").onclick=()=>inkMode(!ink.on);
+ $("drawbar").querySelectorAll(".sw").forEach(b=>b.onclick=()=>{ink.color=b.dataset.c;ink.erase=false;$("eraser").setAttribute("aria-pressed",false);$("drawbar").querySelectorAll(".sw").forEach(x=>x.classList.toggle("on",x===b))});
+ $("eraser").onclick=()=>{ink.erase=!ink.erase;$("eraser").setAttribute("aria-pressed",ink.erase)};
+ $("undo").onclick=()=>{list2().pop();inkRedraw()};$("clear").onclick=()=>{ink.strokes[key()]=[];inkRedraw()};
+ $("check").onclick=()=>{if(hide&&!peek&&cur.steps[st].w){peek=true;scene(null);ui();speak()}};
+}
 
 /* ---- full mechanism on one screen ---- */
 let full=false;
